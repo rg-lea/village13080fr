@@ -580,6 +580,13 @@
   .annonce__tag{ display:inline-flex; align-items:center; gap:10px; font-size:.9rem; font-weight:700; color:rgba(36,46,99,.68); }
   .annonce__dot{ width:9px; height:9px; border-radius:50%; background:#242E63; }
   .annonce--important .annonce__dot{ background:#FFC500; }
+  /* Pastille animée : battement + onde qui s'élargit */
+  .annonce__dot{ position:relative; flex:none; animation:annonce-dot 1.8s ease-in-out infinite; }
+  .annonce__dot::after{ content:""; position:absolute; inset:0; border-radius:50%; background:#FFC500; animation:annonce-ping 1.8s cubic-bezier(0,0,.2,1) infinite; }
+  .annonce__tag{ color:#242E63; text-transform:uppercase; letter-spacing:.06em; font-size:.8rem; }
+  @keyframes annonce-dot{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.25); } }
+  @keyframes annonce-ping{ 0%{ transform:scale(1); opacity:.75; } 80%,100%{ transform:scale(3.2); opacity:0; } }
+  @media (prefers-reduced-motion: reduce){ .annonce__dot,.annonce__dot::after{ animation:none; } }
   .annonce h2.annonce__title{ margin:12px 44px 0 0; font-size:clamp(1.3rem,3.4vw,1.6rem); font-weight:700; line-height:1.2; letter-spacing:-.01em; overflow-wrap:anywhere; }
   .annonce__title:focus{ outline:none; }
   .annonce p{ margin:0; }
@@ -1009,6 +1016,9 @@
     if (excerpt) { var el = document.createElement('p'); el.textContent = excerpt; document.getElementById('annonceMsg').appendChild(el); }
     var cta = document.getElementById('annonceCta');
     cta.href = href;
+    cta.target = '_blank';
+    cta.rel = 'noopener';
+    cta.setAttribute('aria-label', 'En savoir plus (nouvel onglet)');
     cta.addEventListener('click', function () { remember(id); track('Clic', title); });
 
     function close() { if (box.open) box.close(); }
