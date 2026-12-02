@@ -333,7 +333,7 @@ function fromApi(today){
  return page(API_URL+qs);
 }
 function load(force){
- if(state.loading)return;var today=ymd(new Date());var ck='agenda13080:v1';
+ if(state.loading)return;var today=ymd(new Date());var ck='agenda13080:v2';
  if(!force){try{var c=JSON.parse(localStorage.getItem(ck)||'null');
   if(c&&c.day===today&&Date.now()-c.t<CACHE_MIN*60000&&c.raw){L('Données reprises du cache ('+c.raw.length+' fiches)');apply(c.raw,c.src,new Date(c.t));return}}catch(e){}}
  state.loading=true;state.error=null;render();
