@@ -1048,6 +1048,7 @@
   function day(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(txt(s)); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
   function hm(s) { var m = /(\d{1,2}):(\d{2})/.exec(txt(s)); return m ? (+m[1]) + 'h' + (m[2] === '00' ? '' : m[2]) : ''; }
   function km(a, b, c, d) { var r = Math.PI / 180, x = (c - a) * r, y = (d - b) * r, h = Math.sin(x/2)*Math.sin(x/2) + Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2); return 12742 * Math.asin(Math.sqrt(h)); }
+  function slugify(t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’]/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80) || 'evenement'; }
   function fShort(d) { return d.getDate() + ' ' + MOIS[d.getMonth()]; }
 
   function showStatus(msg) {
@@ -1095,7 +1096,7 @@
     items.forEach(function (ev) {
       var li = document.createElement('li'); li.className = 'news__item';
       var a = document.createElement('a'); a.className = 'events__link';
-      a.href = 'https://village.13080.fr/agenda#ev-' + encodeURIComponent(ev.id);
+      a.href = 'https://village.13080.fr/agenda?e=' + encodeURIComponent(slugify(ev.title));
       var ph = document.createElement('span'); ph.className = 'events__ph'; ph.setAttribute('aria-hidden', 'true');
       ph.innerHTML = '<b>' + ev.p.key.getDate() + '</b><small>' + MAB[ev.p.key.getMonth()] + '</small>';
       if (ev.img) {
