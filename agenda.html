@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agenda de Luynes – événements et sorties | village.13080.fr</title>
+<meta name="description" content="Concerts, marchés, fêtes, expositions : les événements à venir à Luynes (13080 Aix-en-Provence) et alentours, mis à jour en continu.">
+<link rel="canonical" href="https://village.13080.fr/agenda">
+<link rel="icon" href="https://actus.13080.fr/wp-content/uploads/2026/08/CIQ-LEA-Logo-carre-bleu.png">
+<link rel="apple-touch-icon" href="https://actus.13080.fr/wp-content/uploads/2026/08/CIQ-LEA-Logo-carre-bleu.png">
+<meta name="apple-mobile-web-app-title" content="Agenda Luynes">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+:root{--navy:#242E63;--gold:#FFC500;--gd:#AD8901;--bg:#F5F6FA;--ln:rgba(36,46,99,.14);--mut:rgba(36,46,99,.72);--bad:#B3261E;--ok:#0E7C66;--r:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--navy);font-family:'Outfit',system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.45;font-size:17px}
+h1,h2,h3,h4{font-weight:700;margin:0;letter-spacing:-.015em}a{color:inherit}button,input{font-family:inherit;color:var(--navy);font-size:inherit}
+button{-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+/* ===== HEADER / FOOTER (inchangés) ===== */
+.site-header{background:#242E63;display:flex;justify-content:center;align-items:center;padding:16px 0}
+.site-header__logo-link{display:block;line-height:0}.site-header__logo{display:block;width:300px;height:auto;max-width:90vw}
+.sub-header{background:#242E63;padding:16px 24px;position:relative;z-index:1000}
+.sub-header__inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;position:relative}
+.sub-header__brand{display:flex;align-items:center;gap:16px}
+.sub-header__site-link{color:#fff;text-decoration:none;font-weight:600;font-size:16px;white-space:nowrap}.sub-header__site-link:hover{color:#FFC500}
+.sub-header__back-link{color:rgba(255,255,255,.55);text-decoration:none;font-size:13px;white-space:nowrap}.sub-header__back-link:hover{color:#FFC500}
+.sub-header__toggle{display:none}
+.sub-header__burger{display:none;flex-direction:column;justify-content:space-between;width:26px;height:18px;cursor:pointer;z-index:1002}
+.sub-header__burger span{display:block;height:2px;width:100%;background:#fff;border-radius:2px;transition:transform .3s,opacity .3s}
+.sub-header__nav{display:flex;align-items:center;gap:24px}
+.sub-header__link{color:#fff;text-decoration:none;font-size:15px;white-space:nowrap}.sub-header__link:hover{color:#FFC500}
+.sub-header__btn{text-decoration:none;font-size:15px;font-weight:600;padding:8px 18px;border-radius:6px;white-space:nowrap}
+.sub-header__btn--primary{background:#FFC500;color:#242E63}.sub-header__btn--primary:hover{background:#e6b100}
+.sub-header__btn--secondary{color:#fff;border:1px solid #fff}.sub-header__btn--secondary:hover{background:#fff;color:#242E63}
+@media(max-width:860px){.sub-header__burger{display:flex}
+.sub-header__nav{position:absolute;z-index:1001;top:100%;left:0;right:0;margin-top:16px;background:#242E63;flex-direction:column;align-items:flex-start;gap:16px;padding:0 24px;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.25);max-height:0;overflow:hidden;transition:max-height .3s,padding .3s}
+.sub-header__toggle:checked~.sub-header__nav{max-height:400px;padding:20px 24px}
+.sub-header__btn{width:100%;text-align:center}
+.sub-header__toggle:checked~.sub-header__burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.sub-header__toggle:checked~.sub-header__burger span:nth-child(2){opacity:0}
+.sub-header__toggle:checked~.sub-header__burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}}
+.site-footer{background:#242E63;color:#fff;display:flex;flex-direction:column;align-items:center;padding:32px 16px;text-align:center}
+.site-footer__logo{display:block;width:300px;height:auto;max-width:90vw;margin:0 0 20px}
+.site-footer__links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+.site-footer__link{color:#fff;text-decoration:none;font-size:14px;font-weight:500}.site-footer__link:hover{color:#FFC500;text-decoration:underline}
+.site-footer__separator{color:#FFC500;font-size:14px}
+
+/* ===== TITRE ===== */
+.hero{background:var(--bg);padding:36px 0 4px}
+.hero h1{font-size:clamp(2rem,5vw,2.9rem);font-weight:800;line-height:1.05;letter-spacing:-.025em}
+.hero p{margin:12px 0 0;max-width:62ch;color:var(--mut);font-size:1.05rem;line-height:1.55}
+
+/* ===== STRUCTURE ===== */
+.app{background:var(--bg);padding:20px 0 56px}
+.layout{display:grid;gap:16px;max-width:860px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--ln);border-radius:var(--r);padding:22px;box-shadow:0 1px 2px rgba(36,46,99,.05),0 8px 28px rgba(36,46,99,.06)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border:2px solid var(--navy);border-radius:12px;background:#fff;font-weight:600;cursor:pointer;text-decoration:none;transition:background-color .15s}
+.btn:hover{background:rgba(255,197,0,.18)}
+.btn--sm{min-height:40px;padding:6px 14px;font-size:.95rem}
+.btn--gold{background:var(--gold);border-color:var(--gold)}.btn--gold:hover{background:#e6b100}
+
+/* ===== FILTRES ===== */
+.filters{display:grid;gap:14px}
+.filters__row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filters__lab{font-size:.9rem;color:var(--mut);font-weight:600;margin-right:4px;min-width:72px}
+.chip{min-height:44px;padding:6px 16px;border:2px solid rgba(36,46,99,.22);border-radius:999px;background:#fff;font-weight:600;cursor:pointer;font-size:.95rem}
+.chip:hover{border-color:var(--navy)}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.search{flex:1;min-width:200px;min-height:44px;padding:8px 14px;border:2px solid rgba(36,46,99,.22);border-radius:12px;background:#fff}
+.search:focus{border-color:var(--navy);outline:none}
+.status{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:.9rem;color:var(--mut);padding-top:12px;border-top:1px solid var(--ln)}
+.status b{color:var(--navy)}
+.linkbtn{border:0;background:none;padding:4px 0;font-weight:600;color:var(--gd);cursor:pointer;text-decoration:underline;font-size:.9rem}
+
+/* ===== LISTE ===== */
+.day{font-size:1.05rem;font-weight:700;margin:10px 4px 0;display:flex;align-items:baseline;gap:10px}
+.day::after{content:"";flex:1;height:1px;background:var(--ln)}
+.ev{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:18px}
+.ev__img{width:150px;height:150px;border-radius:12px;object-fit:cover;background:var(--bg);display:block}
+.ev__ph{width:150px;height:150px;border-radius:12px;background:var(--navy);color:var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1}
+.ev__ph b{font-size:2.6rem}.ev__ph small{font-size:.95rem;text-transform:uppercase;letter-spacing:.06em;color:#fff;margin-top:6px}
+.ev__tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;background:rgba(255,197,0,.25);font-size:.8rem;font-weight:600}
+.tag--now{background:var(--ok);color:#fff}
+.ev h2{font-size:1.2rem;line-height:1.25}
+.ev__when{margin:8px 0 0;font-weight:600}
+.ev__where{margin:4px 0 0;color:var(--mut);font-size:.95rem}
+.ev__desc{margin:10px 0 0;font-size:.95rem;line-height:1.55}
+.ev details{margin-top:8px;font-size:.93rem}
+.ev summary{cursor:pointer;font-weight:600;color:var(--gd)}
+.ev details p{margin:8px 0 0;line-height:1.55;white-space:pre-line}
+.ev details ul{margin:8px 0 0;padding-left:18px;line-height:1.6}
+.ev__acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ev__src{margin:12px 0 0;font-size:.8rem;color:var(--mut)}
+@media(max-width:600px){.ev{grid-template-columns:1fr;gap:12px}.ev__img,.ev__ph{width:100%;height:180px}.ev__ph{flex-direction:row;gap:10px}}
+
+/* ===== ÉTATS ===== */
+.empty{text-align:center;padding:36px 22px}
+.empty h2{font-size:1.3rem;margin:0 0 8px}.empty p{margin:0 auto;max-width:52ch;color:var(--mut)}
+.empty .btn{margin:16px 6px 0}
+.skel{height:150px;border-radius:var(--r);background:linear-gradient(90deg,#eceef5 0%,#f6f7fb 50%,#eceef5 100%);background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.diag{font-size:.85rem;white-space:pre-wrap;font-family:ui-monospace,monospace;background:var(--bg);padding:12px;border-radius:10px;overflow:auto}
+
+/* ===== À PROPOS ===== */
+.about{background:#fff;border-top:1px solid var(--ln);padding:40px 0 48px}
+.about__in{max-width:760px}
+.about h2{font-size:1.25rem;margin:0 0 10px}
+.about h3{font-size:1.05rem;margin:22px 0 8px}
+.about p{margin:0 0 12px;line-height:1.65;font-size:.97rem}
+.about__links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+@media(max-width:600px){.filters__lab{flex:0 0 100%}body{font-size:16.5px}.wrap{padding:0 16px}.card{padding:18px;border-radius:16px}.site-footer__logo{width:220px}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+
+<!-- Matomo -->
+<script>
+  var _paq = window._paq = window._paq || [];
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="https://vigie.siweb.13080.fr/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '19']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<!-- End Matomo Code -->
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "yvlnv1fpis");
+</script>
+
+</head><body>
+<header class="site-header"><a href="https://village.13080.fr" class="site-header__logo-link" aria-label="Retour à l'accueil"><img src="https://actus.13080.fr/wp-content/uploads/2026/08/CIQ-LEA-VILLAGE-Logo-rectangulaire-blanc.png" alt="Village de Luynes" class="site-header__logo"></a></header>
+<header class="sub-header"><div class="sub-header__inner"><div class="sub-header__brand"><a href="https://village.13080.fr/" class="sub-header__site-link">village.13080.fr</a><a href="https://13080.fr" class="sub-header__back-link" aria-label="Retour vers 13080.fr">← 13080.fr</a></div>
+<input type="checkbox" id="sub-header-toggle" class="sub-header__toggle"><label for="sub-header-toggle" class="sub-header__burger" aria-label="Ouvrir le menu"><span></span><span></span><span></span></label>
+<nav class="sub-header__nav" aria-label="Menu principal"><a href="https://village.13080.fr/" class="sub-header__link">Accueil</a><a href="https://village.13080.fr/pratique" class="sub-header__link">Mon village</a><a href="https://actus.13080.fr/village" class="sub-header__link">Actualités</a>      <a href="https://village.13080.fr/bus" class="sub-header__link">Horaires des bus</a><a href="https://village.13080.fr/agenda" class="sub-header__link">Agenda</a>
+<a href="https://village.13080.fr/annuaire" class="sub-header__btn sub-header__btn--primary">Annuaire</a><a href="https://ciq.13080.fr/contact" class="sub-header__btn sub-header__btn--secondary">Nous contacter</a></nav></div></header>
+<main>
+<div class="hero"><div class="wrap">
+<h1>Agenda de Luynes</h1>
+<p>Concerts, marchés, fêtes, expositions, sorties nature… Tous les événements publiés par les offices de tourisme à Luynes et tout autour, mis à jour à chaque visite.</p>
+</div></div>
+<section class="app"><div class="wrap">
+<noscript><p>Cette page nécessite JavaScript.</p></noscript>
+<div class="layout">
+ <section class="card filters" aria-label="Filtres">
+  <div class="filters__row" role="group" aria-label="Période">
+   <span class="filters__lab">Quand ?</span>
+   <button type="button" class="chip" data-when="all" aria-pressed="true">Tout</button>
+   <button type="button" class="chip" data-when="today" aria-pressed="false">Aujourd’hui</button>
+   <button type="button" class="chip" data-when="weekend" aria-pressed="false">Ce week-end</button>
+   <button type="button" class="chip" data-when="7" aria-pressed="false">7 jours</button>
+   <button type="button" class="chip" data-when="30" aria-pressed="false">30 jours</button>
+  </div>
+  <div class="filters__row" role="group" aria-label="Distance">
+   <span class="filters__lab">Où ?</span>
+   <button type="button" class="chip" data-km="3" aria-pressed="true">Luynes (3 km)</button>
+   <button type="button" class="chip" data-km="8" aria-pressed="false">Luynes et alentours (8 km)</button>
+  </div>
+  <div class="filters__row">
+   <label class="sr" for="q">Rechercher un événement</label>
+   <input id="q" class="search" type="search" placeholder="Rechercher : concert, marché, enfants…" autocomplete="off">
+  </div>
+  <div class="status" id="status" aria-live="polite"></div>
+ </section>
+ <div id="list" class="layout" aria-live="polite"></div>
+ <section class="card" id="diag" hidden><h2>Diagnostic</h2><div class="diag" id="diagtxt"></div></section>
+</div>
+</div></section>
+<section class="about" id="a-propos"><div class="wrap"><div class="about__in">
+<h2>À propos de cet agenda</h2>
+<p>Cet agenda est construit par <strong>village.13080.fr</strong> avec l’aide de l’intelligence artificielle. Il affiche les fêtes et manifestations que les offices de tourisme saisissent dans le réseau <strong>Apidae</strong>, puis diffusent en données ouvertes sur <strong>DATAtourisme</strong>, la plateforme nationale de l’information touristique (Licence Ouverte 2.0). La page interroge ces données à chaque visite : chaque fiche indique qui l’a publiée et quand elle a été mise à jour.</p>
+<p><strong>Il n’est pas garanti sans erreur ni exhaustif.</strong> Seuls les événements déclarés à un office de tourisme y figurent. Avant de vous déplacer, vérifiez les informations auprès de l’organisateur.</p>
+<h3>Votre événement n’apparaît pas ?</h3>
+<p>Associations et organisateurs de Luynes : déclarez votre manifestation à l’Office de tourisme d’Aix-en-Provence. Une fois saisie dans Apidae, elle apparaîtra ici automatiquement, ainsi que sur les sites touristiques de la région.</p>
+<div class="about__links"><a class="btn" href="https://www.aixenprovencetourism.com/" target="_blank" rel="noopener">Office de tourisme d’Aix</a><a class="btn" href="https://explore.datatourisme.fr/" target="_blank" rel="noopener">DATAtourisme</a><a class="btn" href="https://actus.13080.fr/village" target="_blank" rel="noopener">Actualités du village</a><a class="btn" href="https://ciq.13080.fr/contact">Signaler une erreur</a></div>
+</div></div></section>
+</main>
+<footer class="site-footer"><img src="https://actus.13080.fr/wp-content/uploads/2026/08/CIQ-LEA-Logo-rectangulaire-blanc.png" alt="CIQ Léa" class="site-footer__logo"><nav class="site-footer__links" aria-label="Liens du pied de page"><a href="https://13080.fr" class="site-footer__link">Retour sur 13080.fr</a><span class="site-footer__separator">•</span><a href="https://13080.fr/mentions-legales" class="site-footer__link">Mentions légales</a><span class="site-footer__separator">•</span><a href="https://ciq.13080.fr/contact" class="site-footer__link">Nous contacter</a></nav></footer>
+<script>
+(function(){'use strict';
+/* =====================================================================
+   CONFIGURATION
+   - Les événements viennent de DATAtourisme (plateforme nationale, Licence
+     Ouverte 2.0), alimentée entre autres par le réseau Apidae, où les
+     offices de tourisme saisissent les manifestations.
+   - DT_API_KEY : clé gratuite de l'API officielle DATAtourisme, à demander
+     sur https://www.datatourisme.fr/utiliser-les-donnees/ (profil
+     « citoyen » possible). Vide : la page interroge directement le moteur
+     de recherche public d'explore.datatourisme.fr (sans clé).
+     Renseignée : l'API officielle est essayée d'abord, l'autre source sert
+     de secours. Les deux donnent les mêmes données.
+   - CENTER : centre de Luynes ; RADII : distances proposées (km).
+   - ?diag=1 dans l'adresse affiche le détail des appels.
+   ===================================================================== */
+var DT_API_KEY='';
+var CENTER={lat:43.4843,lon:5.4178};
+var RADII=[3,8];
+var MAX_KM=Math.max.apply(null,RADII);
+var CACHE_MIN=15;
+var EXPLORE_URL='https://explore.datatourisme.fr/api/_search';
+var API_URL='https://api.datatourisme.fr/v1/entertainmentAndEvent';
+var EVENT_TYPE='https://www.datatourisme.fr/ontology/core#EntertainmentAndEvent';
+var FIELDS=['uuid','uri','label','type','lastUpdate','lastUpdateDatatourisme',
+ 'hasDescription.shortDescription','hasDescription.description',
+ 'hasMainRepresentation.hasRelatedResource.locator',
+ 'takesPlaceAt.startDate','takesPlaceAt.endDate','takesPlaceAt.startTime','takesPlaceAt.endTime',
+ 'isLocatedAt.geo','isLocatedAt.address','hasContact.homepage','hasContact.telephone',
+ 'hasBookingContact.homepage','hasBookingContact.telephone','hasBeenCreatedBy','offers.textPriceSpecification'];
+
+var TYPES={Concert:'Concert',MusicEvent:'Musique',Recital:'Récital',TheaterEvent:'Théâtre',ShowEvent:'Spectacle',
+ ComedyEvent:'Humour',DanceEvent:'Danse',ScreeningEvent:'Cinéma',Cinema:'Cinéma',Exhibition:'Exposition',ExhibitionEvent:'Exposition',
+ VisualArtsEvent:'Arts visuels',Festival:'Festival',Market:'Marché',GarageSale:'Vide-grenier',BricABrac:'Brocante',SaleEvent:'Vente',
+ FairOrShow:'Salon',ChildrensEvent:'Enfants',Conference:'Conférence',Reading:'Lecture',LiteraryEvent:'Littérature',
+ Visit:'Visite',Rambling:'Randonnée',SportsEvent:'Sport',SportsCompetition:'Compétition',TrainingWorkshop:'Atelier',
+ Traineeship:'Stage',FoodEvent:'Gastronomie',TraditionalCelebration:'Fête traditionnelle',ReligiousEvent:'Religieux',
+ Parade:'Défilé',OpenDay:'Portes ouvertes',LocalAnimation:'Animation',SocialEvent:'Rencontre',CulturalEvent:'Culture',
+ BusinessEvent:'Professionnel',Game:'Jeu'};
+var ORDER=['Concert','Recital','TheaterEvent','ComedyEvent','DanceEvent','ScreeningEvent','Cinema','ExhibitionEvent','Exhibition',
+ 'VisualArtsEvent','Festival','Market','GarageSale','BricABrac','FairOrShow','SaleEvent','ChildrensEvent','Conference','Reading',
+ 'Visit','Rambling','SportsCompetition','SportsEvent','TrainingWorkshop','Traineeship','FoodEvent','TraditionalCelebration',
+ 'Parade','OpenDay','ReligiousEvent','LiteraryEvent','MusicEvent','ShowEvent','LocalAnimation','SocialEvent','Game','BusinessEvent','CulturalEvent'];
+
+/* ---------- état ---------- */
+var state={when:'all',km:RADII[0],q:'',events:[],loadedAt:null,source:'',loading:false,error:null};
+var log=[];var DIAG=/[?&]diag=1/.test(location.search);
+function L(m){log.push(new Date().toLocaleTimeString('fr-FR')+'  '+m);if(DIAG){$('diag').hidden=false;$('diagtxt').textContent=log.join('\n')}}
+function $(id){return document.getElementById(id)}
+
+/* ---------- utilitaires de lecture (valeur simple ou liste, textes multilingues) ---------- */
+function arr(v){return v==null?[]:Array.isArray(v)?v:[v]}
+function g(o,k){if(!o||typeof o!=='object')return undefined;if(o[k]!==undefined)return o[k];
+ var p=['schema:','rdfs:','foaf:','ebucore:',':'];for(var i=0;i<p.length;i++)if(o[p[i]+k]!==undefined)return o[p[i]+k];return undefined}
+function txt(v){if(v==null)return'';if(typeof v==='string')return v.trim();if(typeof v==='number')return String(v);
+ if(Array.isArray(v)){for(var i=0;i<v.length;i++){var t=txt(v[i]);if(t)return t}return''}
+ if(typeof v==='object'){var k=['@fr','fr','@value','@en','en'];for(var j=0;j<k.length;j++)if(v[k[j]]!=null){var s=txt(v[k[j]]);if(s)return s}
+  for(var x in v){if(x.charAt(0)!=='@'||x.length<=4){var u=txt(v[x]);if(u)return u}}}return''}
+function strs(v){var out=[];arr(v).forEach(function(x){var t=txt(x);if(t)out.push(t)});return out}
+function clean(s){if(!s)return'';var t=document.createElement('textarea');t.innerHTML=s.replace(/<br\s*\/?>|<\/p>/gi,'\n').replace(/<[^>]*>/g,'');return t.value.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim()}
+function safeUrl(u){u=txt(u);return /^https?:\/\//i.test(u)?u:''}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function km(a,b,c,d){var R=6371,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h))}
+function pad(n){return(n<10?'0':'')+n}
+function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function day0(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function parseDay(s){s=txt(s).slice(0,10);var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);return m?new Date(+m[1],+m[2]-1,+m[3]):null}
+function parseTime(s){s=txt(s);var m=/(\d{1,2}):(\d{2})/.exec(s);return m?pad(+m[1])+':'+m[2]:''}
+var JOURS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+var MAB=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+var MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+function fDay(d,withYear){var s=JOURS[d.getDay()]+' '+(d.getDate()===1?'1er':d.getDate())+' '+MOIS[d.getMonth()];
+ if(withYear||d.getFullYear()!==new Date().getFullYear())s+=' '+d.getFullYear();return s}
+function fShort(d){return d.getDate()+' '+MOIS[d.getMonth()]+(d.getFullYear()!==new Date().getFullYear()?' '+d.getFullYear():'')}
+function fH(t){return t?t.replace(':','h').replace(/h00$/,'h'):''}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+
+/* ---------- transformation d'une fiche DATAtourisme ---------- */
+function shortType(t){t=String(t);var i=Math.max(t.lastIndexOf('#'),t.lastIndexOf('/'),t.lastIndexOf(':'));return i>=0?t.slice(i+1):t}
+function toEvent(o){
+ var title=txt(g(o,'label'));if(!title)return null;
+ var loc=arr(g(o,'isLocatedAt'))[0]||{};var geo=arr(g(loc,'geo'))[0]||{};
+ var lat=parseFloat(txt(g(geo,'latitude'))),lon=parseFloat(txt(g(geo,'longitude')));
+ if(isNaN(lat)||isNaN(lon)){var gp=g(loc,'geoPoint');if(gp){if(typeof gp==='string'){var p=gp.split(',');lat=+p[0];lon=+p[1]}else{lat=+gp.lat;lon=+gp.lon}}}
+ var dist=(isNaN(lat)||isNaN(lon))?null:km(CENTER.lat,CENTER.lon,lat,lon);
+ var ad=arr(g(loc,'address'))[0]||{};
+ var city=txt(g(ad,'addressLocality'))||txt(g(arr(g(ad,'hasAddressCity'))[0],'label'));
+ var street=strs(g(ad,'streetAddress')).filter(function(l){return norm(l)!==norm(city)});
+ var place=street.concat([(txt(g(ad,'postalCode'))+' '+city).trim()]).filter(Boolean).join(', ');
+ var periods=[];
+ arr(g(o,'takesPlaceAt')).forEach(function(p){
+  var s=parseDay(g(p,'startDate')),e=parseDay(g(p,'endDate'))||s;if(!s)return;if(e<s)e=s;
+  periods.push({s:s,e:e,st:parseTime(g(p,'startTime')),et:parseTime(g(p,'endTime'))})});
+ periods.sort(function(a,b){return a.s-b.s||(a.st<b.st?-1:1)});
+ var seen={};periods=periods.filter(function(p){var k=ymd(p.s)+ymd(p.e)+p.st+p.et;if(seen[k])return false;seen[k]=1;return true});
+ if(!periods.length)return null;
+ var types=arr(g(o,'type')).map(shortType),cat='';
+ for(var i=0;i<ORDER.length;i++)if(types.indexOf(ORDER[i])>=0){cat=TYPES[ORDER[i]];break}
+ var d=arr(g(o,'hasDescription'))[0]||{};
+ var shortD=clean(txt(g(d,'shortDescription'))),longD=clean(txt(g(d,'description')));
+ var img=safeUrl(g(arr(g(arr(g(o,'hasMainRepresentation'))[0],'hasRelatedResource'))[0],'locator'));
+ var book='',web='',tel='';
+ arr(g(o,'hasBookingContact')).forEach(function(c){book=book||safeUrl(g(c,'homepage'));tel=tel||txt(g(c,'telephone'))});
+ arr(g(o,'hasContact')).forEach(function(c){web=web||safeUrl(g(c,'homepage'));tel=tel||txt(g(c,'telephone'))});
+ if(web===book)web='';
+ var by=arr(g(o,'hasBeenCreatedBy')).map(function(c){return txt(g(c,'legalName'))||txt(g(c,'label'))||txt(c)}).filter(Boolean)[0]||'';
+ var upd=parseDay(g(o,'lastUpdate'))||parseDay(g(o,'lastUpdateDatatourisme'));
+ var price=strs(arr(g(o,'offers')).map(function(x){return g(x,'textPriceSpecification')}))[0]||'';
+ return{id:txt(g(o,'uuid'))||txt(g(o,'uri'))||title+ymd(periods[0].s),uri:safeUrl(g(o,'uri')),title:title,cat:cat,
+  lat:lat,lon:lon,dist:dist,place:place,city:city,periods:periods,shortD:shortD,longD:longD,img:img,book:book,web:web,tel:tel,by:by,upd:upd,price:price,
+  hay:norm([title,cat,shortD,longD,place].join(' '))};
+}
+
+/* ---------- récupération des données ---------- */
+function timeoutFetch(url,opt,ms){var c=window.AbortController?new AbortController():null;var t=setTimeout(function(){c&&c.abort()},ms||15000);
+ opt=opt||{};if(c)opt.signal=c.signal;return fetch(url,opt).finally(function(){clearTimeout(t)})}
+function fromExplore(today){
+ var body={size:300,from:0,_source:{includes:FIELDS.concat(['isLocatedAt.geoPoint'])},
+  query:{bool:{filter:[{term:{type:EVENT_TYPE}},
+   {geo_distance:{distance:MAX_KM+'km','isLocatedAt.geoPoint':{lat:CENTER.lat,lon:CENTER.lon}}},
+   {range:{'takesPlaceAt.endDate':{gte:today}}}]}}};
+ L('Source sans clé : '+EXPLORE_URL);
+ return timeoutFetch(EXPLORE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+ .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+ .then(function(j){var h=(j&&j.hits&&j.hits.hits)||null;if(!h)throw new Error('réponse inattendue');
+  L('→ '+h.length+' fiches reçues');return h.map(function(x){return x._source||{}})});
+}
+function fromApi(today){
+ var qs='?fields='+encodeURIComponent(FIELDS.join(','))+'&lang=fr&page_size=100'+
+  '&geo_distance='+encodeURIComponent(CENTER.lat+','+CENTER.lon+','+MAX_KM+'km')+
+  '&filters='+encodeURIComponent('takesPlaceAt.endDate[gte]='+today);
+ var out=[],pages=0;L('API officielle : '+API_URL);
+ function page(url){return timeoutFetch(url,{headers:{'X-API-Key':DT_API_KEY,'Accept':'application/json'}})
+  .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+  .then(function(j){out=out.concat(j.objects||[]);pages++;var n=j.meta&&j.meta.next;
+   L('→ page '+pages+' : '+(j.objects||[]).length+' fiches (total annoncé '+(j.meta&&j.meta.total)+')');
+   if(n&&pages<5){if(!/^https?:/.test(n))n='https://api.datatourisme.fr'+(n.charAt(0)==='/'?'':'/v1/')+n;return page(n)}return out})}
+ return page(API_URL+qs);
+}
+function load(force){
+ if(state.loading)return;var today=ymd(new Date());var ck='agenda13080:v1';
+ if(!force){try{var c=JSON.parse(localStorage.getItem(ck)||'null');
+  if(c&&c.day===today&&Date.now()-c.t<CACHE_MIN*60000&&c.raw){L('Données reprises du cache ('+c.raw.length+' fiches)');apply(c.raw,c.src,new Date(c.t));return}}catch(e){}}
+ state.loading=true;state.error=null;render();
+ var tries=DT_API_KEY?[['API DATAtourisme',fromApi],['DATAtourisme (explore)',fromExplore]]:[['DATAtourisme (explore)',fromExplore]];
+ (function next(i){
+  if(i>=tries.length){state.loading=false;state.error='unreachable';render();return}
+  tries[i][1](today).then(function(raw){
+   state.loading=false;apply(raw,tries[i][0],new Date());
+   try{localStorage.setItem(ck,JSON.stringify({day:today,t:Date.now(),src:tries[i][0],raw:raw}))}catch(e){L('Cache indisponible : '+e.message)}
+  }).catch(function(e){L('✗ '+tries[i][0]+' : '+(e&&e.name==='AbortError'?'délai dépassé':(e&&e.message)||e));
+   if(window.console)console.warn('[agenda]',tries[i][0],e);next(i+1)});
+ })(0);
+}
+function apply(raw,src,when){
+ var map={};raw.forEach(function(o){var e=null;try{e=toEvent(o)}catch(x){L('Fiche ignorée : '+x.message)}
+  if(e&&e.dist!=null&&e.dist<=MAX_KM+.5&&!map[e.id])map[e.id]=e});
+ state.events=Object.keys(map).map(function(k){return map[k]});state.source=src;state.loadedAt=when;
+ L(state.events.length+' événements retenus dans un rayon de '+MAX_KM+' km');render();
+}
+
+/* ---------- filtres ---------- */
+function windowFor(w){var t=day0(new Date());
+ if(w==='today')return[t,t];
+ if(w==='weekend'){var dow=t.getDay();if(dow===6)return[t,addDays(t,1)];if(dow===0)return[t,t];var sat=addDays(t,6-dow);return[sat,addDays(sat,1)]}
+ if(w==='7')return[t,addDays(t,6)];if(w==='30')return[t,addDays(t,29)];return[t,null]}
+function view(){
+ var win=windowFor(state.when),from=win[0],to=win[1],q=norm(state.q).split(/\s+/).filter(Boolean),out=[];
+ state.events.forEach(function(e){
+  if(e.dist>state.km+.05)return;
+  if(q.length&&!q.every(function(w){return e.hay.indexOf(w)>=0}))return;
+  var fut=e.periods.filter(function(p){return p.e>=from});if(!fut.length)return;
+  var hit=fut.filter(function(p){return!to||p.s<=to});if(!hit.length)return;
+  var p=hit[0],today=day0(new Date());
+  var ongoing=p.s<today||(p.e>p.s&&p.s<=today);
+  out.push({e:e,p:p,fut:fut,ongoing:ongoing,key:ongoing?today:(p.s<from?from:p.s)});
+ });
+ out.sort(function(a,b){return (b.ongoing-a.ongoing)||a.key-b.key||((a.p.st||'99')<(b.p.st||'99')?-1:(a.p.st||'99')>(b.p.st||'99')?1:0)||a.e.title.localeCompare(b.e.title,'fr')});
+ return out;
+}
+
+/* ---------- affichage ---------- */
+function whenText(p){var t;
+ if(+p.s===+p.e){t=cap(fDay(p.s));if(p.st&&p.et&&p.et!==p.st)t+=', de '+fH(p.st)+' à '+fH(p.et);else if(p.st)t+=' à '+fH(p.st)}
+ else{t='Du '+fShort(p.s)+' au '+fShort(p.e);if(p.st&&p.et&&p.et!==p.st)t+=', de '+fH(p.st)+' à '+fH(p.et);else if(p.st)t+=', à '+fH(p.st)}
+ return t}
+function trunc(s,n){if(s.length<=n)return s;var c=s.slice(0,n);return c.slice(0,c.lastIndexOf(' ')>n*.6?c.lastIndexOf(' '):n).replace(/[\s,;:.–-]+$/,'')+'…'}
+function card(v,i){var e=v.e,p=v.p,h='';
+ h+='<article class="card ev">';
+ if(e.img)h+='<img class="ev__img" src="'+esc(e.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-ph="'+esc(p.s.getDate()+'|'+MAB[p.s.getMonth()])+'">';
+ else h+='<div class="ev__ph" aria-hidden="true"><b>'+p.s.getDate()+'</b><small>'+esc(MAB[p.s.getMonth()])+'</small></div>';
+ h+='<div><div class="ev__tags">';
+ if(v.ongoing)h+='<span class="tag tag--now">En cours</span>';
+ if(e.cat)h+='<span class="tag">'+esc(e.cat)+'</span>';
+ h+='<span class="tag">'+(e.dist<1?'à '+Math.round(e.dist*1000/50)*50+' m':'à '+e.dist.toFixed(1).replace('.',',')+' km')+'</span></div>';
+ h+='<h2>'+esc(e.title)+'</h2>';
+ h+='<p class="ev__when">'+esc(whenText(p))+'</p>';
+ if(e.place)h+='<p class="ev__where">'+esc(e.place)+'</p>';
+ var base=e.shortD||e.longD;if(base)h+='<p class="ev__desc">'+esc(trunc(base,260))+'</p>';
+ var more=e.longD&&e.longD!==e.shortD&&(e.shortD||e.longD.length>260);
+ var others=v.fut.filter(function(x){return x!==p});
+ if(more||e.price)h+='<details><summary>En savoir plus</summary>'+(more?'<p>'+esc(e.longD)+'</p>':'')+(e.price?'<p><strong>Tarifs :</strong> '+esc(e.price)+'</p>':'')+'</details>';
+ if(others.length){h+='<details><summary>'+others.length+(others.length>1?' autres dates':' autre date')+'</summary><ul>';
+  others.slice(0,20).forEach(function(x){h+='<li>'+esc(whenText(x))+'</li>'});if(others.length>20)h+='<li>…</li>';h+='</ul></details>'}
+ h+='<div class="ev__acts">';
+ if(e.book)h+='<a class="btn btn--sm btn--gold" href="'+esc(e.book)+'" target="_blank" rel="noopener">Réserver</a>';
+ if(e.web)h+='<a class="btn btn--sm" href="'+esc(e.web)+'" target="_blank" rel="noopener">Plus d’infos</a>';
+ if(e.tel)h+='<a class="btn btn--sm" href="tel:'+esc(e.tel.replace(/[^\d+]/g,''))+'">'+esc(e.tel)+'</a>';
+ h+='<a class="btn btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination='+e.lat+','+e.lon+'" target="_blank" rel="noopener">Y aller</a>';
+ h+='<button type="button" class="btn btn--sm" data-ics="'+i+'">Ajouter à mon agenda</button>';
+ h+='</div>';
+ var src=[];if(e.by)src.push('Publié par '+esc(e.by));if(e.upd)src.push('mis à jour le '+e.upd.toLocaleDateString('fr-FR'));src.push('source DATAtourisme');
+ h+='<p class="ev__src">'+src.join(' · ')+'</p></div></article>';
+ return h}
+var current=[];
+function render(){
+ document.querySelectorAll('[data-when]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.when===state.when))});
+ document.querySelectorAll('[data-km]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.km===state.km))});
+ var list=$('list'),st=$('status');
+ if(state.loading&&!state.events.length){st.innerHTML='<span>Chargement des événements…</span>';list.innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div>';return}
+ if(state.error&&!state.events.length){st.innerHTML='<span>Source indisponible</span><button type="button" class="linkbtn" data-reload>Réessayer</button>';
+  list.innerHTML='<section class="card empty"><h2>L’agenda n’a pas pu être chargé</h2><p>La plateforme de données touristiques ne répond pas pour le moment. Réessayez dans quelques instants, ou consultez directement l’agenda de l’office de tourisme.</p>'+
+  '<button type="button" class="btn btn--gold" data-reload>Réessayer</button><a class="btn" href="https://www.aixenprovencetourism.com/" target="_blank" rel="noopener">Office de tourisme d’Aix</a></section>';return}
+ current=view();
+ var t=state.loadedAt;
+ st.innerHTML='<span><b>'+current.length+'</b> événement'+(current.length>1?'s':'')+(t?' · actualisé à '+pad(t.getHours())+'h'+pad(t.getMinutes()):'')+'</span><button type="button" class="linkbtn" data-reload>Actualiser</button>';
+ if(!current.length){var other=state.km<MAX_KM?'<button type="button" class="btn" data-km-set="'+MAX_KM+'">Élargir à '+MAX_KM+' km</button>':'';
+  var all=state.when!=='all'?'<button type="button" class="btn" data-when-set="all">Voir toutes les dates</button>':'';
+  list.innerHTML='<section class="card empty"><h2>Aucun événement trouvé</h2><p>'+(state.q?'Aucun résultat pour cette recherche avec ces filtres.':'Aucune manifestation n’est publiée pour cette période et cette zone.')+'</p>'+other+all+'</section>';return}
+ var h='',last='',inNow=false;
+ current.forEach(function(v,i){
+  var label=v.ongoing?'En ce moment':(function(){var d=v.key,t0=day0(new Date());if(+d===+t0)return'Aujourd’hui';if(+d===+addDays(t0,1))return'Demain';return cap(fDay(d))})();
+  if(label!==last){h+='<h2 class="day">'+esc(label)+'</h2>';last=label}
+  h+=card(v,i)});
+ list.innerHTML=h;
+ list.querySelectorAll('img.ev__img').forEach(function(im){im.addEventListener('error',function(){var p=(im.dataset.ph||'|').split('|');var d=document.createElement('div');d.className='ev__ph';d.setAttribute('aria-hidden','true');d.innerHTML='<b>'+esc(p[0])+'</b><small>'+esc(p[1])+'</small>';im.replaceWith(d)},{once:true})});
+}
+
+/* ---------- export calendrier (.ics) ---------- */
+function icsEsc(s){return String(s||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/[,;]/g,function(c){return'\\'+c})}
+function icsFold(l){var o='';while(l.length>74){o+=l.slice(0,74)+'\r\n ';l=l.slice(74)}return o+l}
+function ics(v){var e=v.e,p=v.p,L2=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//village.13080.fr//Agenda//FR','BEGIN:VEVENT',
+ 'UID:'+icsEsc(e.id)+'@village.13080.fr','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'')];
+ var d=function(x){return ymd(x).replace(/-/g,'')};
+ if(p.st){L2.push('DTSTART;TZID=Europe/Paris:'+d(p.s)+'T'+p.st.replace(':','')+'00');
+  L2.push('DTEND;TZID=Europe/Paris:'+d(p.e)+'T'+(p.et&&(p.et>p.st||+p.e>+p.s)?p.et:(pad(Math.min(23,+p.st.slice(0,2)+2))+p.st.slice(2))).replace(':','')+'00')}
+ else{L2.push('DTSTART;VALUE=DATE:'+d(p.s));L2.push('DTEND;VALUE=DATE:'+d(addDays(p.e,1)))}
+ L2.push('SUMMARY:'+icsEsc(e.title));if(e.place)L2.push('LOCATION:'+icsEsc(e.place));
+ L2.push('DESCRIPTION:'+icsEsc(trunc(e.shortD||e.longD||'',600)+(e.web||e.book?'\n'+(e.book||e.web):'')));
+ if(e.web||e.book)L2.push('URL:'+(e.book||e.web));L2.push('END:VEVENT','END:VCALENDAR');
+ var blob=new Blob([L2.map(icsFold).join('\r\n')],{type:'text/calendar;charset=utf-8'});var a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download=norm(e.title).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)+'.ics';
+ document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000)}
+
+/* ---------- interactions, adresse partageable ---------- */
+function toURL(){try{var u=new URL(location.href);u.searchParams.delete('quand');u.searchParams.delete('km');u.searchParams.delete('q');
+ if(state.when!=='all')u.searchParams.set('quand',state.when);if(state.km!==RADII[0])u.searchParams.set('km',state.km);if(state.q)u.searchParams.set('q',state.q);
+ history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}}
+function fromURL(){try{var u=new URL(location.href),w=u.searchParams.get('quand'),k=+u.searchParams.get('km'),q=u.searchParams.get('q');
+ if(['all','today','weekend','7','30'].indexOf(w)>=0)state.when=w;if(RADII.indexOf(k)>=0)state.km=k;if(q){state.q=q;$('q').value=q}}catch(e){}}
+document.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.when){state.when=b.dataset.when;toURL();render()}
+ else if(b.dataset.km){state.km=+b.dataset.km;toURL();render()}
+ else if(b.dataset.kmSet){state.km=+b.dataset.kmSet;toURL();render()}
+ else if(b.dataset.whenSet){state.when=b.dataset.whenSet;toURL();render()}
+ else if(b.hasAttribute('data-reload'))load(true);
+ else if(b.dataset.ics!=null&&current[+b.dataset.ics])ics(current[+b.dataset.ics]);});
+var qt;$('q').addEventListener('input',function(){clearTimeout(qt);qt=setTimeout(function(){state.q=$('q').value.trim();toURL();render()},200)});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&state.loadedAt&&Date.now()-state.loadedAt>CACHE_MIN*60000)load(true)});
+
+/* ---------- démarrage ---------- */
+fromURL();render();load(false);
+})();
+</script></body></html>
