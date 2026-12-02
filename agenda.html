@@ -140,6 +140,7 @@ button{-webkit-tap-highlight-color:transparent}
 .det__body{margin-top:22px;font-size:1.02rem;line-height:1.7;white-space:pre-line}
 .det__src{margin-top:22px;padding-top:14px;border-top:1px solid var(--ln);font-size:.85rem;color:var(--mut);line-height:1.6}
 .det__src a{color:var(--gd);font-weight:600}
+.share{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;z-index:2000;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 @media(max-width:860px){.det__grid{grid-template-columns:1fr}.det__media{position:static}.det__poster img{max-height:520px}}
 
@@ -498,13 +499,14 @@ function renderDetail(){
  if(e.web)h+='<a class="btn" href="'+esc(e.web)+'" target="_blank" rel="noopener">Site de l’organisateur</a>';
  if(e.tel)h+='<a class="btn" href="tel:'+esc(e.tel.replace(/[^\d+]/g,''))+'">'+esc(e.tel)+'</a>';
  if(!done)h+='<button type="button" class="btn" data-ics-detail>Ajouter à mon agenda</button>';
- h+='<button type="button" class="btn" data-share>Partager</button></div>';
+ h+='</div>';
  if(e.place||!isNaN(e.lat)){h+='<div class="det__box"><h2>Lieu</h2>'+(e.place?'<p style="margin:0;font-weight:600">'+esc(e.place)+'</p>':'');
   if(!isNaN(e.lat)&&!isNaN(e.lon)){var dx=.006,dy=.0035;
    h+='<iframe class="det__map" title="Plan d’accès" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox='+(e.lon-dx)+','+(e.lat-dy)+','+(e.lon+dx)+','+(e.lat+dy)+'&amp;layer=mapnik&amp;marker='+e.lat+','+e.lon+'"></iframe>';
    h+='<p style="margin:8px 0 0"><a class="btn btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination='+e.lat+','+e.lon+'" target="_blank" rel="noopener">Itinéraire</a></p>'}
   h+='</div>'}
  var body=e.longD||e.shortD;if(body)h+='<div class="det__body">'+esc(body)+'</div>';
+ h+=shareBox(e,p,done);
  if(e.price)h+='<div class="det__box"><h2>Tarifs</h2><p style="margin:0">'+esc(e.price)+'</p></div>';
  var src=[];if(e.by)src.push('Publié par <strong>'+esc(e.by)+'</strong>');if(e.upd)src.push('mis à jour le '+e.upd.toLocaleDateString('fr-FR'));
  h+='<p class="det__src">'+src.join(' · ')+(src.length?'<br>':'')+'Données : DATAtourisme / Apidae (Licence Ouverte 2.0). Vérifiez les informations auprès de l’organisateur avant de vous déplacer. <a href="https://ciq.13080.fr/contact">Signaler une erreur</a></p>';
@@ -512,6 +514,20 @@ function renderDetail(){
  box.innerHTML=h;
  var pi=$('posterImg');if(pi)pi.addEventListener('error',function(){var d=document.createElement('div');d.className='det__ph';d.innerHTML='<b>'+p.s.getDate()+'</b><small>'+esc(MAB[p.s.getMonth()])+'</small>';$('poster').replaceWith(d)},{once:true});
 }
+function shareBox(e,p,done){
+ var url='https://village.13080.fr/agenda?e='+encodeURIComponent(e.slug);
+ var line=e.title+' – '+whenText(p)+(e.place?' – '+e.place:'');
+ var msg=line+'\n'+url,enc=encodeURIComponent;
+ var h='<div class="det__box"><h2>Partager cet événement</h2><div class="share">';
+ if(navigator.share)h+='<button type="button" class="btn btn--sm" data-share>Partager…</button>';
+ h+='<a class="btn btn--sm" href="https://www.facebook.com/sharer/sharer.php?u='+enc(url)+'" target="_blank" rel="noopener">Facebook</a>';
+ h+='<a class="btn btn--sm" href="https://wa.me/?text='+enc(msg)+'" target="_blank" rel="noopener">WhatsApp</a>';
+ h+='<a class="btn btn--sm" href="sms:?&amp;body='+enc(msg)+'">SMS</a>';
+ h+='<a class="btn btn--sm" href="mailto:?subject='+enc(e.title)+'&amp;body='+enc('Bonjour,\n\nCet événement à Luynes pourrait vous intéresser :\n\n'+line+'\n\n'+url)+'">E-mail</a>';
+ h+='<button type="button" class="btn btn--sm" data-copy>Copier le lien</button>';
+ h+='</div></div>';return h}
+function copyLink(){var e=detailEvent;if(!e)return;var url='https://village.13080.fr/agenda?e='+encodeURIComponent(e.slug);
+ if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){toast('Lien copié')},function(){prompt('Copiez ce lien :',url)});else prompt('Copiez ce lien :',url)}
 function toast(m){var t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2200)}
 function share(){var e=detailEvent;if(!e)return;var url='https://village.13080.fr/agenda?e='+encodeURIComponent(e.slug);
  if(navigator.share){navigator.share({title:e.title,text:e.title+' – '+whenText(futureOf(e)[0]||e.periods[0]),url:url}).catch(function(){});return}
@@ -575,6 +591,7 @@ document.addEventListener('click',function(ev){var b=ev.target.closest('button')
  else if(b.dataset.ics!=null&&current[+b.dataset.ics])ics(current[+b.dataset.ics]);
  else if(b.hasAttribute('data-ics-detail')&&detailEvent)ics({e:detailEvent,p:futureOf(detailEvent)[0]||detailEvent.periods[0]});
  else if(b.hasAttribute('data-share'))share();
+ else if(b.hasAttribute('data-copy'))copyLink();
  else if(b.dataset.img!=null&&detailEvent){var im=detailEvent.imgs[+b.dataset.img];if(!im)return;$('posterImg').src=im.u;$('poster').href=im.u;$('posterCr').textContent=im.c?'© '+im.c.replace(/^©\s*/,''):'';
   document.querySelectorAll('[data-img]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))})}});
 var qt;$('q').addEventListener('input',function(){clearTimeout(qt);qt=setTimeout(function(){state.q=$('q').value.trim();toURL();render()},200)});
