@@ -314,15 +314,15 @@ function fromExplore(today){
   L('→ '+h.length+' fiches reçues');return h.map(function(x){return x._source||{}})});
 }
 function fromApi(today){
- var qs='?fields='+encodeURIComponent(FIELDS.join(','))+'&lang=fr&page_size=100'+
+ var qs='?api_key='+encodeURIComponent(DT_API_KEY)+'&fields='+encodeURIComponent(FIELDS.join(','))+'&lang=fr&page_size=100'+
   '&geo_distance='+encodeURIComponent(CENTER.lat+','+CENTER.lon+','+MAX_KM+'km')+
   '&filters='+encodeURIComponent('takesPlaceAt.endDate[gte]='+today);
  var out=[],pages=0;L('API officielle : '+API_URL);
- function page(url){return timeoutFetch(url,{headers:{'X-API-Key':DT_API_KEY,'Accept':'application/json'}})
+ function page(url){return timeoutFetch(url)
   .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
   .then(function(j){out=out.concat(j.objects||[]);pages++;var n=j.meta&&j.meta.next;
    L('→ page '+pages+' : '+(j.objects||[]).length+' fiches (total annoncé '+(j.meta&&j.meta.total)+')');
-   if(n&&pages<5){if(!/^https?:/.test(n))n='https://api.datatourisme.fr'+(n.charAt(0)==='/'?'':'/v1/')+n;return page(n)}return out})}
+   if(n&&pages<5){if(!/^https?:/.test(n))n='https://api.datatourisme.fr'+(n.charAt(0)==='/'?'':'/v1/')+n;if(n.indexOf('api_key=')<0)n+=(n.indexOf('?')<0?'?':'&')+'api_key='+encodeURIComponent(DT_API_KEY);return page(n)}return out})}
  return page(API_URL+qs);
 }
 function load(force){
