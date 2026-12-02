@@ -60,7 +60,7 @@ button{-webkit-tap-highlight-color:transparent}
 
 /* ===== STRUCTURE ===== */
 .app{background:var(--bg);padding:20px 0 56px}
-.layout{display:grid;gap:16px;max-width:860px;margin:0 auto}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:860px;margin:0 auto}
 #list{width:100%}
 .card{background:#fff;border:1px solid var(--ln);border-radius:var(--r);padding:22px;box-shadow:0 1px 2px rgba(36,46,99,.05),0 8px 28px rgba(36,46,99,.06)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border:2px solid var(--navy);border-radius:12px;background:#fff;font-weight:600;cursor:pointer;text-decoration:none;transition:background-color .15s}
@@ -69,13 +69,23 @@ button{-webkit-tap-highlight-color:transparent}
 .btn--gold{background:var(--gold);border-color:var(--gold)}.btn--gold:hover{background:#e6b100}
 
 /* ===== FILTRES ===== */
-.filters{display:grid;gap:14px}
+.filters{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:16px 18px}
+.filters__top{display:flex;gap:10px;align-items:center}
+.fbtn{flex:none;min-height:44px;gap:8px}
+.fbtn[aria-expanded=true]{background:var(--navy);color:#fff}
+.fbtn__n{min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--gold);color:var(--navy);font-size:.8rem;line-height:22px;text-align:center}
+.fpanel{display:grid;gap:12px;padding-top:4px}
+.fpanel[hidden]{display:none}
+.fpanel__foot{margin:0;text-align:right}
+.status__txt{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.status .views{padding:3px;border-radius:12px}
+.status .views button{min-height:34px;padding:4px 12px;font-size:.9rem}
 .filters__row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .filters__lab{font-size:.9rem;color:var(--mut);font-weight:600;margin-right:4px;min-width:72px}
 .chip{min-height:44px;padding:6px 16px;border:2px solid rgba(36,46,99,.22);border-radius:999px;background:#fff;font-weight:600;cursor:pointer;font-size:.95rem}
 .chip:hover{border-color:var(--navy)}
 .chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-.search{flex:1;min-width:200px;min-height:44px;padding:8px 14px;border:2px solid rgba(36,46,99,.22);border-radius:12px;background:#fff}
+.search{flex:1;min-width:0;min-height:44px;padding:8px 14px;border:2px solid rgba(36,46,99,.22);border-radius:12px;background:#fff}
 .search:focus{border-color:var(--navy);outline:none}
 .status{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:.9rem;color:var(--mut);padding-top:12px;border-top:1px solid var(--ln)}
 .status b{color:var(--navy)}
@@ -203,7 +213,7 @@ button{-webkit-tap-highlight-color:transparent}
 .about h3{font-size:1.05rem;margin:22px 0 8px}
 .about p{margin:0 0 12px;line-height:1.65;font-size:.97rem}
 .about__links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-@media(max-width:600px){.filters__lab{flex:0 0 100%}body{font-size:16.5px}.wrap{padding:0 16px}.card{padding:18px;border-radius:16px}.site-footer__logo{width:220px}}
+@media(max-width:600px){.filters__lab{flex:0 0 100%}.status{flex-direction:column-reverse;align-items:stretch}.status .views{width:100%}.status .views button{flex:1}.status__txt{justify-content:space-between}body{font-size:16.5px}.wrap{padding:0 16px}.card{padding:18px;border-radius:16px}.site-footer__logo{width:220px}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 
@@ -246,6 +256,12 @@ button{-webkit-tap-highlight-color:transparent}
 <noscript><p>Cette page nécessite JavaScript.</p></noscript>
 <div class="layout">
  <section class="card filters" aria-label="Filtres">
+  <div class="filters__top">
+   <label class="sr" for="q">Rechercher un événement</label>
+   <input id="q" class="search" type="search" placeholder="Rechercher : concert, marché, enfants…" autocomplete="off">
+   <button type="button" class="btn fbtn" id="fbtn" aria-expanded="false" aria-controls="fpanel">Filtres<span class="fbtn__n" id="fbtnN" hidden></span></button>
+  </div>
+  <div class="fpanel" id="fpanel" hidden>
   <div class="filters__row" role="group" aria-label="Période">
    <span class="filters__lab">Quand ?</span>
    <button type="button" class="chip" data-when="all" aria-pressed="true">Tout</button>
@@ -265,17 +281,17 @@ button{-webkit-tap-highlight-color:transparent}
    <button type="button" class="chip chip--toggle" data-free aria-pressed="false">Gratuit</button>
    <button type="button" class="chip chip--toggle" data-favs aria-pressed="false">♥ Mes événements</button>
   </div>
-  <div class="filters__row">
-   <label class="sr" for="q">Rechercher un événement</label>
-   <input id="q" class="search" type="search" placeholder="Rechercher : concert, marché, enfants…" autocomplete="off">
+   <p class="fpanel__foot"><button type="button" class="linkbtn" data-clear>Tout effacer</button></p>
   </div>
-  <div class="status" id="status" aria-live="polite"></div>
+  <div class="status">
+   <div class="views" role="tablist" aria-label="Affichage">
+    <button type="button" role="tab" data-mode="list" aria-selected="true">Liste</button>
+    <button type="button" role="tab" data-mode="cal" aria-selected="false">Calendrier</button>
+    <button type="button" role="tab" data-mode="map" aria-selected="false">Carte</button>
+   </div>
+   <div class="status__txt" id="status" aria-live="polite"></div>
+  </div>
  </section>
- <div class="views" role="tablist" aria-label="Affichage">
-  <button type="button" role="tab" data-mode="list" aria-selected="true">Liste</button>
-  <button type="button" role="tab" data-mode="cal" aria-selected="false">Calendrier</button>
-  <button type="button" role="tab" data-mode="map" aria-selected="false">Carte</button>
- </div>
  <div id="list" class="layout" aria-live="polite"></div>
  <section class="card" id="diag" hidden><h2>Diagnostic</h2><div class="diag" id="diagtxt"></div></section>
 </div>
@@ -752,6 +768,7 @@ function render(){
  var fb=document.querySelector('[data-favs]'),fc=favCount();fb.setAttribute('aria-pressed',String(state.favs));fb.textContent='♥ Mes événements'+(fc?' ('+fc+')':'');
  document.querySelectorAll('[data-mode]').forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.mode===state.mode))});
  renderThemes();
+ var nAct=(state.when!=='all')+(state.km!==RADII[0])+(!!state.theme)+state.free+state.favs,bn=$('fbtnN');bn.hidden=!nAct;bn.textContent=nAct;
  var list=$('list'),st=$('status');
  if(state.loading&&!state.events.length){st.innerHTML='<span>Chargement des événements…</span>';list.innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div>';return}
  if(state.error&&!state.events.length){st.innerHTML='<span>Source indisponible</span><button type="button" class="linkbtn" data-reload>Réessayer</button>';
@@ -811,10 +828,11 @@ function fromURL(){try{var u=new URL(location.href),w=u.searchParams.get('quand'
 document.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;
  if(b.dataset.fav!=null){var on=toggleFav(b.dataset.fav);var fe=state.events.filter(function(x){return x.id===b.dataset.fav})[0]||detailEvent;track(on?'Ajouter aux favoris':'Retirer des favoris',fe?fe.title:'');
   if(DETAIL){var big=b.classList.contains('det__fav');b.outerHTML=favButton(detailEvent,big)}else render();return}
+ if(b.id==='fbtn'){var op=$('fpanel').hidden;$('fpanel').hidden=!op;b.setAttribute('aria-expanded',String(op));track(op?'Ouvrir les filtres':'Fermer les filtres','');return}
  if(b.dataset.theme!=null){state.theme=b.dataset.theme;toURL();render()}
  else if(b.hasAttribute('data-free')){state.free=!state.free;toURL();render()}
  else if(b.hasAttribute('data-favs')){state.favs=!state.favs;toURL();render()}
- else if(b.hasAttribute('data-clear')){state.theme='';state.free=false;state.favs=false;state.when='all';toURL();render()}
+ else if(b.hasAttribute('data-clear')){state.theme='';state.free=false;state.favs=false;state.when='all';state.km=RADII[0];toURL();render()}
  else if(b.dataset.mode){state.mode=b.dataset.mode;toURL();render();track('Vue',b.textContent)}
  else if(b.dataset.cal){var m=state.calMonth;state.calMonth=new Date(m.getFullYear(),m.getMonth()+(+b.dataset.cal),1);state.calDay=null;render()}
  else if(b.dataset.day){state.calDay=parseDay(b.dataset.day);render();track('Calendrier : jour',b.dataset.day)}
