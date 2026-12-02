@@ -393,11 +393,18 @@
   }
   .events__ph b{ font-size:1.5rem; font-weight:800; }
   .events__ph small{ font-size:.7rem; color:#fff; text-transform:uppercase; margin-top:3px; }
+  .events__visual{ position:relative; display:block; width:80px; height:80px; }
+  .events__badge{
+    position:absolute; left:4px; bottom:4px; padding:3px 7px; border-radius:7px;
+    background:#242E63; color:#fff; font-size:.66rem; font-weight:600; line-height:1.1; text-align:center; text-transform:uppercase;
+    box-shadow:0 1px 4px rgba(0,0,0,.25);
+  }
+  .events__badge b{ display:block; color:#FFC500; font-size:1rem; font-weight:800; }
   .events__place{ display:block; font-size:.9rem; font-weight:400; color:var(--navy-muted-on-white); margin-top:2px; }
   @media (max-width:700px){
     .events__link{ grid-template-columns:72px 1fr; gap:16px; }
     .events__link .news__arrow{ display:none; }
-    .events__link .events__thumb,.events__link .events__ph{ width:72px; height:72px; }
+    .events__link .events__thumb,.events__link .events__ph,.events__link .events__visual{ width:72px; height:72px; }
   }
 
   /* =========================================================
@@ -1092,10 +1099,14 @@
       var ph = document.createElement('span'); ph.className = 'events__ph'; ph.setAttribute('aria-hidden', 'true');
       ph.innerHTML = '<b>' + ev.p.key.getDate() + '</b><small>' + MAB[ev.p.key.getMonth()] + '</small>';
       if (ev.img) {
+        var vis = document.createElement('span'); vis.className = 'events__visual';
         var im = document.createElement('img'); im.className = 'events__thumb'; im.src = ev.img; im.alt = '';
         im.loading = 'lazy'; im.decoding = 'async'; im.referrerPolicy = 'no-referrer';
-        im.addEventListener('error', function () { im.replaceWith(ph); }, { once: true });
-        a.appendChild(im);
+        im.addEventListener('error', function () { vis.replaceWith(ph); }, { once: true });
+        var bd = document.createElement('span'); bd.className = 'events__badge'; bd.setAttribute('aria-hidden', 'true');
+        bd.innerHTML = '<b>' + ev.p.key.getDate() + '</b>' + MAB[ev.p.key.getMonth()];
+        vis.appendChild(im); vis.appendChild(bd);
+        a.appendChild(vis);
       } else a.appendChild(ph);
       var m = document.createElement('span'); m.className = 'events__main';
       var t = document.createElement('span'); t.className = 'news__title'; t.textContent = ev.title; m.appendChild(t);
