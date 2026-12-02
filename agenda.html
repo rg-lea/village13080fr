@@ -121,6 +121,7 @@ button{-webkit-tap-highlight-color:transparent}
 .ev:hover{box-shadow:0 2px 4px rgba(36,46,99,.08),0 14px 34px rgba(36,46,99,.12)}
 .ev__link{text-decoration:none;color:inherit}.ev__link::after{content:"";position:absolute;inset:0;border-radius:inherit}
 .ev:hover .ev__link{color:var(--gd)}
+.ev__stale{color:#9A6B00}
 .ev__more{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-weight:700;color:var(--gd);font-size:.95rem}
 .ev__fig figcaption{position:relative;z-index:1}
 
@@ -485,18 +486,50 @@ function fromApi(today){
 function load(force){
  if(state.loading)return;var today=ymd(new Date());var ck='agenda13080:v4';
  if(!force){try{var c=JSON.parse(localStorage.getItem(ck)||'null');
-  if(c&&c.day===today&&Date.now()-c.t<CACHE_MIN*60000&&c.raw){L('Données reprises du cache ('+c.raw.length+' fiches)');apply(c.raw,c.src,new Date(c.t));return}}catch(e){}}
+  if(c&&c.day===today&&Date.now()-c.t<CACHE_MIN*60000&&c.raw){L('Données reprises du cache ('+c.raw.length+' fiches)');apply(c.raw,c.src,new Date(c.t));loadRegulars();return}}catch(e){}}
  state.loading=true;state.error=null;render();
  var tries=DT_API_KEY?[['API DATAtourisme',fromApi],['DATAtourisme (explore)',fromExplore]]:[['DATAtourisme (explore)',fromExplore]];
  (function next(i){
   if(i>=tries.length){state.loading=false;state.error='unreachable';render();return}
   tries[i][1](today).then(function(raw){
-   state.loading=false;apply(raw,tries[i][0],new Date());
+   state.loading=false;apply(raw,tries[i][0],new Date());loadRegulars();
    try{localStorage.setItem(ck,JSON.stringify({day:today,t:Date.now(),src:tries[i][0],raw:raw}))}catch(e){L('Cache indisponible : '+e.message)}
   }).catch(function(e){L('✗ '+tries[i][0]+' : '+(e&&e.name==='AbortError'?'délai dépassé':(e&&e.message)||e));
    if(window.console)console.warn('[agenda]',tries[i][0],e);next(i+1)});
  })(0);
 }
+/* Rendez-vous réguliers : marchés de la zone dont la fiche Apidae n'a plus de date à venir
+   (fiche non mise à jour). Affichés à part, avec la date de dernière mise à jour. */
+state.regulars=[];
+function isRegular(e){return e.themes.indexOf('marches')>=0&&!futureOf(e).length}
+function loadRegulars(){
+ if(!DT_API_KEY)return;var ck='agenda13080:reguliers:v1',today=ymd(new Date());
+ function use(raw){var l=[],seen={};raw.forEach(function(o){var e=null;try{e=toEvent(o)}catch(x){}
+   if(e&&e.dist!=null&&e.dist<=MAX_KM+.5&&isRegular(e)&&!seen[e.id]){seen[e.id]=1;l.push(e)}});
+  l.sort(function(a,b){return a.dist-b.dist});state.regulars=l;L(l.length+' rendez-vous régulier(s) à fiche non mise à jour');render()}
+ try{var c=JSON.parse(localStorage.getItem(ck)||'null');if(c&&c.day===today&&c.raw){use(c.raw);return}}catch(e){}
+ var url=API_URL+'?api_key='+encodeURIComponent(DT_API_KEY)+'&fields='+encodeURIComponent(FIELDS.join(','))+'&lang=fr&page_size=100'+
+  '&geo_distance='+encodeURIComponent(CENTER.lat+','+CENTER.lon+','+MAX_KM+'km')+'&filters='+encodeURIComponent('type=Market');
+ timeoutFetch(url).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(j){var raw=j.objects||[];
+  try{localStorage.setItem(ck,JSON.stringify({day:today,raw:raw}))}catch(e){}use(raw)}).catch(function(e){L('✗ rendez-vous réguliers : '+e.message)});
+}
+function visibleRegulars(){var q=norm(state.q).split(/\s+/).filter(Boolean);
+ return state.regulars.filter(function(e){
+  if(e.dist>state.km+.05)return false;if(state.theme&&state.theme!=='marches')return false;
+  if(state.free&&!e.free)return false;if(state.favs&&!isFav(e))return false;
+  if(q.length&&!q.every(function(w){return e.hay.indexOf(w)>=0}))return false;return true})}
+function staleText(e){var y=e.upd?e.upd.getFullYear():e.periods.length?e.periods[e.periods.length-1].e.getFullYear():'';return 'Informations non mises à jour depuis '+y}
+function regCard(e){var h='<article class="card ev" id="ev-'+esc(encodeURIComponent(e.id))+'">';
+ if(e.img)h+='<figure class="ev__fig"><img class="ev__img" src="'+esc(e.img)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-ph="↻|régulier"></figure>';
+ else h+='<div class="ev__ph" aria-hidden="true"><b>↻</b><small>Régulier</small></div>';
+ h+='<div><div class="ev__tags"><span class="tag">Rendez-vous régulier</span>'+(e.cat?'<span class="tag">'+esc(e.cat)+'</span>':'')+'<span class="tag">'+distText(e)+'</span></div>';
+ h+='<h2><a class="ev__link" href="'+esc(href(e))+'">'+esc(e.title)+'</a></h2>';
+ h+='<p class="ev__when ev__stale">'+esc(staleText(e))+'</p>';
+ if(e.place)h+='<p class="ev__where">'+esc(e.place)+'</p>';
+ var base=e.shortD||e.longD;if(base)h+='<p class="ev__desc">'+esc(trunc(base,200))+'</p>';
+ h+='<span class="ev__more" aria-hidden="true">Voir le rendez-vous →</span>'+favButton(e)+'</div></article>';return h}
+function regBlock(){var r=visibleRegulars();if(!r.length)return'';
+ return '<h2 class="day">Rendez-vous réguliers</h2><p class="small" style="margin:-6px 4px 0">Leurs fiches officielles ne sont plus tenues à jour : les jours et horaires peuvent avoir changé.</p>'+r.map(regCard).join('')}
 function apply(raw,src,when){
  var map={};raw.forEach(function(o){var e=null;try{e=toEvent(o)}catch(x){L('Fiche ignorée : '+x.message)}
   if(e&&e.dist!=null&&e.dist<=MAX_KM+.5&&!map[e.id])map[e.id]=e});
@@ -686,7 +719,7 @@ function searchDetail(){
 function renderDetail(){
  var box=$('detbody');
  if(state.loading&&!state.events.length){box.innerHTML='<div class="skel" style="height:420px"></div>';return}
- var e=detailEvent||findBySlug(state.events);
+ var e=detailEvent||findBySlug(state.events)||findBySlug(state.regulars);
  if(!e){
   if(!searched&&(state.events.length||state.error)){box.innerHTML='<div class="skel" style="height:420px"></div>';
    searchDetail().then(function(x){detailEvent=x;renderDetail()});return}
@@ -695,7 +728,7 @@ function renderDetail(){
   box.innerHTML='<section class="card empty"><h2>Cet événement n’est plus au programme</h2><p>Il est peut-être terminé, ou a été retiré par son organisateur.</p><a class="btn btn--gold" href="agenda">Voir tout l’agenda</a></section>';return}
  detailEvent=e;
  document.title=e.title+' – Agenda de Luynes | village.13080.fr';
- var fut=futureOf(e),done=!fut.length,p=(fut[0]||e.periods[e.periods.length-1]),h='<article class="det__grid">';
+ var fut=futureOf(e),done=!fut.length,reg=isRegular(e),p=(fut[0]||e.periods[e.periods.length-1]),h='<article class="det__grid">';
  // visuel
  h+='<div class="det__media">';
  if(e.imgs.length){
@@ -703,15 +736,16 @@ function renderDetail(){
   h+='<figcaption id="posterCr">'+(e.imgs[0].c?'© '+esc(e.imgs[0].c.replace(/^©\s*/,'')):'')+'</figcaption></figure>';
   if(e.imgs.length>1){h+='<div class="det__thumbs" role="group" aria-label="Autres visuels">';
    e.imgs.forEach(function(im,k){h+='<button type="button" data-img="'+k+'" aria-pressed="'+(k===0)+'" aria-label="Visuel '+(k+1)+'"><img src="'+esc(im.u)+'" alt="" loading="lazy" referrerpolicy="no-referrer"></button>'});h+='</div>'}
- }else h+='<div class="det__ph" aria-hidden="true"><b>'+p.s.getDate()+'</b><small>'+esc(MAB[p.s.getMonth()])+'</small></div>';
+ }else h+=reg?'<div class="det__ph" aria-hidden="true"><b>↻</b><small>Régulier</small></div>':'<div class="det__ph" aria-hidden="true"><b>'+p.s.getDate()+'</b><small>'+esc(MAB[p.s.getMonth()])+'</small></div>';
  h+='</div>';
  // texte
  h+='<div><div class="ev__tags">';
- if(done)h+='<span class="tag">Terminé</span>';else if(p.s<day0(new Date()))h+='<span class="tag tag--now">En cours</span>';
+ if(reg)h+='<span class="tag">Rendez-vous régulier</span>';else if(done)h+='<span class="tag">Terminé</span>';else if(p.s<day0(new Date()))h+='<span class="tag tag--now">En cours</span>';
  if(e.cat)h+='<span class="tag">'+esc(e.cat)+'</span>';if(e.free)h+='<span class="tag">Gratuit</span>';if(e.dist!=null)h+='<span class="tag">'+distText(e)+' du centre de Luynes</span>';
  h+='</div><h1>'+esc(e.title)+'</h1>';
  if(e.shortD&&e.longD&&e.longD!==e.shortD)h+='<p class="det__lead">'+esc(e.shortD)+'</p>';
- h+='<div class="det__box"><h2>'+(done?'A eu lieu':(fut.length>1?'Prochaine date':'Date'))+'</h2><p class="det__when" style="margin:0">'+esc(whenText(p))+'</p>';
+ if(reg)h+='<div class="det__box"><h2>Jours et horaires</h2><p class="det__when ev__stale" style="margin:0">'+esc(staleText(e))+'</p><p style="margin:6px 0 0">Cette fiche officielle n’est plus tenue à jour : les jours et horaires indiqués dans la description peuvent avoir changé. Renseignez-vous avant de vous déplacer.</p></div>';
+ else h+='<div class="det__box"><h2>'+(done?'A eu lieu':(fut.length>1?'Prochaine date':'Date'))+'</h2><p class="det__when" style="margin:0">'+esc(whenText(p))+'</p>';
  if(fut.length>1){h+='<ul>';fut.slice(1,40).forEach(function(x){h+='<li>'+esc(whenText(x))+'</li>'});if(fut.length>40)h+='<li>…</li>';h+='</ul>'}
  h+='</div>';
  h+='<div class="det__box" id="meteo" hidden></div>';
@@ -727,7 +761,7 @@ function renderDetail(){
    h+='<iframe class="det__map" title="Plan d’accès" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox='+(e.lon-dx)+','+(e.lat-dy)+','+(e.lon+dx)+','+(e.lat+dy)+'&amp;layer=mapnik&amp;marker='+e.lat+','+e.lon+'"></iframe>';
    h+='<p style="margin:8px 0 0"><a class="btn btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination='+e.lat+','+e.lon+'" target="_blank" rel="noopener">Itinéraire</a></p>'}
   h+='</div>'}
- if(!done)h+='<div class="det__box" id="bus" hidden></div>';
+ if(!done||reg)h+='<div class="det__box" id="bus" hidden></div>';
  var body=e.longD||e.shortD;if(body)h+='<div class="det__body">'+esc(body)+'</div>';
  h+=shareBox(e,p,done);
  if(e.price)h+='<div class="det__box"><h2>Tarifs</h2><p style="margin:0">'+esc(e.price)+'</p></div>';
@@ -735,8 +769,8 @@ function renderDetail(){
  h+='<p class="det__src">'+src.join(' · ')+(src.length?'<br>':'')+'Données : DATAtourisme / Apidae (Licence Ouverte 2.0). Vérifiez les informations auprès de l’organisateur avant de vous déplacer. <a href="https://ciq.13080.fr/contact">Signaler une erreur</a></p>';
  h+='</div></article>';
  box.innerHTML=h;
- if(!done){loadWeather(e,p);loadBus(e)}
- setLD('ld-event',eventLD(e,p));
+ if(!done){loadWeather(e,p);loadBus(e)}else if(reg)loadBus(e);
+ setLD('ld-event',reg||done?null:eventLD(e,p));
  var can=document.querySelector('link[rel=canonical]');if(can)can.href='https://village.13080.fr/agenda?e='+encodeURIComponent(e.slug);
  setMeta('description',trunc(e.shortD||e.longD||(e.title+' – '+whenText(p)),155));
  var pi=$('posterImg');if(pi)pi.addEventListener('error',function(){var d=document.createElement('div');d.className='det__ph';d.innerHTML='<b>'+p.s.getDate()+'</b><small>'+esc(MAB[p.s.getMonth()])+'</small>';$('poster').replaceWith(d)},{once:true});
@@ -786,12 +820,13 @@ function render(){
   var all=state.when!=='all'?'<button type="button" class="btn" data-when-set="all">Voir toutes les dates</button>':'';
   if(state.theme||state.free||state.favs)all+='<button type="button" class="btn" data-clear>Retirer les filtres</button>';
   if(state.favs&&!favCount()){list.innerHTML='<section class="card empty"><h2>Aucun événement de côté</h2><p>Touchez le cœur ♡ d’un événement pour le retrouver ici. Vos choix restent dans ce navigateur, sans compte.</p><button type="button" class="btn" data-clear>Voir tout l’agenda</button></section>';return}
-  list.innerHTML='<section class="card empty"><h2>Aucun événement trouvé</h2><p>'+(state.q?'Aucun résultat pour cette recherche avec ces filtres.':'Aucune manifestation n’est publiée pour cette période et cette zone.')+'</p>'+other+all+'</section>';return}
+  var rb=regBlock();list.innerHTML='<section class="card empty"><h2>Aucun événement trouvé</h2><p>'+(state.q?'Aucun résultat pour cette recherche avec ces filtres.':'Aucune manifestation n’est publiée pour cette période et cette zone.')+'</p>'+other+all+'</section>'+rb;return}
  var h='',last='',inNow=false;
  current.forEach(function(v,i){
   var label=v.ongoing?'En ce moment':(function(){var d=v.key,t0=day0(new Date());if(+d===+t0)return'Aujourd’hui';if(+d===+addDays(t0,1))return'Demain';return cap(fDay(d))})();
   if(label!==last){h+='<h2 class="day">'+esc(label)+'</h2>';last=label}
   h+=card(v,i)});
+ h+=regBlock();
  list.innerHTML=h;
  if(!render.jumped&&location.hash.indexOf('#ev-')===0){render.jumped=true;var tg=document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if(!tg){try{tg=document.getElementById(location.hash.slice(1))}catch(x){}}
