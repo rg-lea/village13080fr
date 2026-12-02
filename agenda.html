@@ -212,8 +212,8 @@ button{-webkit-tap-highlight-color:transparent}
   </div>
   <div class="filters__row" role="group" aria-label="Distance">
    <span class="filters__lab">Où ?</span>
-   <button type="button" class="chip" data-km="3" aria-pressed="true">Luynes (3 km)</button>
-   <button type="button" class="chip" data-km="8" aria-pressed="false">Luynes et alentours (8 km)</button>
+   <button type="button" class="chip" data-km="2.5" aria-pressed="true">Luynes</button>
+   <button type="button" class="chip" data-km="6.5" aria-pressed="false">Luynes et alentours</button>
   </div>
   <div class="filters__row">
    <label class="sr" for="q">Rechercher un événement</label>
@@ -230,8 +230,8 @@ button{-webkit-tap-highlight-color:transparent}
 <p>Cet agenda est construit par <strong>village.13080.fr</strong> avec l’aide de l’intelligence artificielle. Il affiche les fêtes et manifestations que les offices de tourisme saisissent dans le réseau <strong>Apidae</strong>, puis diffusent en données ouvertes sur <strong>DATAtourisme</strong>, la plateforme nationale de l’information touristique (Licence Ouverte 2.0). La page interroge ces données à chaque visite : chaque fiche indique qui l’a publiée et quand elle a été mise à jour.</p>
 <p><strong>Il n’est pas garanti sans erreur ni exhaustif.</strong> Seuls les événements déclarés à un office de tourisme y figurent. Avant de vous déplacer, vérifiez les informations auprès de l’organisateur.</p>
 <h3>Votre événement n’apparaît pas ?</h3>
-<p>Associations et organisateurs de Luynes : déclarez votre manifestation à l’Office de tourisme d’Aix-en-Provence. Une fois saisie dans Apidae, elle apparaîtra ici automatiquement, ainsi que sur les sites touristiques de la région.</p>
-<div class="about__links"><a class="btn" href="https://www.aixenprovencetourism.com/" target="_blank" rel="noopener">Office de tourisme d’Aix</a><a class="btn" href="https://explore.datatourisme.fr/" target="_blank" rel="noopener">DATAtourisme</a><a class="btn" href="https://actus.13080.fr/village" target="_blank" rel="noopener">Actualités du village</a><a class="btn" href="https://ciq.13080.fr/contact">Signaler une erreur</a></div>
+<p>Associations et organisateurs de Luynes : proposez votre manifestation à l’Office de tourisme d’Aix-en-Provence grâce à son formulaire en ligne. Une fois saisie dans Apidae, elle apparaîtra ici automatiquement, ainsi que sur les sites touristiques de la région.</p>
+<div class="about__links"><a class="btn btn--gold" href="https://www.aixenprovencetourism.com/agenda-des-evenements/suggerer-un-evenement/" target="_blank" rel="noopener">Proposer un événement</a><a class="btn" href="https://explore.datatourisme.fr/" target="_blank" rel="noopener">DATAtourisme</a><a class="btn" href="https://actus.13080.fr/village" target="_blank" rel="noopener">Actualités du village</a><a class="btn" href="https://ciq.13080.fr/contact">Signaler une erreur</a></div>
 </div></div></section>
 </main>
 <footer class="site-footer"><img src="https://actus.13080.fr/wp-content/uploads/2026/08/CIQ-LEA-Logo-rectangulaire-blanc.png" alt="CIQ Léa" class="site-footer__logo"><nav class="site-footer__links" aria-label="Liens du pied de page"><a href="https://13080.fr" class="site-footer__link">Retour sur 13080.fr</a><span class="site-footer__separator">•</span><a href="https://13080.fr/mentions-legales" class="site-footer__link">Mentions légales</a><span class="site-footer__separator">•</span><a href="https://ciq.13080.fr/contact" class="site-footer__link">Nous contacter</a></nav></footer>
@@ -252,8 +252,8 @@ button{-webkit-tap-highlight-color:transparent}
    - ?diag=1 dans l'adresse affiche le détail des appels.
    ===================================================================== */
 var DT_API_KEY='cb832ee5-551d-41c4-82c7-a7ee6e41a49e';
-var CENTER={lat:43.4843,lon:5.4178};
-var RADII=[3,8];
+var CENTER={lat:43.48686,lon:5.42094};
+var RADII=[2.5,6.5];
 var MAX_KM=Math.max.apply(null,RADII);
 var CACHE_MIN=15;
 var EXPLORE_URL='https://explore.datatourisme.fr/api/_search';
@@ -386,7 +386,7 @@ function fromApi(today){
  return page(API_URL+qs);
 }
 function load(force){
- if(state.loading)return;var today=ymd(new Date());var ck='agenda13080:v2';
+ if(state.loading)return;var today=ymd(new Date());var ck='agenda13080:v3';
  if(!force){try{var c=JSON.parse(localStorage.getItem(ck)||'null');
   if(c&&c.day===today&&Date.now()-c.t<CACHE_MIN*60000&&c.raw){L('Données reprises du cache ('+c.raw.length+' fiches)');apply(c.raw,c.src,new Date(c.t));return}}catch(e){}}
  state.loading=true;state.error=null;render();
@@ -545,7 +545,7 @@ function render(){
  current=view();
  var t=state.loadedAt;
  st.innerHTML='<span><b>'+current.length+'</b> événement'+(current.length>1?'s':'')+(t?' · actualisé à '+pad(t.getHours())+'h'+pad(t.getMinutes()):'')+'</span><button type="button" class="linkbtn" data-reload>Actualiser</button>';
- if(!current.length){var other=state.km<MAX_KM?'<button type="button" class="btn" data-km-set="'+MAX_KM+'">Élargir à '+MAX_KM+' km</button>':'';
+ if(!current.length){var other=state.km<MAX_KM?'<button type="button" class="btn" data-km-set="'+MAX_KM+'">Voir aussi les alentours</button>':'';
   var all=state.when!=='all'?'<button type="button" class="btn" data-when-set="all">Voir toutes les dates</button>':'';
   list.innerHTML='<section class="card empty"><h2>Aucun événement trouvé</h2><p>'+(state.q?'Aucun résultat pour cette recherche avec ces filtres.':'Aucune manifestation n’est publiée pour cette période et cette zone.')+'</p>'+other+all+'</section>';return}
  var h='',last='',inNow=false;
@@ -596,6 +596,32 @@ document.addEventListener('click',function(ev){var b=ev.target.closest('button')
   document.querySelectorAll('[data-img]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))})}});
 var qt;$('q').addEventListener('input',function(){clearTimeout(qt);qt=setTimeout(function(){state.q=$('q').value.trim();toURL();render()},200)});
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&state.loadedAt&&Date.now()-state.loadedAt>CACHE_MIN*60000)load(true)});
+
+/* ---------- comptage des clics (Matomo, site 19) ----------
+   Catégorie « Agenda » ; action = ce qui a été cliqué ; nom = l'événement concerné. */
+function track(action,name){try{if(window._paq)window._paq.push(['trackEvent','Agenda',action,name||''])}catch(e){}}
+document.addEventListener('click',function(ev){
+ var el=ev.target.closest('a,button');if(!el)return;
+ var label=(el.textContent||el.getAttribute('aria-label')||'').replace(/\s+/g,' ').trim();
+ if(el.closest('#detail')){
+  var t=detailEvent?detailEvent.title:DETAIL;
+  if(el.classList.contains('det__back'))return track('Retour à l’agenda',t);
+  if(el.id==='poster')return track('Agrandir le visuel',t);
+  if(el.dataset.img!=null)return track('Changer de visuel',t);
+  if(el.closest('.share'))return track('Partager : '+label.replace(/…$/,''),t);
+  if(/^tel:/.test(el.getAttribute('href')||''))return track('Téléphoner',t);
+  if(el.closest('.det__box')&&/Itinéraire/.test(label))return track('Itinéraire',t);
+  return track(label,t)}
+ var card=el.closest('.ev');
+ if(card){var a=card.querySelector('.ev__link');return track('Ouvrir un événement',a?a.textContent:'')}
+ if(el.dataset.when)return track('Filtre période',label);
+ if(el.dataset.km)return track('Filtre zone',label);
+ if(el.dataset.kmSet||el.dataset.whenSet)return track('Élargir la recherche',label);
+ if(el.hasAttribute('data-reload'))return track('Actualiser','');
+ if(el.closest('.about'))return track('Lien « À propos »',label);
+ if(el.closest('.empty'))return track('Lien (aucun résultat)',label);
+},true);
+var st2;$('q').addEventListener('input',function(){clearTimeout(st2);st2=setTimeout(function(){var v=$('q').value.trim();if(v.length>2)track('Recherche',v)},1500)});
 
 /* ---------- démarrage ---------- */
 if(DETAIL){$('detail').hidden=false;document.querySelector('.hero').hidden=true;document.querySelector('.app').hidden=true;$('a-propos').hidden=true}

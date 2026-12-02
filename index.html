@@ -1017,11 +1017,11 @@
 <script>
 (function () {
   var DT_API_KEY = 'cb832ee5-551d-41c4-82c7-a7ee6e41a49e';
-  var CENTER = { lat: 43.4843, lon: 5.4178 };
-  var FETCH_KM = 8;   // rayon demandé (identique à la page agenda, pour partager le cache)
-  var SHOW_KM = 3;    // rayon affiché : Luynes
+  var CENTER = { lat: 43.48686, lon: 5.42094 };
+  var FETCH_KM = 6.5;   // rayon demandé (identique à la page agenda, pour partager le cache)
+  var SHOW_KM = 2.5;    // rayon affiché : Luynes
   var COUNT = 3;
-  var CACHE_KEY = 'agenda13080:v2', CACHE_MIN = 15;
+  var CACHE_KEY = 'agenda13080:v3', CACHE_MIN = 15;
   var FIELDS = ['uuid','uri','label','type','lastUpdate','lastUpdateDatatourisme',
     'hasDescription.shortDescription','hasDescription.description',
     'hasMainRepresentation.hasRelatedResource.locator','hasRepresentation.hasRelatedResource.locator','hasRepresentation.hasAnnotation',
@@ -1142,6 +1142,14 @@
     }
     return page(url);
   }
+
+  // Comptage des clics (Matomo, site 19), catégorie « Accueil – événements »
+  function track(a, n) { try { if (window._paq) window._paq.push(['trackEvent', 'Accueil – événements', a, n || '']); } catch (e) {} }
+  document.getElementById('events-title').closest('section').addEventListener('click', function (ev) {
+    var a = ev.target.closest('a'); if (!a) return;
+    if (a.classList.contains('events__link')) { var t = a.querySelector('.news__title'); track('Ouvrir un événement', t ? t.textContent : ''); }
+    else track('Tout l’agenda', '');
+  });
 
   var today = ymd(new Date());
   try {
