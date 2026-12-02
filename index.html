@@ -373,7 +373,7 @@
   .events{ padding-top:0; }
   .events__link{
     display:grid;
-    grid-template-columns:80px 230px 1fr auto;
+    grid-template-columns:80px 1fr auto;
     align-items:center;
     gap:24px;
     padding:16px 4px;
@@ -395,11 +395,9 @@
   .events__ph small{ font-size:.7rem; color:#fff; text-transform:uppercase; margin-top:3px; }
   .events__place{ display:block; font-size:.9rem; font-weight:400; color:var(--navy-muted-on-white); margin-top:2px; }
   @media (max-width:700px){
-    .events__link{ grid-template-columns:72px 1fr; gap:6px 16px; }
+    .events__link{ grid-template-columns:72px 1fr; gap:16px; }
     .events__link .news__arrow{ display:none; }
-    .events__link .news__date{ grid-column:2; grid-row:1; }
-    .events__link .events__main{ grid-column:2; grid-row:2; }
-    .events__link .events__thumb,.events__link .events__ph{ grid-row:1 / span 2; width:72px; height:72px; }
+    .events__link .events__thumb,.events__link .events__ph{ width:72px; height:72px; }
   }
 
   /* =========================================================
@@ -1078,9 +1076,10 @@
     return out.slice(0, COUNT);
   }
 
+  // La date est déjà dans la vignette : on n'ajoute que l'heure, ou la fin pour un événement sur plusieurs jours.
   function whenText(p) {
-    if (+p.s === +p.e) { var t = JOURS[p.s.getDay()] + ' ' + (p.s.getDate() === 1 ? '1er' : p.s.getDate()) + ' ' + MOIS[p.s.getMonth()]; if (p.st) t += ' à ' + p.st; return t.charAt(0).toUpperCase() + t.slice(1); }
-    return (p.ongoing ? 'Jusqu’au ' + fShort(p.e) : 'Du ' + fShort(p.s) + ' au ' + fShort(p.e));
+    if (+p.s !== +p.e) return 'Jusqu’au ' + fShort(p.e);
+    return p.st || '';
   }
 
   function render(items) {
@@ -1098,12 +1097,12 @@
         im.addEventListener('error', function () { im.replaceWith(ph); }, { once: true });
         a.appendChild(im);
       } else a.appendChild(ph);
-      var d = document.createElement('span'); d.className = 'news__date'; d.textContent = whenText(ev.p);
       var m = document.createElement('span'); m.className = 'events__main';
       var t = document.createElement('span'); t.className = 'news__title'; t.textContent = ev.title; m.appendChild(t);
-      if (ev.place) { var pl = document.createElement('span'); pl.className = 'events__place'; pl.textContent = ev.place; m.appendChild(pl); }
+      var info = [whenText(ev.p), ev.place].filter(Boolean).join(' · ');
+      if (info) { var pl = document.createElement('span'); pl.className = 'events__place'; pl.textContent = info; m.appendChild(pl); }
       var ar = document.createElement('span'); ar.className = 'news__arrow'; ar.innerHTML = arrow;
-      a.appendChild(d); a.appendChild(m); a.appendChild(ar);
+      a.appendChild(m); a.appendChild(ar);
       li.appendChild(a); list.appendChild(li);
     });
   }
