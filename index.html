@@ -1021,13 +1021,15 @@
   var FETCH_KM = 6.5;   // rayon demandé (identique à la page agenda, pour partager le cache)
   var SHOW_KM = 2.5;    // rayon affiché : Luynes
   var COUNT = 3;
-  var CACHE_KEY = 'agenda13080:v3', CACHE_MIN = 15;
+  var CACHE_KEY = 'agenda13080:v4', CACHE_MIN = 15;
   var FIELDS = ['uuid','uri','label','type','lastUpdate','lastUpdateDatatourisme',
     'hasDescription.shortDescription','hasDescription.description',
     'hasMainRepresentation.hasRelatedResource.locator','hasRepresentation.hasRelatedResource.locator','hasRepresentation.hasAnnotation',
     'takesPlaceAt.startDate','takesPlaceAt.endDate','takesPlaceAt.startTime','takesPlaceAt.endTime',
     'isLocatedAt.geo','isLocatedAt.address','hasContact.homepage','hasContact.telephone',
-    'hasBookingContact.homepage','hasBookingContact.telephone','hasBeenCreatedBy','offers.textPriceSpecification'];
+    'hasBookingContact.homepage','hasBookingContact.telephone','hasBeenCreatedBy','offers.textPriceSpecification',
+    'offers.priceSpecification.price','offers.priceSpecification.minPrice','offers.priceSpecification.maxPrice',
+    'offers.priceSpecification.name','offers.priceSpecification.additionalInformation','offers.priceSpecification.hasEligiblePolicy.key'];
   var MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
   var MAB = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
   var JOURS = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://village.13080.fr/sitemap.xml
