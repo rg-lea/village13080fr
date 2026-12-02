@@ -50,14 +50,10 @@ button{-webkit-tap-highlight-color:transparent}
 .hero h1{font-size:clamp(2rem,5vw,2.9rem);font-weight:800;line-height:1.05;letter-spacing:-.025em}
 .hero p{margin:12px 0 0;max-width:62ch;color:var(--mut);font-size:1.05rem;line-height:1.55}
 
-.hero__in{display:flex;align-items:center;justify-content:space-between;gap:32px}
-.hero__txt{flex:1;min-width:0}
-.hero__illus{flex:none;width:340px;height:auto;display:block;filter:drop-shadow(0 10px 24px rgba(36,46,99,.12))}
-@media(max-width:760px){.hero__in{flex-direction:column-reverse;align-items:stretch;gap:18px}.hero__illus{width:100%;max-width:320px;margin:0 auto}}
-
 /* ===== STRUCTURE ===== */
 .app{background:var(--bg);padding:20px 0 56px}
 .layout{display:grid;gap:16px;max-width:860px;margin:0 auto}
+#list{width:100%}
 .card{background:#fff;border:1px solid var(--ln);border-radius:var(--r);padding:22px;box-shadow:0 1px 2px rgba(36,46,99,.05),0 8px 28px rgba(36,46,99,.06)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border:2px solid var(--navy);border-radius:12px;background:#fff;font-weight:600;cursor:pointer;text-decoration:none;transition:background-color .15s}
 .btn:hover{background:rgba(255,197,0,.18)}
@@ -80,9 +76,12 @@ button{-webkit-tap-highlight-color:transparent}
 /* ===== LISTE ===== */
 .day{font-size:1.05rem;font-weight:700;margin:10px 4px 0;display:flex;align-items:baseline;gap:10px}
 .day::after{content:"";flex:1;height:1px;background:var(--ln)}
-.ev{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:18px}
-.ev__img{width:150px;height:150px;border-radius:12px;object-fit:cover;background:var(--bg);display:block}
-.ev__ph{width:150px;height:150px;border-radius:12px;background:var(--navy);color:var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1}
+.ev{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;padding:18px}
+.ev__fig{margin:0}.ev__fig a{display:block;border-radius:12px;overflow:hidden;background:var(--bg)}
+.ev__img{width:190px;height:250px;object-fit:contain;display:block;transition:transform .2s}
+.ev__fig a:hover .ev__img{transform:scale(1.03)}
+.ev__fig figcaption{margin-top:4px;font-size:.72rem;color:var(--mut);line-height:1.3}
+.ev__ph{width:190px;height:190px;border-radius:12px;background:var(--navy);color:var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1}
 .ev__ph b{font-size:2.6rem}.ev__ph small{font-size:.95rem;text-transform:uppercase;letter-spacing:.06em;color:#fff;margin-top:6px}
 .ev__tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
 .tag{display:inline-block;padding:2px 10px;border-radius:99px;background:rgba(255,197,0,.25);font-size:.8rem;font-weight:600}
@@ -97,7 +96,7 @@ button{-webkit-tap-highlight-color:transparent}
 .ev details ul{margin:8px 0 0;padding-left:18px;line-height:1.6}
 .ev__acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .ev__src{margin:12px 0 0;font-size:.8rem;color:var(--mut)}
-@media(max-width:600px){.ev{grid-template-columns:1fr;gap:12px}.ev__img,.ev__ph{width:100%;height:180px}.ev__ph{flex-direction:row;gap:10px}}
+@media(max-width:600px){.ev{grid-template-columns:1fr;gap:12px}.ev__img{width:100%;height:auto;max-height:420px}.ev__ph{width:100%;height:120px}.ev__ph{flex-direction:row;gap:10px}}
 
 /* ===== ÉTATS ===== */
 .empty{text-align:center;padding:36px 22px}
@@ -148,57 +147,10 @@ button{-webkit-tap-highlight-color:transparent}
 <nav class="sub-header__nav" aria-label="Menu principal"><a href="https://village.13080.fr/" class="sub-header__link">Accueil</a><a href="https://village.13080.fr/pratique" class="sub-header__link">Mon village</a><a href="https://actus.13080.fr/village" class="sub-header__link">Actualités</a>      <a href="https://village.13080.fr/agenda" class="sub-header__link">Agenda</a>      <a href="https://village.13080.fr/bus" class="sub-header__link">Horaires des bus</a>
 <a href="https://village.13080.fr/annuaire" class="sub-header__btn sub-header__btn--primary">Annuaire</a><a href="https://ciq.13080.fr/contact" class="sub-header__btn sub-header__btn--secondary">Nous contacter</a></nav></div></header>
 <main>
-<div class="hero"><div class="wrap hero__in"><div class="hero__txt">
+<div class="hero"><div class="wrap">
 <h1>Agenda de Luynes</h1>
 <p>Concerts, marchés, fêtes, expositions, sorties nature… Tous les événements publiés par les offices de tourisme à Luynes et tout autour, mis à jour à chaque visite.</p>
-</div><svg class="hero__illus" viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration : le village en fête, avec son clocher, des guirlandes et un calendrier">
-<defs><clipPath id="hz"><rect x="0" y="0" width="440" height="280" rx="28"/></clipPath></defs>
-<g clip-path="url(#hz)">
-<rect width="440" height="280" fill="#E9ECF6"/>
-<circle cx="350" cy="78" r="38" fill="#FFC500"/>
-<circle cx="350" cy="78" r="54" fill="#FFC500" opacity=".18"/>
-<path d="M0 182 C70 140 130 150 190 168 C250 186 300 140 360 146 C400 150 425 160 440 166 V280 H0Z" fill="#C9CFE6"/>
-<path d="M0 214 C80 190 150 196 220 208 C300 222 360 196 440 200 V280 H0Z" fill="#A9B1D4"/>
-<path d="M18 104 Q95 140 178 108 Q240 86 300 116" fill="none" stroke="#242E63" stroke-width="2"/>
-<g>
- <path d="M38 113 l9 18 l9 -14Z" fill="#FFC500"/><path d="M70 125 l8 18 l10 -14Z" fill="#E4572E"/>
- <path d="M104 131 l7 18 l11 -13Z" fill="#FFFFFF"/><path d="M138 128 l8 18 l9 -15Z" fill="#FFC500"/>
- <path d="M172 112 l8 18 l9 -15Z" fill="#E4572E"/><path d="M204 100 l9 17 l8 -16Z" fill="#FFFFFF"/>
- <path d="M238 99 l9 17 l8 -15Z" fill="#FFC500"/><path d="M270 106 l9 17 l8 -15Z" fill="#E4572E"/>
-</g>
-<g fill="#242E63">
- <rect x="96" y="120" width="34" height="96"/>
- <path d="M90 122 L113 92 L136 122Z"/>
- <rect x="106" y="80" width="14" height="14" fill="none" stroke="#242E63" stroke-width="3"/>
- <path d="M113 74 L113 66 M109 70 L117 70" stroke="#242E63" stroke-width="3"/>
- <rect x="130" y="160" width="58" height="56"/>
- <path d="M126 162 L159 140 L192 162Z"/>
- <rect x="56" y="168" width="42" height="48"/>
- <path d="M52 170 L77 152 L102 170Z"/>
- <rect x="192" y="176" width="44" height="40"/>
- <path d="M188 178 L214 160 L240 178Z"/>
- <path d="M30 216 C24 190 28 160 36 140 C44 160 48 190 42 216Z"/>
- <path d="M254 216 C248 196 252 172 259 156 C266 172 270 196 264 216Z"/>
-</g>
-<g fill="#FFC500">
- <rect x="107" y="136" width="12" height="18" rx="6"/>
- <rect x="144" y="176" width="10" height="12"/><rect x="164" y="176" width="10" height="12"/>
- <rect x="70" y="182" width="9" height="11"/><rect x="206" y="188" width="9" height="11"/>
-</g>
-<g transform="translate(300 150) rotate(6)">
- <rect x="0" y="0" width="104" height="96" rx="14" fill="#fff" stroke="#242E63" stroke-width="3"/>
- <path d="M0 14 a14 14 0 0 1 14 -14 h76 a14 14 0 0 1 14 14 v16 h-104Z" fill="#242E63"/>
- <rect x="22" y="-8" width="7" height="18" rx="3.5" fill="#FFC500"/><rect x="75" y="-8" width="7" height="18" rx="3.5" fill="#FFC500"/>
- <g fill="#C9CFE6"><rect x="12" y="40" width="14" height="12" rx="3"/><rect x="32" y="40" width="14" height="12" rx="3"/><rect x="52" y="40" width="14" height="12" rx="3"/><rect x="72" y="40" width="14" height="12" rx="3"/>
- <rect x="12" y="58" width="14" height="12" rx="3"/><rect x="52" y="58" width="14" height="12" rx="3"/><rect x="72" y="58" width="14" height="12" rx="3"/>
- <rect x="12" y="76" width="14" height="12" rx="3"/><rect x="32" y="76" width="14" height="12" rx="3"/><rect x="52" y="76" width="14" height="12" rx="3"/></g>
- <rect x="30" y="56" width="18" height="16" rx="4" fill="#FFC500"/>
- <path d="M39 59 l1.8 3.6 4 .6 -2.9 2.8 .7 4 -3.6 -1.9 -3.6 1.9 .7 -4 -2.9 -2.8 4 -.6Z" fill="#242E63"/>
-</g>
-<g fill="#FFC500"><circle cx="232" cy="52" r="3"/><circle cx="264" cy="34" r="2.2"/><circle cx="410" cy="140" r="2.6"/></g>
-<path d="M276 58 l2.4 5.2 5.6 .8 -4.1 3.9 1 5.6 -4.9 -2.7 -4.9 2.7 1 -5.6 -4.1 -3.9 5.6 -.8Z" fill="#E4572E"/>
-</g>
-</svg></div></div>
+</div></div>
 <section class="app"><div class="wrap">
 <noscript><p>Cette page nécessite JavaScript.</p></noscript>
 <div class="layout">
@@ -262,7 +214,7 @@ var API_URL='https://api.datatourisme.fr/v1/entertainmentAndEvent';
 var EVENT_TYPE='https://www.datatourisme.fr/ontology/core#EntertainmentAndEvent';
 var FIELDS=['uuid','uri','label','type','lastUpdate','lastUpdateDatatourisme',
  'hasDescription.shortDescription','hasDescription.description',
- 'hasMainRepresentation.hasRelatedResource.locator',
+ 'hasMainRepresentation.hasRelatedResource.locator','hasRepresentation.hasRelatedResource.locator','hasRepresentation.hasAnnotation',
  'takesPlaceAt.startDate','takesPlaceAt.endDate','takesPlaceAt.startTime','takesPlaceAt.endTime',
  'isLocatedAt.geo','isLocatedAt.address','hasContact.homepage','hasContact.telephone',
  'hasBookingContact.homepage','hasBookingContact.telephone','hasBeenCreatedBy','offers.textPriceSpecification'];
@@ -338,7 +290,10 @@ function toEvent(o){
  for(var i=0;i<ORDER.length;i++)if(types.indexOf(ORDER[i])>=0){cat=TYPES[ORDER[i]];break}
  var d=arr(g(o,'hasDescription'))[0]||{};
  var shortD=clean(txt(g(d,'shortDescription'))),longD=clean(txt(g(d,'description')));
- var img=safeUrl(g(arr(g(arr(g(o,'hasMainRepresentation'))[0],'hasRelatedResource'))[0],'locator'));
+ var img='',credit='';
+ arr(g(o,'hasMainRepresentation')).concat(arr(g(o,'hasRepresentation'))).some(function(r){
+  var u=arr(g(r,'hasRelatedResource')).map(function(x){return safeUrl(g(x,'locator'))}).filter(function(x){return /\.(jpe?g|png|webp|gif)(\?|$)/i.test(x)||x.indexOf('/images/')>=0})[0];
+  if(!u)return false;img=u;var an=arr(g(r,'hasAnnotation'))[0]||{};credit=txt(g(an,'credits'))||txt(g(an,'credit'))||txt(g(an,'rights'));return true});
  var book='',web='',tel='';
  arr(g(o,'hasBookingContact')).forEach(function(c){book=book||safeUrl(g(c,'homepage'));tel=tel||txt(g(c,'telephone'))});
  arr(g(o,'hasContact')).forEach(function(c){web=web||safeUrl(g(c,'homepage'));tel=tel||txt(g(c,'telephone'))});
@@ -347,7 +302,7 @@ function toEvent(o){
  var upd=parseDay(g(o,'lastUpdate'))||parseDay(g(o,'lastUpdateDatatourisme'));
  var price=strs(arr(g(o,'offers')).map(function(x){return g(x,'textPriceSpecification')}))[0]||'';
  return{id:txt(g(o,'uuid'))||txt(g(o,'uri'))||title+ymd(periods[0].s),uri:safeUrl(g(o,'uri')),title:title,cat:cat,
-  lat:lat,lon:lon,dist:dist,place:place,city:city,periods:periods,shortD:shortD,longD:longD,img:img,book:book,web:web,tel:tel,by:by,upd:upd,price:price,
+  lat:lat,lon:lon,dist:dist,place:place,city:city,periods:periods,shortD:shortD,longD:longD,img:img,credit:credit,book:book,web:web,tel:tel,by:by,upd:upd,price:price,
   hay:norm([title,cat,shortD,longD,place].join(' '))};
 }
 
@@ -427,7 +382,7 @@ function whenText(p){var t;
 function trunc(s,n){if(s.length<=n)return s;var c=s.slice(0,n);return c.slice(0,c.lastIndexOf(' ')>n*.6?c.lastIndexOf(' '):n).replace(/[\s,;:.–-]+$/,'')+'…'}
 function card(v,i){var e=v.e,p=v.p,h='';
  h+='<article class="card ev">';
- if(e.img)h+='<img class="ev__img" src="'+esc(e.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-ph="'+esc(p.s.getDate()+'|'+MAB[p.s.getMonth()])+'">';
+ if(e.img)h+='<figure class="ev__fig"><a href="'+esc(e.img)+'" target="_blank" rel="noopener" aria-label="Voir l’affiche en grand"><img class="ev__img" src="'+esc(e.img)+'" alt="Visuel : '+esc(e.title)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-ph="'+esc(p.s.getDate()+'|'+MAB[p.s.getMonth()])+'"></a>'+(e.credit?'<figcaption>© '+esc(e.credit.replace(/^©\s*/,''))+'</figcaption>':'')+'</figure>';
  else h+='<div class="ev__ph" aria-hidden="true"><b>'+p.s.getDate()+'</b><small>'+esc(MAB[p.s.getMonth()])+'</small></div>';
  h+='<div><div class="ev__tags">';
  if(v.ongoing)h+='<span class="tag tag--now">En cours</span>';
@@ -473,7 +428,7 @@ function render(){
   if(label!==last){h+='<h2 class="day">'+esc(label)+'</h2>';last=label}
   h+=card(v,i)});
  list.innerHTML=h;
- list.querySelectorAll('img.ev__img').forEach(function(im){im.addEventListener('error',function(){var p=(im.dataset.ph||'|').split('|');var d=document.createElement('div');d.className='ev__ph';d.setAttribute('aria-hidden','true');d.innerHTML='<b>'+esc(p[0])+'</b><small>'+esc(p[1])+'</small>';im.replaceWith(d)},{once:true})});
+ list.querySelectorAll('img.ev__img').forEach(function(im){im.addEventListener('error',function(){var p=(im.dataset.ph||'|').split('|');var d=document.createElement('div');d.className='ev__ph';d.setAttribute('aria-hidden','true');d.innerHTML='<b>'+esc(p[0])+'</b><small>'+esc(p[1])+'</small>';(im.closest('.ev__fig')||im).replaceWith(d)},{once:true})});
 }
 
 /* ---------- export calendrier (.ics) ---------- */
