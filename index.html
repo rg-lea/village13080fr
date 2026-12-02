@@ -368,6 +368,41 @@
   }
 
   /* =========================================================
+     PROCHAINS ÉVÉNEMENTS (API DATAtourisme / Apidae)
+     ========================================================= */
+  .events{ padding-top:0; }
+  .events__link{
+    display:grid;
+    grid-template-columns:80px 230px 1fr auto;
+    align-items:center;
+    gap:24px;
+    padding:16px 4px;
+    text-decoration:none;
+    color:var(--navy);
+    transition:background-color .15s ease;
+  }
+  .events__link:hover{ background:rgba(36,46,99,.04); }
+  .events__link:hover .news__title{ color:var(--gold-dark); }
+  .events__thumb{
+    width:80px; height:80px; border-radius:10px; object-fit:cover; display:block;
+    background:#242E63;
+  }
+  .events__ph{
+    width:80px; height:80px; border-radius:10px; background:#242E63; color:#FFC500;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1;
+  }
+  .events__ph b{ font-size:1.5rem; font-weight:800; }
+  .events__ph small{ font-size:.7rem; color:#fff; text-transform:uppercase; margin-top:3px; }
+  .events__place{ display:block; font-size:.9rem; font-weight:400; color:var(--navy-muted-on-white); margin-top:2px; }
+  @media (max-width:700px){
+    .events__link{ grid-template-columns:72px 1fr; gap:6px 16px; }
+    .events__link .news__arrow{ display:none; }
+    .events__link .news__date{ grid-column:2; grid-row:1; }
+    .events__link .events__main{ grid-column:2; grid-row:2; }
+    .events__link .events__thumb,.events__link .events__ph{ grid-row:1 / span 2; width:72px; height:72px; }
+  }
+
+  /* =========================================================
      BANDEAU PHOTOS (entre actualités et accès)
      ========================================================= */
   .strip{ padding:0 0 76px; }
@@ -696,6 +731,28 @@
 </section>
 
 <!-- =========================================================
+     PROCHAINS ÉVÉNEMENTS (DATAtourisme / Apidae)
+     ========================================================= -->
+<section class="events" aria-labelledby="events-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="events-title">Les prochains événements à Luynes</h2>
+    </div>
+
+    <ul class="news__list" id="events-list" aria-live="polite">
+      <li class="news__skeleton" aria-hidden="true"></li>
+      <li class="news__skeleton" aria-hidden="true"></li>
+      <li class="news__skeleton" aria-hidden="true"></li>
+    </ul>
+
+    <a href="https://village.13080.fr/agenda" class="link-more">
+      Tout l’agenda du village
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- =========================================================
      BANDEAU PHOTOS
      ========================================================= -->
 <section class="strip" aria-label="Photos du village">
@@ -946,6 +1003,148 @@
 })();
 </script>
 
+
+<!-- =========================================================
+     SCRIPT : 3 prochains événements à Luynes (API DATAtourisme,
+     alimentée par Apidae). Même requête et même cache que la page
+     agenda (village.13080.fr/agenda) : une seule clé à tenir à jour.
+     ========================================================= -->
+<script>
+(function () {
+  var DT_API_KEY = 'cb832ee5-551d-41c4-82c7-a7ee6e41a49e';
+  var CENTER = { lat: 43.4843, lon: 5.4178 };
+  var FETCH_KM = 8;   // rayon demandé (identique à la page agenda, pour partager le cache)
+  var SHOW_KM = 3;    // rayon affiché : Luynes
+  var COUNT = 3;
+  var CACHE_KEY = 'agenda13080:v1', CACHE_MIN = 15;
+  var FIELDS = ['uuid','uri','label','type','lastUpdate','lastUpdateDatatourisme',
+    'hasDescription.shortDescription','hasDescription.description',
+    'hasMainRepresentation.hasRelatedResource.locator','hasRepresentation.hasRelatedResource.locator','hasRepresentation.hasAnnotation',
+    'takesPlaceAt.startDate','takesPlaceAt.endDate','takesPlaceAt.startTime','takesPlaceAt.endTime',
+    'isLocatedAt.geo','isLocatedAt.address','hasContact.homepage','hasContact.telephone',
+    'hasBookingContact.homepage','hasBookingContact.telephone','hasBeenCreatedBy','offers.textPriceSpecification'];
+  var MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  var MAB = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+  var JOURS = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+  var list = document.getElementById('events-list');
+  var arrow = '<svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function arr(v) { return v == null ? [] : Array.isArray(v) ? v : [v]; }
+  function txt(v) {
+    if (v == null) return '';
+    if (typeof v === 'string') return v.trim();
+    if (typeof v === 'number') return String(v);
+    if (Array.isArray(v)) { for (var i = 0; i < v.length; i++) { var t = txt(v[i]); if (t) return t; } return ''; }
+    if (typeof v === 'object') { var k = ['@fr','fr','@en','en']; for (var j = 0; j < k.length; j++) if (v[k[j]] != null) { var s = txt(v[k[j]]); if (s) return s; } }
+    return '';
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function day(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(txt(s)); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+  function hm(s) { var m = /(\d{1,2}):(\d{2})/.exec(txt(s)); return m ? (+m[1]) + 'h' + (m[2] === '00' ? '' : m[2]) : ''; }
+  function km(a, b, c, d) { var r = Math.PI / 180, x = (c - a) * r, y = (d - b) * r, h = Math.sin(x/2)*Math.sin(x/2) + Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2); return 12742 * Math.asin(Math.sqrt(h)); }
+  function fShort(d) { return d.getDate() + ' ' + MOIS[d.getMonth()]; }
+
+  function showStatus(msg) {
+    list.innerHTML = '';
+    var li = document.createElement('li'); li.className = 'news__status'; li.textContent = msg; list.appendChild(li);
+  }
+
+  function pick(raw) {
+    var today = new Date(); today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    var out = [], seen = {};
+    raw.forEach(function (o) {
+      var title = txt(o.label); if (!title) return;
+      var loc = arr(o.isLocatedAt)[0] || {}, geo = arr(loc.geo)[0] || {};
+      var lat = parseFloat(txt(geo.latitude)), lon = parseFloat(txt(geo.longitude));
+      if (isNaN(lat) || isNaN(lon) || km(CENTER.lat, CENTER.lon, lat, lon) > SHOW_KM) return;
+      var id = txt(o.uuid) || txt(o.uri) || title; if (seen[id]) return; seen[id] = 1;
+      var best = null;
+      arr(o.takesPlaceAt).forEach(function (p) {
+        var s = day(p.startDate), e = day(p.endDate) || s; if (!s || e < today) return;
+        var key = s < today ? today : s;
+        if (!best || key < best.key) best = { key: key, s: s, e: e, st: hm(p.startTime), ongoing: s < today };
+      });
+      if (!best) return;
+      var img = '';
+      arr(o.hasMainRepresentation).concat(arr(o.hasRepresentation)).some(function (r) {
+        return arr(r.hasRelatedResource).some(function (x) { var u = txt(x.locator); if (/^https?:\/\//.test(u)) { img = u; return true; } return false; });
+      });
+      var ad = arr(loc.address)[0] || {};
+      var place = arr(ad.streetAddress).map(txt).filter(Boolean)[0] || txt(ad.addressLocality);
+      out.push({ id: id, title: title, p: best, img: img, place: place });
+    });
+    out.sort(function (a, b) { return (a.p.ongoing - b.p.ongoing) || (a.p.key - b.p.key) || ((a.p.st || '99') < (b.p.st || '99') ? -1 : 1); });
+    return out.slice(0, COUNT);
+  }
+
+  function whenText(p) {
+    if (+p.s === +p.e) { var t = JOURS[p.s.getDay()] + ' ' + (p.s.getDate() === 1 ? '1er' : p.s.getDate()) + ' ' + MOIS[p.s.getMonth()]; if (p.st) t += ' à ' + p.st; return t.charAt(0).toUpperCase() + t.slice(1); }
+    return (p.ongoing ? 'Jusqu’au ' + fShort(p.e) : 'Du ' + fShort(p.s) + ' au ' + fShort(p.e));
+  }
+
+  function render(items) {
+    if (!items.length) { showStatus('Aucun événement annoncé à Luynes pour le moment. Retrouvez les sorties des alentours dans l’agenda du village.'); return; }
+    list.innerHTML = '';
+    items.forEach(function (ev) {
+      var li = document.createElement('li'); li.className = 'news__item';
+      var a = document.createElement('a'); a.className = 'events__link';
+      a.href = 'https://village.13080.fr/agenda#ev-' + encodeURIComponent(ev.id);
+      var ph = document.createElement('span'); ph.className = 'events__ph'; ph.setAttribute('aria-hidden', 'true');
+      ph.innerHTML = '<b>' + ev.p.key.getDate() + '</b><small>' + MAB[ev.p.key.getMonth()] + '</small>';
+      if (ev.img) {
+        var im = document.createElement('img'); im.className = 'events__thumb'; im.src = ev.img; im.alt = '';
+        im.loading = 'lazy'; im.decoding = 'async'; im.referrerPolicy = 'no-referrer';
+        im.addEventListener('error', function () { im.replaceWith(ph); }, { once: true });
+        a.appendChild(im);
+      } else a.appendChild(ph);
+      var d = document.createElement('span'); d.className = 'news__date'; d.textContent = whenText(ev.p);
+      var m = document.createElement('span'); m.className = 'events__main';
+      var t = document.createElement('span'); t.className = 'news__title'; t.textContent = ev.title; m.appendChild(t);
+      if (ev.place) { var pl = document.createElement('span'); pl.className = 'events__place'; pl.textContent = ev.place; m.appendChild(pl); }
+      var ar = document.createElement('span'); ar.className = 'news__arrow'; ar.innerHTML = arrow;
+      a.appendChild(d); a.appendChild(m); a.appendChild(ar);
+      li.appendChild(a); list.appendChild(li);
+    });
+  }
+
+  function fetchAll(today) {
+    var url = 'https://api.datatourisme.fr/v1/entertainmentAndEvent?api_key=' + encodeURIComponent(DT_API_KEY) +
+      '&fields=' + encodeURIComponent(FIELDS.join(',')) + '&lang=fr&page_size=100' +
+      '&geo_distance=' + encodeURIComponent(CENTER.lat + ',' + CENTER.lon + ',' + FETCH_KM + 'km') +
+      '&filters=' + encodeURIComponent('takesPlaceAt.endDate[gte]=' + today);
+    var out = [], pages = 0;
+    function page(u) {
+      var c = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { c && c.abort(); }, 15000);
+      return fetch(u, c ? { signal: c.signal } : {}).finally(function () { clearTimeout(tm); })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (j) {
+          out = out.concat(j.objects || []); pages++;
+          var n = j.meta && j.meta.next;
+          if (n && pages < 5) {
+            if (!/^https?:/.test(n)) n = 'https://api.datatourisme.fr' + (n.charAt(0) === '/' ? '' : '/v1/') + n;
+            if (n.indexOf('api_key=') < 0) n += (n.indexOf('?') < 0 ? '?' : '&') + 'api_key=' + encodeURIComponent(DT_API_KEY);
+            return page(n);
+          }
+          return out;
+        });
+    }
+    return page(url);
+  }
+
+  var today = ymd(new Date());
+  try {
+    var c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+    if (c && c.day === today && Date.now() - c.t < CACHE_MIN * 60000 && c.raw) { render(pick(c.raw)); return; }
+  } catch (e) {}
+  fetchAll(today).then(function (raw) {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ day: today, t: Date.now(), src: 'API DATAtourisme', raw: raw })); } catch (e) {}
+    render(pick(raw));
+  }).catch(function () {
+    showStatus('Les événements ne peuvent pas être chargés pour le moment. Retrouvez-les dans l’agenda du village.');
+  });
+})();
+</script>
 
 <!-- POPUP « IMPORTANT » : dernier article de la catégorie important (id 18) d'actus.13080.fr -->
 <dialog class="annonce annonce--important" id="annonce" aria-labelledby="annonceTitle">

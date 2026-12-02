@@ -381,7 +381,7 @@ function whenText(p){var t;
  return t}
 function trunc(s,n){if(s.length<=n)return s;var c=s.slice(0,n);return c.slice(0,c.lastIndexOf(' ')>n*.6?c.lastIndexOf(' '):n).replace(/[\s,;:.–-]+$/,'')+'…'}
 function card(v,i){var e=v.e,p=v.p,h='';
- h+='<article class="card ev">';
+ h+='<article class="card ev" id="ev-'+esc(encodeURIComponent(e.id))+'">';
  if(e.img)h+='<figure class="ev__fig"><a href="'+esc(e.img)+'" target="_blank" rel="noopener" aria-label="Voir l’affiche en grand"><img class="ev__img" src="'+esc(e.img)+'" alt="Visuel : '+esc(e.title)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-ph="'+esc(p.s.getDate()+'|'+MAB[p.s.getMonth()])+'"></a>'+(e.credit?'<figcaption>© '+esc(e.credit.replace(/^©\s*/,''))+'</figcaption>':'')+'</figure>';
  else h+='<div class="ev__ph" aria-hidden="true"><b>'+p.s.getDate()+'</b><small>'+esc(MAB[p.s.getMonth()])+'</small></div>';
  h+='<div><div class="ev__tags">';
@@ -428,6 +428,9 @@ function render(){
   if(label!==last){h+='<h2 class="day">'+esc(label)+'</h2>';last=label}
   h+=card(v,i)});
  list.innerHTML=h;
+ if(!render.jumped&&location.hash.indexOf('#ev-')===0){render.jumped=true;var tg=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if(!tg){try{tg=document.getElementById(location.hash.slice(1))}catch(x){}}
+  if(tg){setTimeout(function(){tg.scrollIntoView({block:'start'});tg.style.outline='3px solid var(--gold)';setTimeout(function(){tg.style.outline=''},2500)},50)}}
  list.querySelectorAll('img.ev__img').forEach(function(im){im.addEventListener('error',function(){var p=(im.dataset.ph||'|').split('|');var d=document.createElement('div');d.className='ev__ph';d.setAttribute('aria-hidden','true');d.innerHTML='<b>'+esc(p[0])+'</b><small>'+esc(p[1])+'</small>';(im.closest('.ev__fig')||im).replaceWith(d)},{once:true})});
 }
 
