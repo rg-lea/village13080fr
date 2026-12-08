@@ -82,93 +82,152 @@
   .site-footer__link:hover,.site-footer__link:focus{color:#FFC500;text-decoration:underline;}
   .site-footer__separator{color:#FFC500;font-size:14px;}
 
-  /* TITRE DE PAGE */
-  .page-title{padding:56px 0 8px;}
-  .page-title h1{font-size:clamp(1.9rem,3.8vw,2.8rem);font-weight:800;line-height:1.1;letter-spacing:-0.02em;max-width:24ch;}
-  .page-title__lead{margin:16px 0 0;max-width:62ch;font-size:1.05rem;line-height:1.6;color:var(--muted);}
-  .badge{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);background:var(--gold);padding:6px 14px;border-radius:999px;margin:0 0 18px;}
-  section{padding:72px 0;}
-  section.annuaire{padding:32px 0 72px;}
-  .section--alt{background:#FAFAF8;}
-  .section-head{max-width:640px;margin-bottom:24px;}
-  .section-head h2{font-size:clamp(1.6rem,2.8vw,2.1rem);line-height:1.2;}
-  .section-head p{color:var(--muted);line-height:1.6;margin:12px 0 0;}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:10px;font:inherit;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s;white-space:nowrap;}
+  .btn svg{flex:none;}
+  .btn--primary{background:var(--navy);color:#FFF;} .btn--primary:hover{background:var(--navy-deep);}
+  .btn--gold{background:var(--gold);color:var(--navy);} .btn--gold:hover{background:#e6b100;}
+  .btn--line{background:#FFF;color:var(--navy);border-color:rgba(36,46,99,.2);} .btn--line:hover{border-color:var(--navy);}
+  .muted{color:var(--muted);}
 
-  /* OUTILS */
-  .tools{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;}
-  .search{flex:1 1 280px;display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;color:var(--muted);background:#FFF;}
-  .search:focus-within{border-color:var(--navy);}
-  .search input{flex:1;border:0;outline:0;font:inherit;font-size:1rem;color:var(--navy);padding:12px 0;background:transparent;}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;}
-  .chip{font:inherit;font-size:.92rem;font-weight:500;color:var(--navy);background:#FFF;border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;}
-  .chip:hover{border-color:var(--navy);}
-  .chip.is-on{background:var(--navy);border-color:var(--navy);color:#FFF;}
-  .count{color:var(--muted);font-size:.92rem;margin:22px 0 16px;}
+  /* ===== EN-TÊTE DE L'ANNUAIRE ===== */
+  .intro{padding:52px 0 0;}
+  .intro__kicker{font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dark);margin:0 0 12px;}
+  .intro__row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;}
+  .intro h1{font-size:clamp(2rem,4vw,2.9rem);font-weight:800;line-height:1.08;letter-spacing:-0.025em;}
+  .intro__lead{margin:12px 0 0;max-width:58ch;color:var(--muted);font-size:1.05rem;line-height:1.6;}
+  .stats{display:flex;gap:28px;}
+  .stat strong{display:block;font-size:1.7rem;font-weight:800;line-height:1;}
+  .stat span{font-size:.85rem;color:var(--muted);}
 
-  /* CARTES */
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
-  .card{position:relative;display:flex;flex-direction:column;text-decoration:none;background:#FFF;border:1px solid var(--line);border-radius:16px;padding:24px;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:box-shadow .2s ease,transform .15s ease;}
-  .card:hover{box-shadow:0 10px 28px rgba(36,46,99,.12);transform:translateY(-2px);}
-  .card--adh{border-color:rgba(173,137,1,.45);box-shadow:inset 0 3px 0 var(--gold);}
-  .card__top{display:flex;align-items:center;gap:14px;}
-  .logo{flex:none;width:56px;height:56px;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:rgba(36,46,99,.07);color:var(--navy);font-weight:700;font-size:1.1rem;}
-  .logo img{width:100%;height:100%;object-fit:cover;}
-  .card h3{font-size:1.15rem;line-height:1.25;}
-  .card__cat{font-size:.85rem;color:var(--gold-dark);font-weight:600;margin-top:3px;}
-  .card__desc{color:var(--muted);line-height:1.5;margin:14px 0 16px;flex:1;}
-  .card__foot{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.88rem;}
-  .card__more{font-weight:600;color:var(--navy);}
-  .adh{display:inline-flex;align-items:center;font-size:.75rem;font-weight:600;color:var(--gold-dark);background:rgba(255,197,0,.14);padding:3px 9px;border-radius:999px;}
-  .card .adh{margin-top:6px;}
-  .status{display:inline-flex;align-items:center;gap:6px;font-weight:500;}
-  .status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;}
-  .status--open{color:#1E7A46;} .status--closed{color:#B3261E;} .status--rdv{color:var(--muted);}
-  .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0;}
+  .finder{margin-top:34px;display:grid;grid-template-columns:1fr 240px auto;gap:10px;background:#FFF;border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 6px 24px rgba(36,46,99,.07);}
+  .finder__q{display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:10px;}
+  .finder__q svg{flex:none;color:var(--muted);}
+  .finder input[type=search],.finder select{width:100%;border:0;outline:0;font:inherit;font-size:1rem;color:var(--navy);background:transparent;padding:12px 0;}
+  .finder__cat{border-left:1px solid var(--line);padding:0 12px;display:flex;align-items:center;}
+  .finder select{cursor:pointer;}
+  .finder__open{display:flex;align-items:center;gap:10px;padding:0 14px;border-left:1px solid var(--line);font-size:.95rem;cursor:pointer;white-space:nowrap;}
+  .finder__open input{appearance:none;width:36px;height:21px;border-radius:999px;background:rgba(36,46,99,.2);position:relative;cursor:pointer;transition:background .2s;flex:none;margin:0;}
+  .finder__open input::after{content:"";position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:#FFF;transition:left .2s;}
+  .finder__open input:checked{background:#1E7A46;} .finder__open input:checked::after{left:18px;}
 
-  /* FICHE */
-  .fiche{padding:32px 0 80px;}
-  .fiche__back{display:inline-flex;align-items:center;gap:6px;font-size:.95rem;font-weight:500;color:var(--muted);text-decoration:none;margin-bottom:22px;}
-  .fiche__back:hover{color:var(--navy);}
-  .fiche__photo{width:100%;height:clamp(200px,32vw,360px);object-fit:cover;border-radius:18px;margin-bottom:28px;}
-  .fiche__head{display:flex;align-items:center;gap:18px;}
-  .fiche__head .logo{width:76px;height:76px;border-radius:16px;font-size:1.4rem;}
-  .fiche__head h1{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:800;line-height:1.1;letter-spacing:-0.02em;}
-  .fiche__head .card__cat{font-size:.95rem;margin-top:6px;}
-  .fiche__head .adh{margin-top:8px;}
-  .fiche__cols{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:start;margin-top:36px;}
-  .fiche__lead{font-size:1.15rem;line-height:1.6;margin:0 0 6px;}
-  .fiche p{line-height:1.65;}
-  .fiche h2{font-size:1rem;margin:30px 0 12px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold-dark);}
-  .fiche__cols > div > h2:first-child{margin-top:0;}
-  .hours{width:100%;border-collapse:collapse;font-size:.98rem;}
-  .hours th,.hours td{padding:9px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400;}
-  .hours td{text-align:right;}
-  .hours tr.today th,.hours tr.today td{font-weight:700;}
-  .fiche__aside{background:var(--navy);color:#FFF;border-radius:16px;padding:30px 28px;position:sticky;top:24px;}
-  .fiche__aside h2{color:var(--gold);margin-top:0;}
-  .infos{list-style:none;margin:0;padding:0;}
-  .infos li{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.16);line-height:1.5;}
-  .infos li:last-child{border-bottom:0;}
-  .infos li span:first-child{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.6);margin-bottom:2px;}
-  .infos a{color:#FFF;font-weight:500;}
-  .infos a:hover{color:var(--gold);}
-  .mail-btn{font:inherit;font-weight:500;color:#FFF;background:transparent;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:6px 12px;cursor:pointer;}
-  .mail-btn:hover{border-color:var(--gold);color:var(--gold);}
+  .tabs{display:flex;gap:28px;border-bottom:1px solid var(--line);margin-top:34px;overflow-x:auto;scrollbar-width:none;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{font:inherit;font-size:1rem;font-weight:500;color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:12px 0 13px;cursor:pointer;white-space:nowrap;}
+  .tab:hover{color:var(--navy);}
+  .tab.is-on{color:var(--navy);font-weight:600;border-bottom-color:var(--gold);}
+  .tab span{font-size:.82rem;color:var(--muted);margin-left:4px;font-weight:400;}
 
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid transparent;transition:transform .15s ease,background-color .15s ease;}
-  .btn:hover{transform:translateY(-1px);}
-  .btn--primary{background:var(--gold);color:var(--navy);} .btn--primary:hover{background:#e6b200;}
-  .btn--accent{background:var(--gold-dark);color:var(--white);} .btn--accent:hover{background:#8f6f02;}
-  .contact{text-align:center;}
-  .contact .section-head{margin:0 auto 24px;}
-  .contact__btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
+  .results{padding:26px 0 72px;}
+  .results__info{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.92rem;margin-bottom:18px;}
+  .results__info button{font:inherit;color:var(--navy);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0;}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .item{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:20px;border:1px solid var(--line);border-radius:16px;background:#FFF;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s;}
+  .item:hover{border-color:rgba(36,46,99,.35);box-shadow:0 8px 24px rgba(36,46,99,.08);}
+  .item:hover .item__name{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px;}
+  .item--adh{background:linear-gradient(90deg,rgba(255,197,0,.07),#FFF 40%);}
+  .avatar{width:64px;height:64px;border-radius:14px;overflow:hidden;display:grid;place-items:center;background:#F1F2F7;color:var(--navy);font-weight:700;font-size:1.15rem;border:1px solid var(--line);}
+  .avatar img{width:100%;height:100%;object-fit:cover;}
+  .item__top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+  .item__cat{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-dark);}
+  .item__name{font-size:1.15rem;font-weight:700;line-height:1.25;margin:3px 0 0;}
+  .item__desc{color:var(--muted);font-size:.93rem;line-height:1.5;margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .item__meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:.88rem;}
+  .item__meta span{display:inline-flex;align-items:center;gap:6px;color:var(--muted);}
+  .adh{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;font-weight:600;color:var(--gold-dark);white-space:nowrap;}
+  .adh svg{flex:none;}
+  .dot{display:inline-flex;align-items:center;gap:6px;font-weight:500;}
+  .dot::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;}
+  .dot--open{color:#1E7A46!important;} .dot--closed{color:#B3261E!important;} .dot--rdv{color:var(--muted);}
+  .empty{grid-column:1/-1;padding:56px 0;text-align:center;color:var(--muted);}
 
-  @media (max-width:960px){.grid{grid-template-columns:repeat(2,1fr);}.fiche__cols{grid-template-columns:1fr;gap:32px;}.fiche__aside{position:static;}}
-  @media (max-width:640px){
+  .join{background:#FAFAF8;border-top:1px solid var(--line);padding:56px 0;}
+  .join__box{display:grid;grid-template-columns:1fr auto;gap:24px 40px;align-items:center;}
+  .join h2{font-size:1.5rem;line-height:1.25;}
+  .join p{color:var(--muted);margin:8px 0 0;line-height:1.6;max-width:60ch;}
+
+  /* ===== FICHE ===== */
+  .crumbs{font-size:.9rem;color:var(--muted);padding:22px 0 0;}
+  .crumbs a{color:var(--muted);text-decoration:none;} .crumbs a:hover{color:var(--navy);text-decoration:underline;}
+  .crumbs i{font-style:normal;margin:0 8px;color:var(--gold-dark);}
+  .head{display:grid;grid-template-columns:1fr 440px;gap:40px;align-items:center;padding:30px 0 34px;border-bottom:1px solid var(--line);}
+  .head--solo{grid-template-columns:1fr;}
+  .head__id{display:flex;gap:22px;align-items:flex-start;}
+  .head .avatar{width:92px;height:92px;border-radius:20px;font-size:1.6rem;flex:none;}
+  .head h1{font-size:clamp(1.9rem,3.8vw,2.7rem);font-weight:800;line-height:1.08;letter-spacing:-0.02em;margin:4px 0 0;}
+  .head__sub{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:.98rem;color:var(--muted);}
+  .head__lead{font-size:1.1rem;line-height:1.6;margin:18px 0 0;max-width:60ch;}
+  .head__photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;}
+
+  .body{display:grid;grid-template-columns:1fr 360px;gap:48px;padding:40px 0 20px;align-items:start;}
+  .sec{margin-bottom:40px;}
+  .sec h2{font-size:1.25rem;margin-bottom:14px;}
+  .sec p{line-height:1.7;font-size:1.03rem;margin:0 0 12px;}
+  .week{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+  .week li{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);font-size:.97rem;}
+  .week li:last-child{border-bottom:0;}
+  .week li.today{background:rgba(255,197,0,.12);font-weight:600;}
+  .week li.off span:last-child{color:var(--muted);}
+  .week small{display:block;color:var(--muted);font-size:.86rem;font-weight:400;margin-top:2px;}
+  .week .act{display:block;}
+  .week .act + .act{margin-top:10px;}
+
+  .panel{border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;background:#FFF;}
+  .panel h2{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 14px;}
+  .info{list-style:none;margin:0;padding:0;}
+  .info li{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);line-height:1.5;font-size:.97rem;}
+  .info li:last-child{border-bottom:0;}
+  .info svg{color:var(--gold-dark);margin-top:2px;}
+  .info a{color:var(--navy);font-weight:500;}
+  .linkbtn{font:inherit;color:var(--navy);font-weight:500;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;}
+  .map{width:100%;height:190px;border:0;border-radius:12px;display:block;margin-bottom:12px;background:#EEE;}
+
+  .share{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+  .share a,.share button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border:1px solid var(--line);border-radius:12px;background:#FFF;font:inherit;font-size:.78rem;color:var(--navy);text-decoration:none;cursor:pointer;text-align:center;}
+  .share a:hover,.share button:hover{border-color:var(--navy);}
+  .share svg{width:22px;height:22px;}
+  .share .ok{color:#1E7A46;border-color:#1E7A46;}
+  .qr{display:none;text-align:center;margin-top:14px;}
+  .qr.is-on{display:block;}
+  .qr #qr-box{display:inline-block;padding:10px;background:#FFF;border:1px solid var(--line);border-radius:12px;}
+  .qr #qr-box img,.qr #qr-box canvas{display:block;}
+  .qr p{font-size:.85rem;margin:8px 0 0;}
+
+  .fix{max-width:none;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#FAFAF8;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:10px 0 0;}
+  .fix p{margin:0;color:var(--muted);line-height:1.5;}
+  .more{padding:36px 0 72px;}
+  .more h2{font-size:1.25rem;margin-bottom:16px;}
+
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#FFF;padding:12px 20px;border-radius:10px;font-size:.95rem;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .25s,visibility .25s;z-index:2000;visibility:hidden;}
+  .toast.is-on{transform:translateX(-50%) translateY(0);visibility:visible;}
+
+  @media (max-width:960px){
+    .finder{grid-template-columns:1fr;}
+    .finder__cat,.finder__open{border-left:0;border-top:1px solid var(--line);padding:6px 12px;}
+    .finder__open{padding:12px;}
     .grid{grid-template-columns:1fr;}
-    .wrap{padding:0 18px;} section{padding:56px 0;}
+    .head,.body{grid-template-columns:1fr;gap:28px;}
+    .head__photo{order:-1;aspect-ratio:16/9;}
+    .join__box{grid-template-columns:1fr;}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 18px;}
     .site-footer__logo{width:220px;}
+    .intro{padding-top:36px;}
+    .stats{gap:20px;}
+    .item{grid-template-columns:52px 1fr;gap:14px;padding:16px;}
+    .item .avatar{width:52px;height:52px;}
+    .head__id{flex-direction:column;gap:14px;}
+    .head .avatar{width:72px;height:72px;}
+    .actions .btn{flex:1 1 calc(50% - 10px);}
+    .week li{grid-template-columns:96px 1fr;padding:11px 14px;}
+  }
+  @media print{
+    .site-header,.sub-header,.site-footer,.actions,.crumbs,.share-panel,.fix,.more,.toast,.map{display:none!important;}
+    .head,.body{grid-template-columns:1fr!important;}
+    .panel{break-inside:avoid;}
+    body{font-size:12pt;}
   }
 </style>
 </head>
@@ -203,49 +262,52 @@
 
 <main>
 <div id="vue-liste">
-<section class="page-title">
-  <div class="wrap">
-    <p class="badge">Annuaire</p>
-    <h1>Commerces, professionnels et associations de Luynes</h1>
-    <p class="page-title__lead">Retrouvez ceux qui font vivre le village : coordonnées, horaires et activités.</p>
-  </div>
-</section>
-
-<section class="annuaire" aria-label="Liste de l'annuaire">
-  <div class="wrap">
-    <div class="tools">
-      <label class="search">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <span class="sr">Rechercher</span>
-        <input type="search" id="q" placeholder="Rechercher un nom, une activité…" autocomplete="off">
-      </label>
-      <div class="chips" role="group" aria-label="Filtrer par rubrique">
-        <button type="button" class="chip is-on" data-type="">Tout</button>
-        <button type="button" class="chip" data-type="commerce">Commerces</button>
-        <button type="button" class="chip" data-type="professionnel">Professionnels</button>
-        <button type="button" class="chip" data-type="association">Associations</button>
+  <section class="intro">
+    <div class="wrap">
+      <p class="intro__kicker">Annuaire du village</p>
+      <div class="intro__row">
+        <div>
+          <h1>Commerces, professionnels et associations de Luynes</h1>
+          <p class="intro__lead">Horaires, coordonnées et activités de ceux qui font vivre le village, réunis au même endroit.</p>
+        </div>
+        <div class="stats" id="stats" aria-label="Chiffres de l'annuaire"></div>
       </div>
-    </div>
-    <p class="count" id="count" aria-live="polite"></p>
-    <div class="grid" id="grid"></div>
-  </div>
-</section>
 
-<section class="contact section--alt" aria-labelledby="contact-title">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="contact-title">Vous n'apparaissez pas dans l'annuaire&nbsp;?</h2>
-      <p>Commerce, professionnel ou association de Luynes : faites-vous connaître auprès de l'équipe.</p>
+      <form class="finder" role="search" onsubmit="return false">
+        <label class="finder__q">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="sr">Rechercher</span>
+          <input type="search" id="q" placeholder="Un nom, une activité, un service…" autocomplete="off">
+        </label>
+        <label class="finder__cat"><span class="sr">Catégorie</span><select id="cat"><option value="">Toutes les catégories</option></select></label>
+        <label class="finder__open"><input type="checkbox" id="ouvert"> Ouvert maintenant</label>
+      </form>
+
+      <div class="tabs" id="tabs" role="tablist" aria-label="Rubriques"></div>
     </div>
-    <div class="contact__btns">
-      <a href="https://ciq.13080.fr/contact" class="btn btn--accent">Nous contacter</a>
+  </section>
+
+  <section class="results">
+    <div class="wrap">
+      <div class="results__info"><span id="count" aria-live="polite"></span><button type="button" id="reset" hidden>Effacer les filtres</button></div>
+      <div class="grid" id="grid"></div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section class="join">
+    <div class="wrap join__box">
+      <div>
+        <h2>Vous exercez une activité à Luynes&nbsp;?</h2>
+        <p>Commerce, professionnel ou association : demandez la création de votre fiche, ou la mise à jour d'une fiche existante. C'est gratuit.</p>
+      </div>
+      <a class="btn btn--primary" href="https://forms.13080.fr/static/2026/12/annuaire-pros-village/" target="_blank" rel="noopener">Créer ou modifier une fiche</a>
+    </div>
+  </section>
 </div>
 
-<article id="vue-fiche" class="fiche" hidden></article>
+<article id="vue-fiche" hidden></article>
 </main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <footer class="site-footer">
   <img src="https://actus.13080.fr/wp-content/uploads/2026/08/CIQ-LEA-Logo-rectangulaire-blanc.png" alt="CIQ Léa" class="site-footer__logo">
@@ -261,17 +323,17 @@
 <script>
 (function(){
   var DATA_URL = 'annuaire-dev.json';
+  var FORM_URL = 'https://forms.13080.fr/static/2026/12/annuaire-pros-village/';
   var JOURS = ['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'];
+  var RUBRIQUES = [['', 'Tout'], ['commerce', 'Commerces'], ['professionnel', 'Professionnels'], ['association', 'Associations']];
   var TYPES = {commerce:'Commerce', professionnel:'Professionnel', association:'Association'};
-  var all = [], filtre = {q:'', type:''};
+  var all = [], f = {q:'', type:'', cat:'', ouvert:false};
+  var $ = function(id){ return document.getElementById(id); };
+  var vueListe = $('vue-liste'), vueFiche = $('vue-fiche'), grid = $('grid');
 
-  var grid = document.getElementById('grid'), count = document.getElementById('count');
-  var vueListe = document.getElementById('vue-liste'), vueFiche = document.getElementById('vue-fiche');
-  var TITRE = document.title;
-
+  /* ---------- Outils ---------- */
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function url(u){ return /^https?:\/\//i.test(u || '') ? u : ''; }
-  // Image : base 64, lien http(s) ou chemin du site (ex. images/logo.webp)
   function img(u){
     u = String(u || '').trim();
     if (/^data:image\/(png|jpe?g|webp|gif|avif);base64,/i.test(u)) return u;
@@ -279,104 +341,224 @@
     if (/^\/?[\w\-.\/%]+\.(png|jpe?g|webp|gif|avif|svg)(\?.*)?$/i.test(u) && u.indexOf('//') === -1) return u;
     return '';
   }
-  // E-mail : "contact@domaine.fr" ou {"utilisateur":"contact","domaine":"domaine.fr"}
   function mail(e){
     if (!e) return '';
-    if (typeof e === 'object') return e.utilisateur && e.domaine ? e.utilisateur + '\u0040' + e.domaine : '';
+    if (typeof e === 'object') return e.utilisateur && e.domaine ? e.utilisateur + '@' + e.domaine : '';
     return /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(e) ? e : '';
   }
   function norm(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
-  function initiales(nom){ return esc(String(nom || '?').split(/\s+/).filter(function(m){ return m.length > 2; }).slice(0,2).map(function(m){ return m[0]; }).join('').toUpperCase() || '?'); }
   function slug(s){ return norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
-  // Plans sur iPhone, iPad et Mac ; Google Maps partout ailleurs
-  var APPLE = /iPhone|iPad|iPod|Macintosh|Mac OS X/i.test(navigator.userAgent);
-  function lienCarte(nom, loc){
-    var lat = parseFloat(loc.latitude), lng = parseFloat(loc.longitude), coord = !isNaN(lat) && !isNaN(lng);
-    var adr = [loc.adresse, loc.code_postal, loc.ville].filter(Boolean).join(', ');
-    if (!coord && !adr) return '';
-    if (APPLE) return 'https://maps.apple.com/?' + (coord ? 'll=' + lat + ',' + lng + '&q=' + encodeURIComponent(nom || adr) : 'q=' + encodeURIComponent(adr));
-    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(coord ? lat + ',' + lng : adr);
-  }
+  function initiales(nom){ return esc(String(nom || '?').split(/\s+/).filter(function(m){ return m.length > 2; }).slice(0,2).map(function(m){ return m[0]; }).join('').toUpperCase() || '?'); }
   function min(h){ var p = String(h).split(':'); return (+p[0]) * 60 + (+p[1] || 0); }
   function jourIdx(d){ return (d.getDay() + 6) % 7; }
+  function hh(h){ return esc(String(h || '').replace(':', 'h')); }
+  function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+  function tel(t){ return String(t || '').replace(/[^\d+]/g, ''); }
+  function avatar(s){
+    var l = img(s.logo);
+    return '<span class="avatar">' + (l ? '<img src="' + esc(l) + '" alt="" loading="lazy" referrerpolicy="no-referrer" data-ini="' + initiales(s.nom) + '">' : initiales(s.nom)) + '</span>';
+  }
+  function lieu(loc){ return loc.quartier || loc.ville || ''; }
+  function lienFiche(s){ return location.origin + location.pathname + '?fiche=' + encodeURIComponent(slug(s.nom)); }
+  function toast(t){ var e = $('toast'); e.textContent = t; e.classList.add('is-on'); clearTimeout(toast.t); toast.t = setTimeout(function(){ e.classList.remove('is-on'); }, 2400); }
 
-  function statut(s){
-    if (s.fonctionnement === 'sur_rendez_vous') return {cls:'rdv', txt:'Sur rendez-vous'};
-    if (s.fonctionnement !== 'horaires_fixes' || !s.horaires) return null;
-    var now = new Date(), t = now.getHours() * 60 + now.getMinutes();
-    var plages = s.horaires[JOURS[jourIdx(now)]] || [];
-    var ouvert = plages.some(function(p){ return t >= min(p.ouverture) && t < min(p.fermeture); });
-    return ouvert ? {cls:'open', txt:'Ouvert'} : {cls:'closed', txt:'Fermé'};
+  var APPLE = /iPhone|iPad|iPod|Macintosh|Mac OS X/i.test(navigator.userAgent);
+  function itineraire(s){
+    var loc = s.localisation || {};
+    var lat = parseFloat(loc.latitude), lng = parseFloat(loc.longitude), coord = !isNaN(lat) && !isNaN(lng);
+    var adr = [loc.adresse, loc.code_postal, loc.ville].filter(Boolean).join(', ');
+    if (!coord && !loc.adresse) return '';
+    if (APPLE) return 'https://maps.apple.com/?daddr=' + (coord ? lat + ',' + lng + '&q=' + encodeURIComponent(s.nom) : encodeURIComponent(adr));
+    return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(coord ? lat + ',' + lng : adr);
   }
 
-  function logoHtml(s){
-    var l = img(s.logo);
-    return '<span class="logo">' + (l ? '<img src="' + esc(l) + '" alt="" loading="lazy" referrerpolicy="no-referrer" data-ini="' + initiales(s.nom) + '">' : initiales(s.nom)) + '</span>';
+  function statut(s){
+    var now = new Date(), t = now.getHours() * 60 + now.getMinutes(), j = JOURS[jourIdx(now)];
+    if (s.fonctionnement === 'sur_rendez_vous') return {cls:'rdv', txt:'Sur rendez-vous'};
+    if (s.fonctionnement === 'planning_hebdomadaire'){
+      var a = (s.planning_activites || {})[j] || [];
+      var en = a.filter(function(x){ return t >= min(x.debut) && t < min(x.fin); })[0];
+      if (en) return {cls:'open', txt:'Activité en cours', ouvert:true};
+      var pro = a.filter(function(x){ return min(x.debut) > t; })[0];
+      return pro ? {cls:'rdv', txt:'Aujourd\'hui à ' + hh(pro.debut)} : null;
+    }
+    if (s.fonctionnement !== 'horaires_fixes' || !s.horaires) return null;
+    var p = s.horaires[j] || [];
+    for (var i = 0; i < p.length; i++) if (t >= min(p[i].ouverture) && t < min(p[i].fermeture)) return {cls:'open', txt:'Ouvert jusqu\'à ' + hh(p[i].fermeture), ouvert:true};
+    var n = p.filter(function(x){ return min(x.ouverture) > t; })[0];
+    return {cls:'closed', txt: n ? 'Fermé · ouvre à ' + hh(n.ouverture) : 'Fermé'};
+  }
+
+  var I = {
+    pin:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg>',
+    tel:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+    mail:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    web:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z" stroke="currentColor" stroke-width="1.8"/></svg>',
+    share:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="18" cy="5" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="12" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="19" r="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4" stroke="currentColor" stroke-width="1.8"/></svg>',
+    cal:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    users:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    star:'<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg>',
+    wa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><path fill="#FFF" d="M17.2 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.4-.1-.6.1l-.9 1.1c-.2.2-.3.2-.6.1a7.6 7.6 0 0 1-3.8-3.3c-.3-.5.3-.5.8-1.6.1-.2 0-.3 0-.5l-.9-2c-.2-.6-.5-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.3s1 2.7 1.1 2.9c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>',
+    fb:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1877F2"/><path fill="#FFF" d="M13.4 21.9v-7h2.3l.4-2.8h-2.7v-1.8c0-.8.2-1.3 1.4-1.3h1.4V6.5a19 19 0 0 0-2.1-.1c-2.1 0-3.5 1.3-3.5 3.6v2.1H8.3v2.8h2.3v7z"/></svg>',
+    sms:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z" stroke="#242E63" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 11h.01M12 11h.01M16 11h.01" stroke="#242E63" stroke-width="2.4" stroke-linecap="round"/></svg>',
+    mail2:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="#242E63" stroke-width="1.8"/><path d="M3 7l9 6 9-6" stroke="#242E63" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    copy:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" stroke="#242E63" stroke-width="1.8"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" stroke="#242E63" stroke-width="1.8"/></svg>',
+    qr:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z" stroke="#242E63" stroke-width="1.8"/><path d="M14 14h2v2h-2zM18 14h2M14 18h2M18 18h2v2" stroke="#242E63" stroke-width="1.8"/></svg>',
+    print:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v7h-3" stroke="#242E63" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 14h10v7H7z" stroke="#242E63" stroke-width="1.8"/></svg>',
+    more:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="12" r="1.8" fill="#242E63"/><circle cx="12" cy="12" r="1.8" fill="#242E63"/><circle cx="19" cy="12" r="1.8" fill="#242E63"/></svg>'
+  };
+
+  /* ---------- Liste ---------- */
+  function filtrer(sansType){
+    var q = norm(f.q);
+    return all.filter(function(s){
+      if (!sansType && f.type && s.type !== f.type) return false;
+      if (f.cat && s.categorie !== f.cat) return false;
+      if (f.ouvert){ var st = statut(s); if (!st || !st.ouvert) return false; }
+      if (q && norm([s.nom, s.categorie, s.sous_categorie, s.description_courte, s.presentation].join(' ')).indexOf(q) === -1) return false;
+      return true;
+    });
+  }
+
+  function carte(s){
+    var st = statut(s), loc = s.localisation || {};
+    var meta = [];
+    if (st) meta.push('<span class="dot dot--' + st.cls + '">' + st.txt + '</span>');
+    if (lieu(loc)) meta.push('<span>' + I.pin + esc(loc.adresse ? loc.adresse : lieu(loc)) + '</span>');
+    return '<a class="item' + (s.adherent ? ' item--adh' : '') + '" href="?fiche=' + encodeURIComponent(slug(s.nom)) + '">' + avatar(s)
+      + '<div><div class="item__top"><span class="item__cat">' + esc(s.sous_categorie || s.categorie || TYPES[s.type] || '') + '</span>'
+      + (s.adherent ? '<span class="adh">' + I.star + 'Adhérent CIQ</span>' : '') + '</div>'
+      + '<h3 class="item__name">' + esc(s.nom) + '</h3>'
+      + (s.description_courte ? '<p class="item__desc">' + esc(s.description_courte) + '</p>' : '')
+      + (meta.length ? '<div class="item__meta">' + meta.join('') + '</div>' : '') + '</div></a>';
   }
 
   function render(){
-    var q = norm(filtre.q);
-    var liste = all.filter(function(s){
-      if (filtre.type && s.type !== filtre.type) return false;
-      if (q){
-        var txt = norm([s.nom, s.categorie, s.sous_categorie, s.description_courte, s.presentation].join(' '));
-        if (txt.indexOf(q) === -1) return false;
-      }
-      return true;
-    });
-    count.textContent = liste.length + (liste.length > 1 ? ' résultats' : ' résultat');
-    if (!liste.length){ grid.innerHTML = '<p class="empty">Aucun résultat pour cette recherche.</p>'; return; }
-    grid.innerHTML = liste.map(function(s){
-      var st = statut(s);
-      var cat = [s.categorie, s.sous_categorie].filter(Boolean).join(' · ');
-      return '<a class="card' + (s.adherent ? ' card--adh' : '') + '" href="?fiche=' + encodeURIComponent(slug(s.nom)) + '">'
-        + '<div class="card__top">' + logoHtml(s) + '<div><h3>' + esc(s.nom) + '</h3><div class="card__cat">' + esc(cat || TYPES[s.type] || '') + '</div>' + (s.adherent ? '<span class="adh">Adhérent CIQ</span>' : '') + '</div></div>'
-        + '<p class="card__desc">' + esc(s.description_courte) + '</p>'
-        + '<div class="card__foot">' + (st ? '<span class="status status--' + st.cls + '">' + st.txt + '</span>' : '<span></span>') + '<span class="card__more">Voir la fiche →</span></div>'
-        + '</a>';
+    var avant = filtrer(true);
+    $('tabs').innerHTML = RUBRIQUES.map(function(r){
+      var n = avant.filter(function(s){ return !r[0] || s.type === r[0]; }).length;
+      return '<button type="button" role="tab" class="tab' + (f.type === r[0] ? ' is-on' : '') + '" aria-selected="' + (f.type === r[0]) + '" data-type="' + r[0] + '">' + r[1] + '<span>' + n + '</span></button>';
+    }).join('');
+    var r = filtrer(false);
+    $('count').textContent = r.length + (r.length > 1 ? ' adresses' : ' adresse');
+    $('reset').hidden = !(f.q || f.type || f.cat || f.ouvert);
+    grid.innerHTML = r.length ? r.map(carte).join('') : '<p class="empty">Aucune adresse ne correspond à votre recherche.</p>';
+  }
+
+  function prepare(){
+    var cats = {};
+    all.forEach(function(s){ if (s.categorie) cats[s.categorie] = 1; });
+    $('cat').innerHTML = '<option value="">Toutes les catégories</option>' + Object.keys(cats).sort(function(a, b){ return a.localeCompare(b, 'fr'); }).map(function(c){ return '<option>' + esc(c) + '</option>'; }).join('');
+    var n = function(t){ return all.filter(function(s){ return s.type === t; }).length; };
+    $('stats').innerHTML = [['commerce','Commerces'],['professionnel','Professionnels'],['association','Associations']].map(function(x){
+      return '<div class="stat"><strong>' + n(x[0]) + '</strong><span>' + x[1] + '</span></div>';
     }).join('');
   }
 
-  function horairesHtml(s){
-    if (s.fonctionnement === 'sur_rendez_vous') return '<p>Sur rendez-vous uniquement.</p>';
-    if (!s.horaires || !Object.keys(s.horaires).length) return '';
-    var auj = jourIdx(new Date());
-    return '<table class="hours"><tbody>' + JOURS.map(function(j, i){
+  /* ---------- Fiche ---------- */
+  function semaine(s){
+    var auj = jourIdx(new Date()), out = '';
+    if (s.fonctionnement === 'planning_hebdomadaire' && s.planning_activites){
+      out = JOURS.map(function(j, i){
+        var a = s.planning_activites[j] || [];
+        if (!a.length) return '';
+        return '<li class="' + (i === auj ? 'today' : '') + '"><span>' + cap(j) + '</span><span>' + a.map(function(x){
+          return '<span class="act">' + hh(x.debut) + ' – ' + hh(x.fin) + ' · ' + esc(x.activite) + (x.lieu ? '<small>' + esc(x.lieu) + '</small>' : '') + '</span>';
+        }).join('') + '</span></li>';
+      }).join('');
+      return out ? {titre:'Planning des activités', html:'<ul class="week">' + out + '</ul>'} : null;
+    }
+    if (s.fonctionnement === 'sur_rendez_vous') return {titre:'Horaires', html:'<p>Accueil sur rendez-vous uniquement. Contactez directement ' + esc(s.nom) + ' pour convenir d\'un créneau.</p>'};
+    if (!s.horaires || !Object.keys(s.horaires).length) return null;
+    out = JOURS.map(function(j, i){
       var p = s.horaires[j] || [];
-      var val = p.length ? p.map(function(x){ return esc(x.ouverture.replace(':','h')) + ' – ' + esc(x.fermeture.replace(':','h')); }).join(', ') : 'Fermé';
-      return '<tr' + (i === auj ? ' class="today"' : '') + '><th scope="row">' + j.charAt(0).toUpperCase() + j.slice(1) + '</th><td>' + val + '</td></tr>';
-    }).join('') + '</tbody></table>';
+      return '<li class="' + (i === auj ? 'today ' : '') + (p.length ? '' : 'off') + '"><span>' + cap(j) + '</span><span>' + (p.length ? p.map(function(x){ return hh(x.ouverture) + ' – ' + hh(x.fermeture); }).join(' · ') : 'Fermé') + '</span></li>';
+    }).join('');
+    return {titre:'Horaires d\'ouverture', html:'<ul class="week">' + out + '</ul>'};
   }
 
   function fiche(id){
     var s = all.filter(function(x){ return x.id === id || slug(x.nom) === id; })[0];
     if (!s) return false;
     var loc = s.localisation || {}, co = s.coordonnees || {};
+    var st = statut(s), photo = img(s.photo), route = itineraire(s), m = mail(co.email), lien = lienFiche(s);
+    var lat = parseFloat(loc.latitude), lng = parseFloat(loc.longitude);
     var adresse = [loc.adresse, loc.complement, [loc.code_postal, loc.ville].filter(Boolean).join(' ')].filter(Boolean).map(esc).join('<br>');
-    var carte = lienCarte(s.nom, loc);
-    var infos = [];
-    if (adresse) infos.push('<li><span>Adresse</span><span>' + adresse + (carte ? '<br><a href="' + esc(carte) + '" target="_blank" rel="noopener">Voir sur la carte</a>' : '') + '</span></li>');
-    if (loc.zone_intervention) infos.push('<li><span>Zone d\'intervention</span><span>' + esc(loc.zone_intervention) + '</span></li>');
-    if (co.telephone) infos.push('<li><span>Téléphone</span><span><a href="tel:' + esc(co.telephone.replace(/[^\d+]/g,'')) + '">' + esc(co.telephone) + '</a></span></li>');
-    if (mail(co.email)) infos.push('<li><span>E-mail</span><span><button type="button" class="mail-btn" data-mail="' + esc(s.id) + '">Afficher l\'adresse e-mail</button></span></li>');
-    if (url(co.site_web)) infos.push('<li><span>Site web</span><span><a href="' + esc(co.site_web) + '" target="_blank" rel="noopener">' + esc(co.site_web.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')) + '</a></span></li>');
+    var sem = semaine(s);
+
+    var actions = [];
+    if (co.telephone) actions.push('<a class="btn btn--gold" href="tel:' + esc(tel(co.telephone)) + '">' + I.tel + 'Appeler</a>');
+    if (route) actions.push('<a class="btn btn--line" href="' + esc(route) + '" target="_blank" rel="noopener">' + I.pin + 'Itinéraire</a>');
+    if (url(co.site_web)) actions.push('<a class="btn btn--line" href="' + esc(co.site_web) + '" target="_blank" rel="noopener">' + I.web + 'Site web</a>');
+    actions.push('<a class="btn btn--line" href="#partager">' + I.share + 'Partager</a>');
+
+    var info = [];
+    if (adresse) info.push('<li>' + I.pin + '<span>' + adresse + (route ? '<br><a href="' + esc(route) + '" target="_blank" rel="noopener">Obtenir l\'itinéraire</a>' : '') + '</span></li>');
+    if (loc.zone_intervention) info.push('<li>' + I.pin + '<span>Intervient : ' + esc(loc.zone_intervention) + '</span></li>');
+    if (co.telephone) info.push('<li>' + I.tel + '<span><a href="tel:' + esc(tel(co.telephone)) + '">' + esc(co.telephone) + '</a></span></li>');
+    if (m) info.push('<li>' + I.mail + '<span id="mail-slot"><button type="button" class="linkbtn" id="mail-btn">Afficher l\'adresse e-mail</button></span></li>');
+    if (url(co.site_web)) info.push('<li>' + I.web + '<span><a href="' + esc(co.site_web) + '" target="_blank" rel="noopener">' + esc(co.site_web.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) + '</a></span></li>');
     var rs = (co.reseaux_sociaux || []).filter(function(r){ return url(r.url); });
-    if (rs.length) infos.push('<li><span>Réseaux sociaux</span><span>' + rs.map(function(r){ return '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.nom) + '</a>'; }).join(' · ') + '</span></li>');
-    if (s.annee_creation) infos.push('<li><span>Création</span><span>' + esc(s.annee_creation) + '</span></li>');
-    var photo = img(s.photo), h = horairesHtml(s), st = statut(s);
-    var cat = [TYPES[s.type], s.categorie, s.sous_categorie].filter(Boolean).join(' · ');
+    if (rs.length) info.push('<li>' + I.users + '<span>' + rs.map(function(r){ return '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.nom) + '</a>'; }).join(' · ') + '</span></li>');
+    if (s.annee_creation) info.push('<li>' + I.cal + '<span>Depuis ' + esc(s.annee_creation) + '</span></li>');
+
+    var mapHtml = (!isNaN(lat) && !isNaN(lng)) ? '<iframe class="map" title="Plan d\'accès" loading="lazy" referrerpolicy="no-referrer" src="https://www.openstreetmap.org/export/embed.html?bbox=' + (lng - .004) + '%2C' + (lat - .0022) + '%2C' + (lng + .004) + '%2C' + (lat + .0022) + '&amp;layer=mapnik&amp;marker=' + lat + '%2C' + lng + '"></iframe>' : '';
+
+    var txt = s.nom + (s.sous_categorie ? ' (' + s.sous_categorie + ')' : '') + ' – Annuaire de Luynes';
+    var share = '<section class="panel share-panel" id="partager"><h2>Partager cette fiche</h2><div class="share">'
+      + (navigator.share ? '<button type="button" data-share="natif">' + I.more + 'Partager…</button>' : '')
+      + '<a href="https://wa.me/?text=' + encodeURIComponent(txt + ' ' + lien) + '" target="_blank" rel="noopener">' + I.wa + 'WhatsApp</a>'
+      + '<a href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(lien) + '" target="_blank" rel="noopener">' + I.fb + 'Facebook</a>'
+      + '<a href="sms:?&body=' + encodeURIComponent(txt + ' ' + lien) + '">' + I.sms + 'SMS</a>'
+      + '<a href="mailto:?subject=' + encodeURIComponent(txt) + '&body=' + encodeURIComponent('Voici la fiche de ' + s.nom + ' dans l\'annuaire de Luynes :\n' + lien) + '">' + I.mail2 + 'E-mail</a>'
+      + '<button type="button" data-share="copier">' + I.copy + 'Copier le lien</button>'
+      + '<button type="button" data-share="qr">' + I.qr + 'QR code</button>'
+      + '<button type="button" data-share="imprimer">' + I.print + 'Imprimer</button>'
+      + '</div><div class="qr" id="qr"><div id="qr-box"></div><p><a href="#" id="qr-dl" download="qr-' + esc(slug(s.nom)) + '.png">Télécharger le QR code</a></p></div></section>';
+
+    var proches = all.filter(function(x){ return x !== s && x.categorie === s.categorie; });
+    if (proches.length < 2) proches = proches.concat(all.filter(function(x){ return x !== s && x.categorie !== s.categorie && x.type === s.type; }));
 
     vueFiche.innerHTML = '<div class="wrap">'
-      + '<a class="fiche__back" href="' + esc(location.pathname) + '">← Retour à l\'annuaire</a>'
-      + (photo ? '<img class="fiche__photo" src="' + esc(photo) + '" alt="" referrerpolicy="no-referrer">' : '')
-      + '<div class="fiche__head">' + logoHtml(s) + '<div><h1>' + esc(s.nom) + '</h1><div class="card__cat">' + esc(cat) + '</div>' + (s.adherent ? '<span class="adh">Adhérent CIQ</span>' : '') + '</div></div>'
-      + '<div class="fiche__cols"><div>'
-      + (s.description_courte ? '<p class="fiche__lead">' + esc(s.description_courte) + '</p>' : '')
-      + (s.presentation ? '<p>' + esc(s.presentation) + '</p>' : '')
-      + (h ? '<h2>Horaires' + (st && st.cls !== 'rdv' ? ' <span class="status status--' + st.cls + '" style="text-transform:none;letter-spacing:0;margin-left:8px">' + st.txt + ' en ce moment</span>' : '') + '</h2>' + h : '')
-      + '</div>'
-      + (infos.length ? '<aside class="fiche__aside"><h2>Coordonnées</h2><ul class="infos">' + infos.join('') + '</ul></aside>' : '')
-      + '</div></div>';
+      + '<nav class="crumbs" aria-label="Fil d\'Ariane"><a href="' + esc(location.pathname) + '">Annuaire</a><i>›</i>'
+      + (s.categorie ? '<a href="' + esc(location.pathname) + '?categorie=' + encodeURIComponent(s.categorie) + '">' + esc(s.categorie) + '</a><i>›</i>' : '') + '<span>' + esc(s.nom) + '</span></nav>'
+      + '<header class="head' + (photo ? '' : ' head--solo') + '"><div>'
+      + '<div class="head__id">' + avatar(s) + '<div>'
+      + '<span class="item__cat">' + esc([TYPES[s.type], s.sous_categorie || s.categorie].filter(Boolean).join(' · ')) + '</span>'
+      + '<h1>' + esc(s.nom) + '</h1>'
+      + '<div class="head__sub">' + (lieu(loc) ? '<span>' + esc(lieu(loc)) + '</span>' : '') + (st ? '<span class="dot dot--' + st.cls + '">' + st.txt + '</span>' : '') + (s.adherent ? '<span class="adh">' + I.star + 'Adhérent du CIQ Luynes en action</span>' : '') + '</div>'
+      + '</div></div>'
+      + (s.description_courte ? '<p class="head__lead">' + esc(s.description_courte) + '</p>' : '')
+      + '<div class="actions">' + actions.join('') + '</div></div>'
+      + (photo ? '<img class="head__photo" src="' + esc(photo) + '" alt="" referrerpolicy="no-referrer">' : '')
+      + '</header>'
+      + '<div class="body"><div>'
+      + (s.presentation ? '<section class="sec"><h2>Présentation</h2><p>' + esc(s.presentation) + '</p></section>' : '')
+      + (sem ? '<section class="sec"><h2>' + sem.titre + '</h2>' + sem.html + '</section>' : '')
+      + '</div><aside>'
+      + (info.length ? '<section class="panel"><h2>Informations pratiques</h2>' + mapHtml + '<ul class="info">' + info.join('') + '</ul></section>' : '')
+      + share
+      + '</aside></div>'
+      + '<div class="fix"><p>Vous êtes ' + esc(s.nom) + ' ou une information est inexacte&nbsp;?</p><a class="btn btn--line" href="' + FORM_URL + '" target="_blank" rel="noopener">Demander une modification</a></div>'
+      + (proches.length ? '<section class="more"><h2>À découvrir aussi</h2><div class="grid">' + proches.slice(0, 4).map(carte).join('') + '</div></section>' : '')
+      + '</div>';
+
+    var mb = $('mail-btn');
+    if (mb) mb.addEventListener('click', function(){ $('mail-slot').innerHTML = '<a href="mailto:' + esc(m) + '">' + esc(m) + '</a>'; });
+
+    vueFiche.querySelector('.share').addEventListener('click', function(e){
+      var b = e.target.closest('[data-share]'); if (!b) return;
+      var k = b.getAttribute('data-share');
+      if (k === 'natif') navigator.share({title: txt, text: s.description_courte || txt, url: lien}).catch(function(){});
+      if (k === 'imprimer') window.print();
+      if (k === 'copier'){
+        var done = function(){ toast('Lien copié'); };
+        if (navigator.clipboard) navigator.clipboard.writeText(lien).then(done, function(){ prompt('Copiez ce lien :', lien); });
+        else prompt('Copiez ce lien :', lien);
+      }
+      if (k === 'qr') qrcode(lien);
+    });
+
     if (id !== slug(s.nom)) history.replaceState(null, '', '?fiche=' + encodeURIComponent(slug(s.nom)));
     document.title = s.nom + ' | Annuaire de Luynes';
     vueListe.hidden = true; vueFiche.hidden = false;
@@ -384,28 +566,39 @@
     return true;
   }
 
-  // L'adresse n'est jamais écrite dans la page : elle n'apparaît qu'au clic d'un visiteur
-  vueFiche.addEventListener('click', function(e){
-    var b = e.target.closest('.mail-btn'); if (!b) return;
-    var s = all.filter(function(x){ return x.id === b.getAttribute('data-mail'); })[0];
-    var m = s && mail((s.coordonnees || {}).email); if (!m) return;
-    var a = document.createElement('a'); a.href = 'mailto:' + m; a.textContent = m;
-    b.replaceWith(a); a.focus();
+  function qrcode(lien){
+    var zone = $('qr'), box = $('qr-box');
+    zone.classList.toggle('is-on');
+    if (!zone.classList.contains('is-on') || box.childNodes.length) return;
+    var go = function(){
+      new QRCode(box, {text: lien, width: 180, height: 180, colorDark: '#242E63', colorLight: '#FFFFFF', correctLevel: QRCode.CorrectLevel.M});
+      setTimeout(function(){
+        var c = box.querySelector('canvas');
+        if (c) $('qr-dl').href = c.toDataURL('image/png');
+      }, 100);
+    };
+    if (window.QRCode) return go();
+    var sc = document.createElement('script');
+    sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+    sc.onload = go;
+    sc.onerror = function(){ box.textContent = 'QR code indisponible pour le moment.'; };
+    document.head.appendChild(sc);
+  }
+
+  /* ---------- Évènements ---------- */
+  $('q').addEventListener('input', function(e){ f.q = e.target.value; render(); });
+  $('cat').addEventListener('change', function(e){ f.cat = e.target.value; render(); });
+  $('ouvert').addEventListener('change', function(e){ f.ouvert = e.target.checked; render(); });
+  $('tabs').addEventListener('click', function(e){ var b = e.target.closest('.tab'); if (b){ f.type = b.getAttribute('data-type'); render(); } });
+  $('reset').addEventListener('click', function(){
+    f = {q:'', type:'', cat:'', ouvert:false};
+    $('q').value = ''; $('cat').value = ''; $('ouvert').checked = false; render();
   });
-  // Image introuvable : initiales à la place du logo, photo masquée
   document.addEventListener('error', function(e){
     var t = e.target; if (!t || t.tagName !== 'IMG') return;
-    if (t.classList.contains('fiche__photo')) t.remove();
-    else if (t.parentNode && t.parentNode.classList.contains('logo')) t.parentNode.textContent = t.getAttribute('data-ini') || '?';
+    if (t.classList.contains('head__photo')){ var h = t.closest('.head'); t.remove(); if (h) h.classList.add('head--solo'); }
+    else if (t.hasAttribute('data-ini')) t.parentNode.textContent = t.getAttribute('data-ini');
   }, true);
-
-  document.getElementById('q').addEventListener('input', function(e){ filtre.q = e.target.value; render(); });
-  document.querySelectorAll('.chip').forEach(function(b){
-    b.addEventListener('click', function(){
-      document.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('is-on'); });
-      b.classList.add('is-on'); filtre.type = b.getAttribute('data-type'); render();
-    });
-  });
 
   fetch(DATA_URL, {cache:'no-cache'})
     .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -413,13 +606,12 @@
       all = (d.structures || []).slice().sort(function(a, b){
         return (b.adherent ? 1 : 0) - (a.adherent ? 1 : 0) || String(a.nom).localeCompare(String(b.nom), 'fr');
       });
-      var id = new URLSearchParams(location.search).get('fiche');
-      if (!id && location.hash.length > 1){
-        id = decodeURIComponent(location.hash.slice(1));
-        history.replaceState(null, '', '?fiche=' + encodeURIComponent(id));
-      }
+      var p = new URLSearchParams(location.search), id = p.get('fiche');
+      if (!id && location.hash.length > 1 && location.hash !== '#partager') id = decodeURIComponent(location.hash.slice(1));
       if (id && fiche(id)) return;
       if (id) history.replaceState(null, '', location.pathname);
+      prepare();
+      if (p.get('categorie')){ f.cat = p.get('categorie'); $('cat').value = f.cat; }
       render();
     })
     .catch(function(){ grid.innerHTML = '<p class="empty">L\'annuaire est momentanément indisponible. Réessayez dans quelques instants.</p>'; });
