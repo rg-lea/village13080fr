@@ -246,6 +246,23 @@
     .panel{break-inside:avoid;}
     body{font-size:12pt;}
   }
+
+  /* Liste épurée : une ligne par structure */
+  .grid{display:block;background:#FFF;border:1px solid var(--line);border-radius:16px;overflow:hidden;}
+  .grid .item{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 170px;align-items:center;gap:20px;padding:15px 22px;border:0;border-top:1px solid var(--line);border-radius:0;background:#FFF;box-shadow:none;}
+  .grid .item:first-child{border-top:0;}
+  .grid .item:hover{background:#F7F8FC;box-shadow:none;}
+  .grid .item--adh{box-shadow:inset 3px 0 0 var(--gold);}
+  .row__main{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0;}
+  .row__name{font-weight:600;font-size:1rem;line-height:1.3;color:var(--navy);}
+  .grid .item:hover .row__name{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px;}
+  .row__cat{font-size:.9rem;color:var(--muted);min-width:0;}
+  .row__side{display:flex;align-items:center;justify-content:flex-end;gap:18px;font-size:.88rem;color:var(--muted);white-space:nowrap;}
+  .row__side span{display:inline-flex;align-items:center;gap:6px;}
+  @media (max-width:700px){
+    .grid .item{grid-template-columns:1fr;gap:4px;padding:14px 16px;}
+    .row__side{justify-self:start;}
+  }
 </style>
 </head>
 <body>
@@ -437,17 +454,14 @@
   }
 
   function carte(s){
-    var st = statut(s), loc = s.localisation || {}, co = s.coordonnees || {};
-    var meta = [];
-    if (st) meta.push('<span class="dot dot--' + st.cls + '">' + st.txt + '</span>');
-    if (loc.adresse) meta.push('<span>' + I.pin + esc(loc.adresse) + '</span>');
-    else if (co.telephone) meta.push('<span>' + I.tel + esc(co.telephone) + '</span>');
-    return '<a class="item' + (s.adherent ? ' item--adh' : '') + '" href="?fiche=' + encodeURIComponent(slug(s.nom)) + '">' + avatar(s)
-      + '<div><div class="item__top"><span class="item__cat">' + esc(s.sous_categorie || s.categorie || TYPES[s.type] || '') + '</span>'
-      + (s.adherent ? '<span class="adh">' + I.star + 'Adhérent CIQ</span>' : '') + '</div>'
-      + '<h3 class="item__name">' + esc(s.nom) + '</h3>'
-      + (s.description_courte ? '<p class="item__desc">' + esc(s.description_courte) + '</p>' : '')
-      + (meta.length ? '<div class="item__meta">' + meta.join('') + '</div>' : '') + '</div></a>';
+    var st = statut(s), co = s.coordonnees || {};
+    var cat = s.sous_categorie || s.categorie || TYPES[s.type] || '';
+    return '<a class="item' + (s.adherent ? ' item--adh' : '') + '" href="?fiche=' + encodeURIComponent(slug(s.nom)) + '">'
+      + '<span class="row__main"><span class="row__name">' + esc(s.nom) + '</span>'
+      + (s.adherent ? '<span class="adh">' + I.star + 'Adhérent</span>' : '') + '</span>'
+      + '<span class="row__cat">' + esc(cat) + '</span>'
+      + '<span class="row__side">' + (st ? '<span class="dot dot--' + st.cls + '">' + st.txt + '</span>' : '')
+      + (co.telephone ? '<span>' + I.tel + esc(co.telephone) + '</span>' : '') + '</span></a>';
   }
 
   function render(){
