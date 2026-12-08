@@ -65,7 +65,10 @@
       },
       "coordonnees": {
         "telephone": "04 42 00 00 00",
-        "email": "contact@boulangerie-exemple.fr",
+        "email": {
+          "utilisateur": "contact",
+          "domaine": "boulangerie-exemple.fr"
+        },
         "site_web": "https://www.boulangerie-exemple.fr",
         "reseaux_sociaux": [
           {
@@ -104,7 +107,10 @@
       },
       "coordonnees": {
         "telephone": "06 00 00 00 00",
-        "email": "contact@cabinet-exemple.fr",
+        "email": {
+          "utilisateur": "contact",
+          "domaine": "cabinet-exemple.fr"
+        },
         "site_web": "",
         "reseaux_sociaux": []
       },

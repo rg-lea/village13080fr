@@ -153,6 +153,8 @@
   .infos li span:first-child{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.6);margin-bottom:2px;}
   .infos a{color:#FFF;font-weight:500;}
   .infos a:hover{color:var(--gold);}
+  .mail-btn{font:inherit;font-weight:500;color:#FFF;background:transparent;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:6px 12px;cursor:pointer;}
+  .mail-btn:hover{border-color:var(--gold);color:var(--gold);}
 
   .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid transparent;transition:transform .15s ease,background-color .15s ease;}
   .btn:hover{transform:translateY(-1px);}
@@ -269,7 +271,20 @@
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function url(u){ return /^https?:\/\//i.test(u || '') ? u : ''; }
-  function img(u){ return /^(data:image\/(png|jpe?g|webp|gif|svg\+xml);base64,|https:\/\/)/i.test(u || '') ? u : ''; }
+  // Image : base 64, lien http(s) ou chemin du site (ex. images/logo.webp)
+  function img(u){
+    u = String(u || '').trim();
+    if (/^data:image\/(png|jpe?g|webp|gif|avif);base64,/i.test(u)) return u;
+    if (/^https?:\/\//i.test(u)) return u.replace(/^http:\/\//i, 'https://');
+    if (/^\/?[\w\-.\/%]+\.(png|jpe?g|webp|gif|avif|svg)(\?.*)?$/i.test(u) && u.indexOf('//') === -1) return u;
+    return '';
+  }
+  // E-mail : "contact@domaine.fr" ou {"utilisateur":"contact","domaine":"domaine.fr"}
+  function mail(e){
+    if (!e) return '';
+    if (typeof e === 'object') return e.utilisateur && e.domaine ? e.utilisateur + '\u0040' + e.domaine : '';
+    return /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(e) ? e : '';
+  }
   function norm(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   function initiales(nom){ return esc(String(nom || '?').split(/\s+/).filter(function(m){ return m.length > 2; }).slice(0,2).map(function(m){ return m[0]; }).join('').toUpperCase() || '?'); }
   function slug(s){ return norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
@@ -287,7 +302,7 @@
 
   function logoHtml(s){
     var l = img(s.logo);
-    return '<span class="logo">' + (l ? '<img src="' + esc(l) + '" alt="">' : initiales(s.nom)) + '</span>';
+    return '<span class="logo">' + (l ? '<img src="' + esc(l) + '" alt="" loading="lazy" referrerpolicy="no-referrer" data-ini="' + initiales(s.nom) + '">' : initiales(s.nom)) + '</span>';
   }
 
   function render(){
@@ -334,7 +349,7 @@
     if (adresse) infos.push('<li><span>Adresse</span><span>' + adresse + (carte ? '<br><a href="' + esc(carte) + '" target="_blank" rel="noopener">Voir sur la carte</a>' : '') + '</span></li>');
     if (loc.zone_intervention) infos.push('<li><span>Zone d\'intervention</span><span>' + esc(loc.zone_intervention) + '</span></li>');
     if (co.telephone) infos.push('<li><span>Téléphone</span><span><a href="tel:' + esc(co.telephone.replace(/[^\d+]/g,'')) + '">' + esc(co.telephone) + '</a></span></li>');
-    if (co.email) infos.push('<li><span>E-mail</span><span><a href="mailto:' + esc(co.email) + '">' + esc(co.email) + '</a></span></li>');
+    if (mail(co.email)) infos.push('<li><span>E-mail</span><span><button type="button" class="mail-btn" data-mail="' + esc(s.id) + '">Afficher l\'adresse e-mail</button></span></li>');
     if (url(co.site_web)) infos.push('<li><span>Site web</span><span><a href="' + esc(co.site_web) + '" target="_blank" rel="noopener">' + esc(co.site_web.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')) + '</a></span></li>');
     var rs = (co.reseaux_sociaux || []).filter(function(r){ return url(r.url); });
     if (rs.length) infos.push('<li><span>Réseaux sociaux</span><span>' + rs.map(function(r){ return '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.nom) + '</a>'; }).join(' · ') + '</span></li>');
@@ -344,7 +359,7 @@
 
     vueFiche.innerHTML = '<div class="wrap">'
       + '<a class="fiche__back" href="' + esc(location.pathname) + '">← Retour à l\'annuaire</a>'
-      + (photo ? '<img class="fiche__photo" src="' + esc(photo) + '" alt="">' : '')
+      + (photo ? '<img class="fiche__photo" src="' + esc(photo) + '" alt="" referrerpolicy="no-referrer">' : '')
       + '<div class="fiche__head">' + logoHtml(s) + '<div><h1>' + esc(s.nom) + '</h1><div class="card__cat">' + esc(cat) + '</div>' + (s.adherent ? '<span class="adh">Adhérent CIQ</span>' : '') + '</div></div>'
       + '<div class="fiche__cols"><div>'
       + (s.description_courte ? '<p class="fiche__lead">' + esc(s.description_courte) + '</p>' : '')
@@ -359,6 +374,21 @@
     window.scrollTo(0, 0);
     return true;
   }
+
+  // L'adresse n'est jamais écrite dans la page : elle n'apparaît qu'au clic d'un visiteur
+  vueFiche.addEventListener('click', function(e){
+    var b = e.target.closest('.mail-btn'); if (!b) return;
+    var s = all.filter(function(x){ return x.id === b.getAttribute('data-mail'); })[0];
+    var m = s && mail((s.coordonnees || {}).email); if (!m) return;
+    var a = document.createElement('a'); a.href = 'mailto:' + m; a.textContent = m;
+    b.replaceWith(a); a.focus();
+  });
+  // Image introuvable : initiales à la place du logo, photo masquée
+  document.addEventListener('error', function(e){
+    var t = e.target; if (!t || t.tagName !== 'IMG') return;
+    if (t.classList.contains('fiche__photo')) t.remove();
+    else if (t.parentNode && t.parentNode.classList.contains('logo')) t.parentNode.textContent = t.getAttribute('data-ini') || '?';
+  }, true);
 
   document.getElementById('q').addEventListener('input', function(e){ filtre.q = e.target.value; render(); });
   document.querySelectorAll('.chip').forEach(function(b){
