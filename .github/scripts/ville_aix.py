@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Récupère les 3 derniers articles non archivés de la rubrique Luynes du site de la Ville d'Aix-en-Provence.
+"""Récupère les 6 derniers articles non archivés de la rubrique Luynes du site de la Ville d'Aix-en-Provence.
 
 Le flux RSS ne dit pas si un article est archivé : la Ville l'indique sur la page de l'article
 (mention « Archive » accolée au titre). Le script ouvre donc chaque article du flux, du plus récent
-au plus ancien, jusqu'à en trouver 3 non archivés, puis écrit ville-aix.json à la racine du dépôt.
+au plus ancien, jusqu’à en trouver 6 non archivés, puis écrit ville-aix.json à la racine du dépôt.
 """
 import html, json, re, sys, urllib.request
 import xml.etree.ElementTree as ET
 
 FLUX = "https://www.aixenprovence.fr/spip.php?page=backend&id_rubrique=1642"
 SORTIE = "ville-aix.json"
-NB = 3
+NB = 6  # la page en affiche 3, après avoir écarté les doublons avec l’agenda
 NS = {"dc": "http://purl.org/dc/elements/1.1/", "content": "http://purl.org/rss/1.0/modules/content/"}
 UA = {"User-Agent": "village.13080.fr (actualites de la Ville pour Luynes)"}
 

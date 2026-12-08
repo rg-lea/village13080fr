@@ -1,10 +1,12 @@
-# Met à jour ville-aix.json : les 3 derniers articles non archivés de la Ville d'Aix-en-Provence pour Luynes,
+# Met à jour ville-aix.json (tous les jours à 10h et 19h) : les derniers articles non archivés de la Ville d'Aix-en-Provence pour Luynes,
 # affichés sur la page d'accueil (après les événements).
 name: Actualités de la Ville (Luynes)
 
 on:
   schedule:
-    - cron: "17 */2 * * *"   # toutes les 2 heures
+    # 10h et 19h, heure de Paris. GitHub ne connaît que l'heure UTC : on se lance à la fois aux heures d'hiver
+    # (9h et 18h UTC) et d'été (8h et 17h UTC), et l'étape « Heure de Paris » ne garde que le bon passage.
+    - cron: "3 8,9,17,18 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -24,10 +26,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Heure de Paris
+        id: heure
+        run: |
+          H=$(TZ=Europe/Paris date +%H)
+          echo "Heure de Paris : $H h"
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$H" = "10" ] || [ "$H" = "19" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "Pas l'heure prévue (10h ou 19h) : rien à faire."; fi
       - uses: actions/checkout@v4
+        if: steps.heure.outputs.go == '1'
       - name: Lire le flux et les articles
+        if: steps.heure.outputs.go == '1'
         run: python3 .github/scripts/ville_aix.py
       - name: Enregistrer si changement
+        if: steps.heure.outputs.go == '1'
         run: |
           if [ -n "$(git status --porcelain ville-aix.json)" ]; then
             git config user.name "github-actions[bot]"

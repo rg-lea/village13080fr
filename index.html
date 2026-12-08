@@ -737,28 +737,6 @@
 </section>
 
 <!-- =========================================================
-     PROCHAINS ÉVÉNEMENTS (DATAtourisme / Apidae)
-     ========================================================= -->
-<section class="events" aria-labelledby="events-title">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="events-title">Les prochains événements à Luynes</h2>
-    </div>
-
-    <ul class="news__list" id="events-list" aria-live="polite">
-      <li class="news__skeleton" aria-hidden="true"></li>
-      <li class="news__skeleton" aria-hidden="true"></li>
-      <li class="news__skeleton" aria-hidden="true"></li>
-    </ul>
-
-    <a href="https://village.13080.fr/agenda" class="link-more">
-      Tout l’agenda du village
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-  </div>
-</section>
-
-<!-- =========================================================
      LA VILLE D’AIX-EN-PROVENCE POUR LUYNES
      (ville-aix.json, tenu à jour par .github/workflows/ville-aix.yml)
      ========================================================= -->
@@ -776,6 +754,28 @@
 
     <a href="https://www.aixenprovence.fr/spip.php?page=rubrique&amp;id_rubrique=1642" class="link-more" target="_blank" rel="noopener">
       Toutes les infos de Luynes sur aixenprovence.fr
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- =========================================================
+     PROCHAINS ÉVÉNEMENTS (DATAtourisme / Apidae)
+     ========================================================= -->
+<section class="events" aria-labelledby="events-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="events-title">Les prochains événements à Luynes</h2>
+    </div>
+
+    <ul class="news__list" id="events-list" aria-live="polite">
+      <li class="news__skeleton" aria-hidden="true"></li>
+      <li class="news__skeleton" aria-hidden="true"></li>
+      <li class="news__skeleton" aria-hidden="true"></li>
+    </ul>
+
+    <a href="https://village.13080.fr/agenda" class="link-more">
+      Tout l’agenda du village
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
   </div>
@@ -1082,6 +1082,8 @@
     var li = document.createElement('li'); li.className = 'news__status'; li.textContent = msg; list.appendChild(li);
   }
 
+  // Titres de tous les événements à venir à Luynes, transmis à la section « Infos de la Ville » pour éviter les doublons
+  function agendaPret(titres) { window.agendaLuynes = titres; try { document.dispatchEvent(new CustomEvent('agenda:pret')); } catch (e) {} }
   function pick(raw) {
     var today = new Date(); today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
     var out = [], seen = {};
@@ -1107,6 +1109,7 @@
       out.push({ id: id, title: title, p: best, img: img, place: place });
     });
     out.sort(function (a, b) { return (a.p.ongoing - b.p.ongoing) || (a.p.key - b.p.key) || ((a.p.st || '99') < (b.p.st || '99') ? -1 : 1); });
+    agendaPret(out.map(function (x) { return x.title; }));
     return out.slice(0, COUNT);
   }
 
@@ -1186,6 +1189,7 @@
     try { localStorage.setItem(CACHE_KEY, JSON.stringify({ day: today, t: Date.now(), src: 'API DATAtourisme', raw: raw })); } catch (e) {}
     render(pick(raw));
   }).catch(function () {
+    agendaPret([]);
     showStatus('Les événements ne peuvent pas être chargés pour le moment. Retrouvez-les dans l’agenda du village.');
   });
 })();
@@ -1280,7 +1284,7 @@
 <!-- =========================================================
      SCRIPT : 3 derniers articles non archivés de la Ville d’Aix-en-Provence pour Luynes
      Le site de la Ville ne se lit pas directement depuis le navigateur : une tâche GitHub
-     (.github/workflows/ville-aix.yml) relit son flux toutes les 2 heures, écarte les articles
+     (.github/workflows/ville-aix.yml) relit son flux chaque jour à 10h et 19h, écarte les articles
      archivés et écrit ville-aix.json dans ce dépôt.
      ========================================================= -->
 <script>
@@ -1314,7 +1318,33 @@
       .then(function (j) { if (!j || !Array.isArray(j.articles) || !j.articles.length) throw new Error('vide'); return j.articles; })
       .catch(function () { return load(i + 1); });
   }
-  load(0).then(render).catch(function () {
+  // Un article de la Ville qui annonce un événement déjà présent dans l’agenda n’est pas répété : l’agenda a la priorité.
+  var VIDES = 'les des une aux pour avec dans sur par del luynes aix provence mairie quartier quartiers'.split(' ');
+  function mots(t) {
+    return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').split(' ')
+      .filter(function (w) { return w.length > 2 && VIDES.indexOf(w) < 0; });
+  }
+  function doublon(titre, agenda) {
+    var a = mots(titre); if (!a.length) return false;
+    return agenda.some(function (e) {
+      var b = mots(e); if (!b.length) return false;
+      var communs = a.filter(function (w) { return b.indexOf(w) > -1; }).length;
+      return communs >= Math.min(2, Math.min(a.length, b.length)) && communs / Math.min(a.length, b.length) >= 0.6;
+    });
+  }
+  function agenda() {
+    return new Promise(function (ok) {
+      if (window.agendaLuynes) return ok(window.agendaLuynes);
+      var fini = false, fin = function () { if (!fini) { fini = true; ok(window.agendaLuynes || []); } };
+      document.addEventListener('agenda:pret', fin, { once: true });
+      setTimeout(fin, 6000);
+    });
+  }
+  Promise.all([load(0), agenda()]).then(function (r) {
+    var items = r[0].filter(function (p) { return !doublon(p.titre, r[1]); });
+    if (!items.length) { showStatus('Pas d’autre information de la Ville pour Luynes en ce moment : tout est déjà dans les événements ci-dessous.'); return; }
+    render(items);
+  }).catch(function () {
     showStatus('Les informations de la Ville ne peuvent pas être chargées pour le moment. Retrouvez-les sur aixenprovence.fr.');
   });
 
