@@ -104,15 +104,13 @@
   .chip{font:inherit;font-size:.92rem;font-weight:500;color:var(--navy);background:#FFF;border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;}
   .chip:hover{border-color:var(--navy);}
   .chip.is-on{background:var(--navy);border-color:var(--navy);color:#FFF;}
-  .only{display:flex;align-items:center;gap:8px;font-size:.95rem;cursor:pointer;}
-  .only input{width:18px;height:18px;accent-color:var(--gold-dark);}
   .count{color:var(--muted);font-size:.92rem;margin:22px 0 16px;}
 
   /* CARTES */
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
   .card{position:relative;display:flex;flex-direction:column;background:#FFF;border:1px solid var(--line);border-radius:16px;padding:24px;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:box-shadow .2s ease,transform .15s ease;}
   .card:hover{box-shadow:0 10px 28px rgba(36,46,99,.12);transform:translateY(-2px);}
-  .card--adh{border:2px solid var(--gold);background:linear-gradient(180deg,rgba(255,197,0,.10),#FFF 46%);}
+  .card--adh{border-color:rgba(173,137,1,.45);box-shadow:inset 0 3px 0 var(--gold);}
   .card__top{display:flex;align-items:center;gap:14px;}
   .logo{flex:none;width:56px;height:56px;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:rgba(36,46,99,.07);color:var(--navy);font-weight:700;font-size:1.1rem;}
   .logo img{width:100%;height:100%;object-fit:cover;}
@@ -121,8 +119,8 @@
   .card__desc{color:var(--muted);line-height:1.5;margin:14px 0 16px;flex:1;}
   .card__foot{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.88rem;}
   .card__more{font-weight:600;color:var(--navy);}
-  .adh{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--gold);color:var(--navy);padding:5px 10px;border-radius:999px;}
-  .card .adh{position:absolute;top:-12px;right:18px;}
+  .adh{display:inline-flex;align-items:center;font-size:.75rem;font-weight:600;color:var(--gold-dark);background:rgba(255,197,0,.14);padding:3px 9px;border-radius:999px;}
+  .card .adh{margin-top:6px;}
   .status{display:inline-flex;align-items:center;gap:6px;font-weight:500;}
   .status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;}
   .status--open{color:#1E7A46;} .status--closed{color:#B3261E;} .status--rdv{color:var(--muted);}
@@ -146,7 +144,6 @@
   .infos li{display:flex;gap:12px;padding:7px 0;line-height:1.45;}
   .infos li span:first-child{flex:none;width:92px;color:var(--muted);}
   .infos a{color:var(--navy);font-weight:500;}
-  .fiche__adh{margin-top:24px;padding:14px 16px;border-radius:12px;background:rgba(255,197,0,.16);font-size:.93rem;line-height:1.5;}
 
   .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid transparent;transition:transform .15s ease,background-color .15s ease;}
   .btn:hover{transform:translateY(-1px);}
@@ -199,7 +196,7 @@
   <div class="wrap">
     <p class="badge">Annuaire</p>
     <h1>Commerces, professionnels et associations de Luynes</h1>
-    <p class="page-title__lead">Retrouvez ceux qui font vivre le village : coordonnées, horaires et activités. Les adhérents du CIQ Luynes en action sont mis en avant.</p>
+    <p class="page-title__lead">Retrouvez ceux qui font vivre le village : coordonnées, horaires et activités.</p>
   </div>
 </section>
 
@@ -217,7 +214,6 @@
         <button type="button" class="chip" data-type="professionnel">Professionnels</button>
         <button type="button" class="chip" data-type="association">Associations</button>
       </div>
-      <label class="only"><input type="checkbox" id="only-adh"> Adhérents du CIQ uniquement</label>
     </div>
     <p class="count" id="count" aria-live="polite"></p>
     <div class="grid" id="grid"></div>
@@ -228,11 +224,10 @@
   <div class="wrap">
     <div class="section-head">
       <h2 id="contact-title">Vous n'apparaissez pas dans l'annuaire&nbsp;?</h2>
-      <p>Commerce, professionnel ou association de Luynes : faites-vous connaître auprès de l'équipe. Adhérez au CIQ pour être mis en avant.</p>
+      <p>Commerce, professionnel ou association de Luynes : faites-vous connaître auprès de l'équipe.</p>
     </div>
     <div class="contact__btns">
       <a href="https://ciq.13080.fr/contact" class="btn btn--accent">Nous contacter</a>
-      <a href="https://ciq.13080.fr/adherer" class="btn btn--primary">Adhérer au CIQ</a>
     </div>
   </div>
 </section>
@@ -258,7 +253,7 @@
   var DATA_URL = 'annuaire-dev.json';
   var JOURS = ['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'];
   var TYPES = {commerce:'Commerce', professionnel:'Professionnel', association:'Association'};
-  var all = [], filtre = {q:'', type:'', adh:false};
+  var all = [], filtre = {q:'', type:''};
 
   var grid = document.getElementById('grid'), count = document.getElementById('count');
   var dlg = document.getElementById('fiche'), body = document.getElementById('fiche-body');
@@ -289,7 +284,6 @@
     var q = norm(filtre.q);
     var liste = all.filter(function(s){
       if (filtre.type && s.type !== filtre.type) return false;
-      if (filtre.adh && !s.adherent) return false;
       if (q){
         var txt = norm([s.nom, s.categorie, s.sous_categorie, s.description_courte, s.presentation].join(' '));
         if (txt.indexOf(q) === -1) return false;
@@ -302,8 +296,7 @@
       var st = statut(s);
       var cat = [s.categorie, s.sous_categorie].filter(Boolean).join(' · ');
       return '<button type="button" class="card' + (s.adherent ? ' card--adh' : '') + '" data-id="' + esc(s.id) + '">'
-        + (s.adherent ? '<span class="adh">★ Adhérent CIQ</span>' : '')
-        + '<div class="card__top">' + logoHtml(s) + '<div><h3>' + esc(s.nom) + '</h3><div class="card__cat">' + esc(cat || TYPES[s.type] || '') + '</div></div></div>'
+        + '<div class="card__top">' + logoHtml(s) + '<div><h3>' + esc(s.nom) + '</h3><div class="card__cat">' + esc(cat || TYPES[s.type] || '') + '</div>' + (s.adherent ? '<span class="adh">Adhérent CIQ</span>' : '') + '</div></div>'
         + '<p class="card__desc">' + esc(s.description_courte) + '</p>'
         + '<div class="card__foot">' + (st ? '<span class="status status--' + st.cls + '">' + st.txt + '</span>' : '<span></span>') + '<span class="card__more">Voir la fiche →</span></div>'
         + '</button>';
@@ -342,12 +335,11 @@
     body.innerHTML = '<button type="button" class="fiche__close" aria-label="Fermer la fiche">×</button>'
       + (photo ? '<img class="fiche__photo" src="' + esc(photo) + '" alt="">' : '')
       + '<div class="fiche__body">'
-      + (s.adherent ? '<span class="adh">★ Adhérent CIQ</span>' : '')
+      + (s.adherent ? '<span class="adh">Adhérent CIQ</span>' : '')
       + '<div class="card__top">' + logoHtml(s) + '<div><h2 id="f-nom">' + esc(s.nom) + '</h2><div class="card__cat">' + esc(cat) + '</div></div></div>'
       + (s.presentation ? '<p>' + esc(s.presentation) + '</p>' : '')
       + (h ? '<h3>Horaires</h3>' + h : '')
       + (infos.length ? '<h3>Coordonnées</h3><ul class="infos">' + infos.join('') + '</ul>' : '')
-      + (s.adherent ? '<p class="fiche__adh">' + esc(s.nom) + ' est adhérent du CIQ Luynes en action et soutient la vie du village.</p>' : '')
       + '</div>';
     body.querySelector('.fiche__close').addEventListener('click', function(){ dlg.close(); });
     if (!dlg.open) dlg.showModal();
@@ -359,7 +351,6 @@
   dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', function(){ history.replaceState(null, '', location.pathname + location.search); });
   document.getElementById('q').addEventListener('input', function(e){ filtre.q = e.target.value; render(); });
-  document.getElementById('only-adh').addEventListener('change', function(e){ filtre.adh = e.target.checked; render(); });
   document.querySelectorAll('.chip').forEach(function(b){
     b.addEventListener('click', function(){
       document.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('is-on'); });
