@@ -46,27 +46,6 @@
       ]
     },
     {
-      "id": "commerce-003",
-      "type": "commerce",
-      "nom": "Destia Aix-en-Provence",
-      "categorie": "Services à la personne",
-      "sous_categorie": "Aide à domicile",
-      "description_courte": "",
-      "presentation": "",
-      "fonctionnement": "",
-      "horaires": {},
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "16 avenue Robert Daugey",
-        "complement": ""
-      },
-      "coordonnees": {},
-      "sources": [
-        "https://www.horaires-commerces.fr/13,bouches-du-rhone/luynes"
-      ]
-    },
-    {
       "id": "commerce-004",
       "type": "commerce",
       "nom": "L'Atelier Antik",
