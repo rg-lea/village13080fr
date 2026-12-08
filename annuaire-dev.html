@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Annuaire de Luynes | village.13080.fr</title>
+<title>Annuaire | village.13080.fr</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Annuaire des commerces, professionnels et associations de Luynes.">
+<meta name="description" content="Annuaire des commerces, professionnels et associations du village.">
 <link rel="icon" href="https://actus.13080.fr/wp-content/uploads/2026/08/CIQ-LEA-Logo-carre-bleu.png">
 <!-- Matomo -->
 <script>
@@ -253,7 +253,7 @@
 
 <header class="site-header">
   <a href="https://village.13080.fr" class="site-header__logo-link" aria-label="Retour à l'accueil">
-    <img src="https://actus.13080.fr/wp-content/uploads/2026/08/CIQ-LEA-VILLAGE-Logo-rectangulaire-blanc.png" alt="Village de Luynes" class="site-header__logo">
+    <img src="https://actus.13080.fr/wp-content/uploads/2026/08/CIQ-LEA-VILLAGE-Logo-rectangulaire-blanc.png" alt="Village" class="site-header__logo">
   </a>
 </header>
 
@@ -285,7 +285,7 @@
       <p class="intro__kicker">Annuaire du village</p>
       <div class="intro__row">
         <div>
-          <h1>L'annuaire de Luynes</h1>
+          <h1>L'annuaire</h1>
           <p class="intro__lead">Commerces, professionnels et associations du village : horaires, coordonnées et activités, réunis au même endroit.</p>
         </div>
       </div>
@@ -314,7 +314,7 @@
   <section class="join">
     <div class="wrap join__box">
       <div>
-        <h2>Vous exercez une activité à Luynes&nbsp;?</h2>
+        <h2>Vous exercez une activité dans le village&nbsp;?</h2>
         <p>Commerce, professionnel ou association : demandez la création de votre fiche, ou la mise à jour d'une fiche existante. C'est gratuit.</p>
       </div>
       <a class="btn btn--primary" href="https://forms.13080.fr/static/2026/12/annuaire-pros-village/" target="_blank" rel="noopener">Créer ou modifier une fiche</a>
@@ -375,7 +375,7 @@
     var l = img(s.logo);
     return '<span class="avatar">' + (l ? '<img src="' + esc(l) + '" alt="" loading="lazy" referrerpolicy="no-referrer" data-ini="' + initiales(s.nom) + '">' : initiales(s.nom)) + '</span>';
   }
-  function lieu(loc){ return loc.quartier || loc.ville || ''; }
+  function lieu(loc){ return loc.quartier || ''; }
   function lienFiche(s){ return location.origin + location.pathname + '?fiche=' + encodeURIComponent(slug(s.nom)); }
   function toast(t){ var e = $('toast'); e.textContent = t; e.classList.add('is-on'); clearTimeout(toast.t); toast.t = setTimeout(function(){ e.classList.remove('is-on'); }, 2400); }
 
@@ -383,7 +383,7 @@
   function itineraire(s){
     var loc = s.localisation || {};
     var lat = parseFloat(loc.latitude), lng = parseFloat(loc.longitude), coord = !isNaN(lat) && !isNaN(lng);
-    var adr = [loc.adresse, loc.code_postal, loc.ville].filter(Boolean).join(', ');
+    var adr = [loc.adresse].filter(Boolean).join(', ');
     if (!coord && !loc.adresse) return '';
     if (APPLE) return 'https://maps.apple.com/?daddr=' + (coord ? lat + ',' + lng + '&q=' + encodeURIComponent(s.nom) : encodeURIComponent(adr));
     return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(coord ? lat + ',' + lng : adr);
@@ -520,7 +520,7 @@
     var loc = s.localisation || {}, co = s.coordonnees || {};
     var st = statut(s), photo = img(s.photo), route = itineraire(s), m = mail(co.email), lien = lienFiche(s);
     var lat = parseFloat(loc.latitude), lng = parseFloat(loc.longitude);
-    var adresse = [loc.adresse, loc.complement, [loc.code_postal, loc.ville].filter(Boolean).join(' ')].filter(Boolean).map(esc).join('<br>');
+    var adresse = [loc.adresse, loc.complement].filter(Boolean).map(esc).join('<br>');
     var sem = semaine(s);
 
     var actions = [];
@@ -541,13 +541,13 @@
 
     var mapHtml = (!isNaN(lat) && !isNaN(lng)) ? '<iframe class="map" title="Plan d\'accès" loading="lazy" referrerpolicy="no-referrer" src="https://www.openstreetmap.org/export/embed.html?bbox=' + (lng - .004) + '%2C' + (lat - .0022) + '%2C' + (lng + .004) + '%2C' + (lat + .0022) + '&amp;layer=mapnik&amp;marker=' + lat + '%2C' + lng + '"></iframe>' : '';
 
-    var txt = s.nom + (s.sous_categorie ? ' (' + s.sous_categorie + ')' : '') + ' – Annuaire de Luynes';
+    var txt = s.nom + (s.sous_categorie ? ' (' + s.sous_categorie + ')' : '') + ' – Annuaire';
     var share = '<section class="panel share-panel" id="partager"><h2>Partager cette fiche</h2><div class="share">'
       + (navigator.share ? '<button type="button" data-share="natif">' + I.more + 'Partager…</button>' : '')
       + '<a href="https://wa.me/?text=' + encodeURIComponent(txt + ' ' + lien) + '" target="_blank" rel="noopener">' + I.wa + 'WhatsApp</a>'
       + '<a href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(lien) + '" target="_blank" rel="noopener">' + I.fb + 'Facebook</a>'
       + '<a href="sms:?&body=' + encodeURIComponent(txt + ' ' + lien) + '">' + I.sms + 'SMS</a>'
-      + '<a href="mailto:?subject=' + encodeURIComponent(txt) + '&body=' + encodeURIComponent('Voici la fiche de ' + s.nom + ' dans l\'annuaire de Luynes :\n' + lien) + '">' + I.mail2 + 'E-mail</a>'
+      + '<a href="mailto:?subject=' + encodeURIComponent(txt) + '&body=' + encodeURIComponent('Voici la fiche de ' + s.nom + ' dans l\'annuaire du village :\n' + lien) + '">' + I.mail2 + 'E-mail</a>'
       + '<button type="button" data-share="copier">' + I.copy + 'Copier le lien</button>'
       + '<button type="button" data-share="qr">' + I.qr + 'QR code</button>'
       + '<button type="button" data-share="imprimer">' + I.print + 'Imprimer</button>'
@@ -597,7 +597,7 @@
     });
 
     if (id !== slug(s.nom)) history.replaceState(null, '', '?fiche=' + encodeURIComponent(slug(s.nom)));
-    document.title = s.nom + ' | Annuaire de Luynes';
+    document.title = s.nom + ' | Annuaire';
     vueListe.hidden = true; vueFiche.hidden = false;
     window.scrollTo(0, 0);
     $('titre-fiche').focus({preventScroll: true});

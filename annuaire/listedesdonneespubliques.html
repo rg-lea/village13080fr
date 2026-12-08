@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tableau de bord de l'annuaire | village.13080.fr</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Récapitulatif interne des fiches de l'annuaire.">
+<link rel="icon" href="https://actus.13080.fr/wp-content/uploads/2026/08/CIQ-LEA-Logo-carre-bleu.png">
+<!-- Matomo -->
+<script>
+  var _paq = window._paq = window._paq || [];
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="https://vigie.siweb.13080.fr/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '19']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<!-- End Matomo Code -->
+
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "yvlnv1fpis");
+</script>
+  
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
+  :root{--bg:#F5F6FA;--navy:#242E63;--navy-deep:#171B41;--gold:#FFC500;--gold-dark:#AD8901;--gold-text:#7D6300;--white:#FFF;--muted:rgba(36,46,99,.76);--line:rgba(36,46,99,.12);}
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;scroll-padding-top:72px;}
+  body{margin:0;background:var(--white);color:var(--navy);font-family:'Outfit',sans-serif;-webkit-font-smoothing:antialiased;}
+  img{max-width:100%;display:block;} a{color:inherit;}
+  h1,h2,h3{font-weight:700;margin:0;letter-spacing:-0.015em;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  :focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:6px;}
+  .skip{position:absolute;left:12px;top:-60px;z-index:3000;background:var(--gold);color:var(--navy);font-weight:700;padding:10px 16px;border-radius:8px;text-decoration:none;}
+  .skip:focus{top:12px;}
+  .item:focus-visible{outline-offset:2px;}
+  .skel{height:120px;border-radius:16px;background:linear-gradient(90deg,#eceef5 0%,#f8f9fc 50%,#eceef5 100%);background-size:200% 100%;animation:sk 1.2s infinite;}
+  @keyframes sk{to{background-position:-200% 0}}
+  .empty__box{grid-column:1/-1;background:#FFF;border:1px solid var(--line);border-radius:16px;padding:36px 24px;text-align:center;}
+  .empty__box b{display:block;font-size:1.15rem;color:var(--navy);margin-bottom:6px;}
+  .empty__box p{margin:0 auto 16px;max-width:52ch;color:var(--muted);line-height:1.55;}
+  .empty__box .btn{margin:4px;}
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}}
+
+  /* HEADER 1 */
+  .site-header{background:#242E63;display:flex;justify-content:center;align-items:center;padding:16px 0;}
+  .site-header__logo-link{display:block;line-height:0;}
+  .site-header__logo{display:block!important;width:300px!important;height:auto!important;max-width:90vw!important;}
+  /* HEADER 2 */
+  .sub-header{background:#242E63;padding:16px 24px;position:relative;z-index:1000;}
+  .sub-header__inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;position:relative;}
+  .sub-header__brand{display:flex;align-items:center;gap:16px;}
+  .sub-header__site-link{color:#FFF;text-decoration:none;font-weight:600;font-size:16px;white-space:nowrap;}
+  .sub-header__site-link:hover,.sub-header__site-link:focus{color:#FFC500;}
+  .sub-header__back-link{color:rgba(255,255,255,.55);text-decoration:none;font-size:13px;white-space:nowrap;transition:color .2s ease;}
+  .sub-header__back-link:hover,.sub-header__back-link:focus{color:#FFC500;}
+  .sub-header__toggle{display:none;}
+  .sub-header__burger{display:none;flex-direction:column;justify-content:space-between;width:26px;height:18px;cursor:pointer;z-index:1002;}
+  .sub-header__burger span{display:block;height:2px;width:100%;background:#FFF;border-radius:2px;transition:transform .3s ease,opacity .3s ease;}
+  .sub-header__nav{display:flex;align-items:center;gap:24px;}
+  .sub-header__link{color:#FFF;text-decoration:none;font-size:15px;white-space:nowrap;}
+  .sub-header__link:hover,.sub-header__link:focus{color:#FFC500;}
+  .sub-header__btn{text-decoration:none;font-size:15px;font-weight:600;padding:8px 18px;border-radius:6px;white-space:nowrap;transition:background-color .2s ease,color .2s ease;}
+  .sub-header__btn--primary{background:#FFC500;color:#242E63;}
+  .sub-header__btn--primary:hover,.sub-header__btn--primary:focus{background:#e6b100;}
+  .sub-header__btn--secondary{background:transparent;color:#FFF;border:1px solid #FFF;}
+  .sub-header__btn--secondary:hover,.sub-header__btn--secondary:focus{background:#FFF;color:#242E63;}
+  @media (max-width:860px){
+    .sub-header__burger{display:flex;}
+    .sub-header__nav{position:absolute;z-index:1001;top:100%;left:0;right:0;margin-top:16px;background:#242E63;flex-direction:column;align-items:flex-start;gap:16px;padding:0 24px;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.25);max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;}
+    .sub-header__toggle:checked ~ .sub-header__nav{max-height:400px;padding-top:20px;padding-bottom:20px;}
+    .sub-header__btn{width:100%;text-align:center;}
+    .sub-header__toggle:checked ~ .sub-header__burger span:nth-child(1){transform:translateY(8px) rotate(45deg);}
+    .sub-header__toggle:checked ~ .sub-header__burger span:nth-child(2){opacity:0;}
+    .sub-header__toggle:checked ~ .sub-header__burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg);}
+  }
+  /* FOOTER */
+  .site-footer{background:#242E63;color:#FFF;display:flex;flex-direction:column;align-items:center;padding:32px 16px;text-align:center;}
+  .site-footer__logo{display:block;width:300px;height:auto;max-width:90vw;margin:0 0 20px;}
+  .site-footer__links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;}
+  .site-footer__link{color:#FFF;text-decoration:none;font-size:14px;font-weight:500;}
+  .site-footer__link:hover,.site-footer__link:focus{color:#FFC500;text-decoration:underline;}
+  .site-footer__separator{color:#FFC500;font-size:14px;}
+
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:10px;font:inherit;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s;white-space:nowrap;}
+  .btn svg{flex:none;}
+  .btn--primary{background:var(--navy);color:#FFF;} .btn--primary:hover{background:var(--navy-deep);}
+  .btn--gold{background:var(--gold);color:var(--navy);} .btn--gold:hover{background:#e6b100;}
+  .btn--line{background:#FFF;color:var(--navy);border-color:rgba(36,46,99,.2);} .btn--line:hover{border-color:var(--navy);}
+  .muted{color:var(--muted);}
+
+  /* ===== EN-TÊTE DE L'ANNUAIRE ===== */
+  .intro{padding:44px 0 0;background:var(--bg);}
+  #vue-liste .results{background:var(--bg);}
+  #vue-fiche{background:var(--bg);}
+  .item,.panel,.week,.fix{background:#FFF!important;}
+  .intro__kicker{font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text);margin:0 0 12px;}
+  .intro__row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;}
+  .intro h1{font-size:clamp(2rem,4vw,2.9rem);font-weight:800;line-height:1.08;letter-spacing:-0.025em;}
+  .intro__lead{margin:12px 0 0;max-width:58ch;color:var(--muted);font-size:1.05rem;line-height:1.6;}
+  .stats{display:flex;gap:28px;}
+  .stat strong{display:block;font-size:1.7rem;font-weight:800;line-height:1;}
+  .stat span{font-size:.85rem;color:var(--muted);}
+
+  .finder{margin-top:34px;display:grid;grid-template-columns:1fr 240px auto;gap:10px;background:#FFF;border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 6px 24px rgba(36,46,99,.07);}
+  .finder__q{display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:10px;}
+  .finder__q svg{flex:none;color:var(--muted);}
+  .finder input[type=search],.finder select{width:100%;border:0;outline:0;font:inherit;font-size:1rem;color:var(--navy);background:transparent;padding:12px 0;}
+  .finder__cat{border-left:1px solid var(--line);padding:0 12px;display:flex;align-items:center;}
+  .finder select{cursor:pointer;}
+  .finder__open{display:flex;align-items:center;gap:10px;padding:0 14px;border-left:1px solid var(--line);font-size:.95rem;cursor:pointer;white-space:nowrap;}
+  .finder__open input{appearance:none;width:36px;height:21px;border-radius:999px;background:rgba(36,46,99,.2);position:relative;cursor:pointer;transition:background .2s;flex:none;margin:0;}
+  .finder__open input::after{content:"";position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:#FFF;transition:left .2s;}
+  .finder__open input:checked{background:#1E7A46;} .finder__open input:checked::after{left:18px;}
+
+  .tabs{display:flex;flex-wrap:wrap;gap:4px 28px;border-bottom:1px solid var(--line);margin-top:34px;overflow-x:auto;scrollbar-width:none;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{min-height:44px;font:inherit;font-size:1rem;font-weight:500;color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:12px 0 13px;cursor:pointer;white-space:nowrap;}
+  .tab:hover{color:var(--navy);}
+  .tab.is-on{color:var(--navy);font-weight:600;border-bottom-color:var(--gold);}
+  .tab span{font-size:.82rem;color:var(--muted);margin-left:4px;font-weight:400;}
+
+  .results{padding:26px 0 72px;}
+  .results__info{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.92rem;margin-bottom:18px;}
+  .results__info button{font:inherit;color:var(--navy);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0;}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .group + .group{margin-top:30px;}
+  .group__title{display:flex;align-items:baseline;gap:10px;font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-text);margin:0 0 12px;}
+  .group__title::after{content:"";flex:1;height:1px;background:var(--line);}
+  .group__title span{color:var(--muted);font-weight:500;letter-spacing:0;text-transform:none;}
+  .item{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:20px;border:1px solid var(--line);border-radius:16px;background:#FFF;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s;}
+  .item:hover{border-color:rgba(36,46,99,.35);box-shadow:0 8px 24px rgba(36,46,99,.08);}
+  .item:hover .item__name{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px;}
+  .item--adh{background:linear-gradient(90deg,rgba(255,197,0,.07),#FFF 40%);}
+  .avatar{width:64px;height:64px;border-radius:14px;overflow:hidden;display:grid;place-items:center;background:#F1F2F7;color:var(--navy);font-weight:700;font-size:1.15rem;border:1px solid var(--line);}
+  .avatar img{width:100%;height:100%;object-fit:cover;}
+  .item__top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+  .item__cat{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-text);}
+  .item__name{font-size:1.15rem;font-weight:700;line-height:1.25;margin:3px 0 0;}
+  .item__desc{color:var(--muted);font-size:.93rem;line-height:1.5;margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .item__meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:.88rem;}
+  .item__meta span{display:inline-flex;align-items:center;gap:6px;color:var(--muted);}
+  .adh{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;font-weight:600;color:var(--gold-text);white-space:nowrap;}
+  .adh svg{flex:none;}
+  .dot{display:inline-flex;align-items:center;gap:6px;font-weight:500;}
+  .dot::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;}
+  .dot--open{color:#1E7A46!important;} .dot--closed{color:#B3261E!important;} .dot--rdv{color:var(--muted);}
+  .empty{grid-column:1/-1;padding:56px 0;text-align:center;color:var(--muted);}
+
+  .join{background:#FAFAF8;border-top:1px solid var(--line);padding:56px 0;}
+  .join__box{display:grid;grid-template-columns:1fr auto;gap:24px 40px;align-items:center;}
+  .join h2{font-size:1.5rem;line-height:1.25;}
+  .join p{color:var(--muted);margin:8px 0 0;line-height:1.6;max-width:60ch;}
+
+  /* ===== FICHE ===== */
+  .crumbs{font-size:.9rem;color:var(--muted);padding:22px 0 0;}
+  .crumbs a{color:var(--muted);text-decoration:none;} .crumbs a:hover{color:var(--navy);text-decoration:underline;}
+  .crumbs i{font-style:normal;margin:0 8px;color:var(--gold-text);}
+  .head{display:grid;grid-template-columns:1fr 440px;gap:40px;align-items:center;padding:30px 0 34px;border-bottom:1px solid var(--line);}
+  .head--solo{grid-template-columns:1fr;}
+  .head__id{display:flex;gap:22px;align-items:flex-start;}
+  .head .avatar{width:92px;height:92px;border-radius:20px;font-size:1.6rem;flex:none;}
+  .head h1:focus{outline:none;}
+  .head h1{font-size:clamp(1.9rem,3.8vw,2.7rem);font-weight:800;line-height:1.08;letter-spacing:-0.02em;margin:4px 0 0;}
+  .head__sub{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:.98rem;color:var(--muted);}
+  .head__lead{font-size:1.1rem;line-height:1.6;margin:18px 0 0;max-width:60ch;}
+  .head__photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;}
+
+  .body{display:grid;grid-template-columns:1fr 360px;gap:48px;padding:40px 0 20px;align-items:start;}
+  .sec{margin-bottom:40px;}
+  .sec h2{font-size:1.25rem;margin-bottom:14px;}
+  .sec p{line-height:1.7;font-size:1.03rem;margin:0 0 12px;}
+  .week{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+  .week li{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);font-size:.97rem;}
+  .week li:last-child{border-bottom:0;}
+  .week li.today{background:rgba(255,197,0,.12);font-weight:600;}
+  .week li.off span:last-child{color:var(--muted);}
+  .week small{display:block;color:var(--muted);font-size:.86rem;font-weight:400;margin-top:2px;}
+  .week .act{display:block;}
+  .week .act + .act{margin-top:10px;}
+
+  .panel{border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;background:#FFF;}
+  .panel h2{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 14px;}
+  .info{list-style:none;margin:0;padding:0;}
+  .info li{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);line-height:1.5;font-size:.97rem;}
+  .info li:last-child{border-bottom:0;}
+  .info svg{color:var(--gold-dark);margin-top:2px;}
+  .info a{color:var(--navy);font-weight:500;}
+  .linkbtn{font:inherit;color:var(--navy);font-weight:500;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;}
+  .map{width:100%;height:190px;border:0;border-radius:12px;display:block;margin-bottom:12px;background:#EEE;}
+
+  .share{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+  .share a,.share button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border:1px solid var(--line);border-radius:12px;background:#FFF;font:inherit;font-size:.78rem;color:var(--navy);text-decoration:none;cursor:pointer;text-align:center;}
+  .share a:hover,.share button:hover{border-color:var(--navy);}
+  .share svg{width:22px;height:22px;}
+  .share .ok{color:#1E7A46;border-color:#1E7A46;}
+  .qr{display:none;text-align:center;margin-top:14px;}
+  .qr.is-on{display:block;}
+  .qr #qr-box{display:inline-block;padding:10px;background:#FFF;border:1px solid var(--line);border-radius:12px;}
+  .qr #qr-box img,.qr #qr-box canvas{display:block;}
+  .qr p{font-size:.85rem;margin:8px 0 0;}
+
+  .fix{max-width:none;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#FAFAF8;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:10px 0 0;}
+  .fix p{margin:0;color:var(--muted);line-height:1.5;}
+  .more{padding:36px 0 72px;}
+  .more h2{font-size:1.25rem;margin-bottom:16px;}
+
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#FFF;padding:12px 20px;border-radius:10px;font-size:.95rem;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .25s,visibility .25s;z-index:2000;visibility:hidden;}
+  .toast.is-on{transform:translateX(-50%) translateY(0);visibility:visible;}
+
+  @media (max-width:960px){
+    .finder{grid-template-columns:1fr;}
+    .finder__cat,.finder__open{border-left:0;border-top:1px solid var(--line);padding:6px 12px;}
+    .finder__open{padding:12px;}
+    .grid{grid-template-columns:1fr;}
+    .head,.body{grid-template-columns:1fr;gap:28px;}
+    .head__photo{order:-1;aspect-ratio:16/9;}
+    .join__box{grid-template-columns:1fr;}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 18px;}
+    .site-footer__logo{width:220px;}
+    .intro{padding-top:36px;}
+    .stats{gap:20px;}
+    .item{grid-template-columns:52px 1fr;gap:14px;padding:16px;}
+    .item .avatar{width:52px;height:52px;}
+    .head__id{flex-direction:column;gap:14px;}
+    .head .avatar{width:72px;height:72px;}
+    .actions .btn{flex:1 1 calc(50% - 10px);}
+    .week li{grid-template-columns:96px 1fr;padding:11px 14px;}
+  }
+  @media print{
+    .site-header,.sub-header,.site-footer,.actions,.crumbs,.share-panel,.fix,.more,.toast,.map{display:none!important;}
+    .head,.body{grid-template-columns:1fr!important;}
+    .panel{break-inside:avoid;}
+    body{font-size:12pt;}
+  }
+
+  /* Tableau de bord */
+  .dash{padding:8px 0 56px}
+  .dash__err{background:#FDECEC;color:#7A1F1F;border:1px solid #F3B9B9;border-radius:12px;padding:14px 18px;margin-bottom:18px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:0 0 20px}
+  .kpi{background:#fff;border:1px solid #DDE1EA;border-radius:14px;padding:18px}
+  .kpi b{display:block;font-size:2rem;color:#242E63;line-height:1;margin-bottom:6px}
+  .kpi span{font-size:.92rem;color:#5B6275}
+  .dash__cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+  @media (max-width:820px){.dash__cols{grid-template-columns:1fr}}
+  .dpanel{background:#fff;border:1px solid #DDE1EA;border-radius:14px;padding:22px;margin-bottom:18px}
+  .dpanel h2{font-size:1.15rem;color:#242E63;margin:0 0 10px}
+  .dpanel .muted{margin:0 0 6px}
+  .row{display:flex;justify-content:space-between;gap:12px;font-size:.95rem;margin-top:12px}
+  .bar{height:8px;background:#E8EAF2;border-radius:99px;overflow:hidden;margin:6px 0 2px}
+  .bar span{display:block;height:100%;background:#242E63;border-radius:99px}
+  .muted{color:#5B6275;font-size:.92rem}
+  .tbl-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  .tbl-head h2{margin:0}
+  .tbl-tools{display:flex;gap:10px;flex-wrap:wrap}
+  .tbl-tools input{padding:10px 14px;border:1px solid #C9CEDB;border-radius:10px;font:inherit;min-width:240px}
+  .tblwrap{overflow-x:auto;margin-top:12px}
+  .tbl{width:100%;border-collapse:collapse;font-size:.92rem}
+  .tbl th,.tbl td{text-align:left;padding:10px;border-bottom:1px solid #E3E6EE;vertical-align:top}
+  .tbl thead th{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:#5B6275}
+  .pill{display:inline-block;background:#FFF4C2;color:#5C4A00;border-radius:99px;padding:2px 9px;font-size:.8rem;font-weight:600}
+  .pill--ok{background:#E3F4E8;color:#1E5B2F}
+  .dash__links{margin-top:22px}
+  .dash__links a{color:#242E63;font-weight:600}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+  <a href="https://village.13080.fr" class="site-header__logo-link" aria-label="Retour à l'accueil">
+    <img src="https://actus.13080.fr/wp-content/uploads/2026/08/CIQ-LEA-VILLAGE-Logo-rectangulaire-blanc.png" alt="Village" class="site-header__logo">
+  </a>
+</header>
+
+<header class="sub-header">
+  <div class="sub-header__inner">
+    <div class="sub-header__brand">
+      <a href="https://village.13080.fr/" class="sub-header__site-link">village.13080.fr</a>
+      <a href="https://13080.fr" class="sub-header__back-link" aria-label="Retour vers 13080.fr">← 13080.fr</a>
+    </div>
+    <input type="checkbox" id="sub-header-toggle" class="sub-header__toggle" />
+    <label for="sub-header-toggle" class="sub-header__burger" aria-label="Ouvrir le menu"><span></span><span></span><span></span></label>
+    <nav class="sub-header__nav" aria-label="Menu principal">
+      <a href="https://village.13080.fr/" class="sub-header__link">Accueil</a>
+      <a href="https://village.13080.fr/pratique" class="sub-header__link">Mon village</a>
+      <a href="https://actus.13080.fr/village" class="sub-header__link">Actualités</a>
+      <a href="https://village.13080.fr/agenda" class="sub-header__link">Agenda</a>
+      <a href="https://village.13080.fr/bus" class="sub-header__link">Horaires des bus</a>
+      <a href="https://village.13080.fr/annuaire" class="sub-header__btn sub-header__btn--primary">Annuaire</a>
+      <a href="https://ciq.13080.fr/contact" class="sub-header__btn sub-header__btn--secondary">Nous contacter</a>
+    </nav>
+  </div>
+</header>
+
+
+<main id="contenu" tabindex="-1">
+<section class="intro">
+  <div class="wrap">
+    <p class="intro__kicker">Usage interne · Relations commerçants</p>
+    <h1>Tableau de bord de l'annuaire</h1>
+    <p class="intro__lead">Le récapitulatif de toutes les fiches du fichier annuaire, avec ce qui est renseigné, ce qui manque et un export pour travailler la liste.</p>
+    <p class="muted" id="maj" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="dash wrap">
+  <div id="erreur" class="dash__err" role="alert" hidden></div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="dash__cols">
+    <div class="dpanel">
+      <h2>Répartition par catégorie</h2>
+      <div id="cats"></div>
+    </div>
+    <div class="dpanel">
+      <h2>Complétude des fiches</h2>
+      <p class="muted">Nombre de fiches qui renseignent chaque information.</p>
+      <div id="complet"></div>
+    </div>
+  </div>
+
+  <div class="dpanel">
+    <div class="tbl-head">
+      <h2>Toutes les fiches</h2>
+      <div class="tbl-tools">
+        <label class="sr" for="filtre">Filtrer la liste</label>
+        <input type="search" id="filtre" placeholder="Nom, catégorie, contact…" autocomplete="off">
+        <button type="button" class="btn btn--primary" id="csv">Télécharger en CSV</button>
+      </div>
+    </div>
+    <p class="muted" id="nbl" aria-live="polite"></p>
+    <div class="tblwrap">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th scope="col">Nom</th>
+            <th scope="col">Type</th>
+            <th scope="col">Catégorie</th>
+            <th scope="col">Adhérent CIQ</th>
+            <th scope="col">Téléphone</th>
+            <th scope="col">E-mail</th>
+                        <th scope="col">Informations manquantes</th>
+          </tr>
+        </thead>
+        <tbody id="tb"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="dash__links">
+    <a href="../annuaire-dev.html">Voir l'annuaire public</a>
+    &nbsp;·&nbsp;
+    <a href="https://forms.13080.fr/static/2026/12/annuaire-pros-village/" target="_blank" rel="noopener">Formulaire de création ou de modification d'une fiche</a>
+  </p>
+</section>
+</main>
+
+<footer class="site-footer">
+  <img src="https://actus.13080.fr/wp-content/uploads/2026/08/CIQ-LEA-Logo-rectangulaire-blanc.png" alt="CIQ Léa" class="site-footer__logo">
+  <nav class="site-footer__links" aria-label="Liens du pied de page">
+    <a href="https://13080.fr" class="site-footer__link">Retour sur 13080.fr</a>
+    <span class="site-footer__separator">•</span>
+    <a href="https://13080.fr/mentions-legales" class="site-footer__link">Mentions légales</a>
+    <span class="site-footer__separator">•</span>
+    <a href="https://ciq.13080.fr/contact" class="site-footer__link">Nous contacter</a>
+  </nav>
+</footer>
+
+<script>
+(function(){
+  var DATA_URL = '../annuaire-dev.json';
+  var TYPES = {commerce:'Commerce', professionnel:'Professionnel', association:'Association'};
+  var LIBELLES = {commerce:'commerces', professionnel:'professionnels', association:'associations'};
+  var DATA = [];
+
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var txt = function(v){ return typeof v === 'string' && v.trim() !== ''; };
+  var C = function(s){ return s.coordonnees || {}; };
+  var L = function(s){ return s.localisation || {}; };
+  var mail = function(e){
+    if (!e) return '';
+    if (typeof e === 'string') return e;
+    return (e.utilisateur && e.domaine) ? e.utilisateur + '@' + e.domaine : '';
+  };
+  var hasHoraires = function(s){
+    if (s.fonctionnement === 'horaires_fixes') {
+      return Object.keys(s.horaires || {}).some(function(j){ return Array.isArray(s.horaires[j]) && s.horaires[j].length > 0; });
+    }
+    if (s.fonctionnement === 'planning_hebdomadaire') return Array.isArray(s.planning_activites) && s.planning_activites.length > 0;
+    return s.fonctionnement === 'sur_rendez_vous';
+  };
+  var reseaux = function(s){
+    var r = C(s).reseaux_sociaux;
+    if (Array.isArray(r)) return r.length > 0;
+    if (r && typeof r === 'object') return Object.keys(r).some(function(k){ return txt(r[k]); });
+    return txt(r);
+  };
+
+  // Champs suivis pour la complétude
+  var CHAMPS = [
+    ['Téléphone',            function(s){ return txt(C(s).telephone); }],
+    ['E-mail',               function(s){ return !!mail(C(s).email); }],
+    ['Site web',             function(s){ return txt(C(s).site_web); }],
+    ['Réseaux sociaux',      reseaux],
+    ['Adresse',              function(s){ return txt(L(s).adresse); }],
+    ['Horaires ou planning', hasHoraires],
+    ['Présentation',         function(s){ return txt(s.presentation); }],
+    ['Photo',                function(s){ return txt(s.photo); }],
+    ['Logo',                 function(s){ return txt(s.logo); }],
+    ['Position GPS',         function(s){ return L(s).latitude != null && L(s).longitude != null && L(s).latitude !== ''; }]
+  ];
+
+  var manquants = function(s){
+    return CHAMPS.filter(function(c){ return !c[1](s); }).map(function(c){ return c[0]; });
+  };
+
+  var nomTri = function(a, b){ return String(a.nom).localeCompare(String(b.nom), 'fr'); };
+
+  function renderKpis(){
+    var n = function(t){ return DATA.filter(function(s){ return s.type === t; }).length; };
+    var adh = DATA.filter(function(s){ return s.adherent === true; }).length;
+    var kp = [
+      [DATA.length, 'fiches au total'],
+      [n('commerce'), 'commerces'],
+      [n('professionnel'), 'professionnels'],
+      [n('association'), 'associations'],
+      [adh, 'adhérents CIQ']
+    ];
+    $('kpis').innerHTML = kp.map(function(k){
+      return '<div class="kpi"><b>' + k[0] + '</b><span>' + k[1] + '</span></div>';
+    }).join('');
+  }
+
+  function renderCats(){
+    var total = DATA.length || 1;
+    var g = {};
+    DATA.forEach(function(s){
+      var c = s.categorie || 'Sans catégorie';
+      g[c] = (g[c] || 0) + 1;
+    });
+    var cles = Object.keys(g).sort(function(a, b){ return g[b] - g[a] || a.localeCompare(b, 'fr'); });
+    $('cats').innerHTML = cles.length ? cles.map(function(c){
+      var pct = Math.round(g[c] / total * 100);
+      return '<div class="row"><span>' + esc(c) + '</span><span>' + g[c] + '</span></div>'
+        + '<div class="bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div>';
+    }).join('') : '<p class="muted">Aucune fiche.</p>';
+  }
+
+  function renderComplet(){
+    var total = DATA.length || 1;
+    $('complet').innerHTML = CHAMPS.map(function(c){
+      var ok = DATA.filter(c[1]).length;
+      var pct = Math.round(ok / total * 100);
+      return '<div class="row"><span>' + esc(c[0]) + '</span><span>' + ok + ' / ' + DATA.length + ' (' + pct + ' %)</span></div>'
+        + '<div class="bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div>';
+    }).join('');
+  }
+
+  function lignes(){
+    var q = ($('filtre').value || '').trim().toLowerCase();
+    return DATA.slice().sort(function(a, b){
+      return (TYPES[a.type] || '').localeCompare(TYPES[b.type] || '', 'fr') || nomTri(a, b);
+    }).filter(function(s){
+      if (!q) return true;
+      var cible = [s.nom, s.categorie, s.sous_categorie, TYPES[s.type], C(s).telephone, mail(C(s).email)].join(' ').toLowerCase();
+      return cible.indexOf(q) !== -1;
+    });
+  }
+
+  function renderTable(){
+    var l = lignes();
+    $('nbl').textContent = l.length + (l.length > 1 ? ' fiches affichées' : ' fiche affichée') + (l.length !== DATA.length ? ' sur ' + DATA.length : '');
+    $('tb').innerHTML = l.map(function(s){
+      var m = manquants(s);
+      var pill = m.length
+        ? '<span class="pill">' + m.length + '</span> ' + esc(m.join(', '))
+        : '<span class="pill pill--ok">Complète</span>';
+      return '<tr>'
+        + '<th scope="row">' + esc(s.nom) + '</th>'
+        + '<td>' + esc(TYPES[s.type] || s.type) + '</td>'
+        + '<td>' + esc(s.categorie) + (s.sous_categorie ? '<br><span class="muted">' + esc(s.sous_categorie) + '</span>' : '') + '</td>'
+        + '<td>' + (s.adherent === true ? 'Oui' : 'Non') + '</td>'
+        + '<td>' + esc(C(s).telephone) + '</td>'
+        + '<td>' + esc(mail(C(s).email)) + '</td>'
+        + '<td>' + pill + '</td>'
+        + '</tr>';
+    }).join('') || '<tr><td colspan="7">Aucune fiche ne correspond à la recherche.</td></tr>';
+  }
+
+  function csvCell(v){
+    var s = String(v == null ? '' : v);
+    return /[";\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+
+  function exporterCSV(){
+    var entete = ['Nom','Type','Catégorie','Sous-catégorie','Adhérent CIQ','Téléphone','E-mail','Site web','Adresse','Fonctionnement','Informations manquantes'];
+    var corps = lignes().map(function(s){
+      return [
+        s.nom, TYPES[s.type] || s.type, s.categorie, s.sous_categorie,
+        s.adherent === true ? 'Oui' : 'Non',
+        C(s).telephone, mail(C(s).email), C(s).site_web,
+        L(s).adresse, s.fonctionnement,
+        manquants(s).join(', ')
+      ].map(csvCell).join(';');
+    });
+    var contenu = '﻿' + [entete.join(';')].concat(corps).join('\r\n');
+    var blob = new Blob([contenu], {type: 'text/csv;charset=utf-8'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    var d = new Date();
+    var jour = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    a.href = url;
+    a.download = 'recap-annuaire-' + jour + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function tout(){
+    renderKpis();
+    renderCats();
+    renderComplet();
+    renderTable();
+  }
+
+  function charger(){
+    $('erreur').hidden = true;
+    fetch(DATA_URL, {cache: 'no-cache'})
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(j){
+        DATA = Array.isArray(j.structures) ? j.structures : [];
+        var h = new Date().toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'});
+        $('maj').textContent = 'Données lues à ' + h + ' dans le fichier annuaire-dev.json.';
+        tout();
+      })
+      .catch(function(){
+        $('erreur').hidden = false;
+        $('erreur').textContent = 'Impossible de charger les données de l\'annuaire. Réessayez dans quelques instants.';
+      });
+  }
+
+  $('filtre').addEventListener('input', renderTable);
+  $('csv').addEventListener('click', exporterCSV);
+  charger();
+})();
+</script>
+</body>
+</html>
