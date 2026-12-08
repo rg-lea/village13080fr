@@ -408,28 +408,6 @@
       "sources": [
         "https://www.pagesjaunes.fr/annuaire/avenue-robert-daugey-luynes-aix-en-provence-13/-"
       ]
-    },
-    {
-      "id": "commerce-010",
-      "type": "commerce",
-      "nom": "Encimera",
-      "annee_creation": 2026,
-      "categorie": "Restauration",
-      "sous_categorie": "Restaurant",
-      "description_courte": "Brasserie conviviale à la cuisine généreuse d'inspiration espagnole.",
-      "presentation": "",
-      "fonctionnement": "",
-      "horaires": {},
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "",
-        "complement": ""
-      },
-      "coordonnees": {},
-      "sources": [
-        "https://www.foodjober.com/offres/ft/213FPGH"
-      ]
     }
   ]
 }
