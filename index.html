@@ -371,6 +371,7 @@
      PROCHAINS ÉVÉNEMENTS (API DATAtourisme / Apidae)
      ========================================================= */
   .events{ padding-top:0; }
+  .ville{ padding-top:0; }
   .events__link{
     display:grid;
     grid-template-columns:80px 1fr auto;
@@ -752,6 +753,29 @@
 
     <a href="https://village.13080.fr/agenda" class="link-more">
       Tout l’agenda du village
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- =========================================================
+     LA VILLE D’AIX-EN-PROVENCE POUR LUYNES
+     (ville-aix.json, tenu à jour par .github/workflows/ville-aix.yml)
+     ========================================================= -->
+<section class="ville" aria-labelledby="ville-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="ville-title">Les infos de la Ville pour Luynes</h2>
+    </div>
+
+    <ul class="news__list" id="ville-list" aria-live="polite">
+      <li class="news__skeleton" aria-hidden="true"></li>
+      <li class="news__skeleton" aria-hidden="true"></li>
+      <li class="news__skeleton" aria-hidden="true"></li>
+    </ul>
+
+    <a href="https://www.aixenprovence.fr/spip.php?page=rubrique&amp;id_rubrique=1642" class="link-more" target="_blank" rel="noopener">
+      Toutes les infos de Luynes sur aixenprovence.fr
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
   </div>
@@ -1253,5 +1277,58 @@
   }).catch(function () {});
 })();
 </script>
+<!-- =========================================================
+     SCRIPT : 3 derniers articles non archivés de la Ville d’Aix-en-Provence pour Luynes
+     Le site de la Ville ne se lit pas directement depuis le navigateur : une tâche GitHub
+     (.github/workflows/ville-aix.yml) relit son flux toutes les 2 heures, écarte les articles
+     archivés et écrit ville-aix.json dans ce dépôt.
+     ========================================================= -->
+<script>
+(function () {
+  var SOURCES = ['https://raw.githubusercontent.com/rg-lea/village13080fr/main/ville-aix.json', '/ville-aix.json'];
+  var list = document.getElementById('ville-list');
+  if (!list) return;
+  var arrow = '<svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function showStatus(msg) {
+    list.innerHTML = '';
+    var li = document.createElement('li'); li.className = 'news__status'; li.textContent = msg; list.appendChild(li);
+  }
+  function render(items) {
+    list.innerHTML = '';
+    items.slice(0, 3).forEach(function (p) {
+      var li = document.createElement('li'); li.className = 'news__item';
+      var a = document.createElement('a'); a.className = 'news__link'; a.href = p.lien; a.target = '_blank'; a.rel = 'noopener';
+      var d = document.createElement('time'); d.className = 'news__date';
+      var dt = new Date(p.date);
+      if (!isNaN(dt)) { d.dateTime = p.date; d.textContent = dt.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' }); }
+      var t = document.createElement('span'); t.className = 'news__title'; t.textContent = p.titre;
+      var ar = document.createElement('span'); ar.className = 'news__arrow'; ar.innerHTML = arrow;
+      a.appendChild(d); a.appendChild(t); a.appendChild(ar); li.appendChild(a); list.appendChild(li);
+    });
+  }
+  function load(i) {
+    if (i >= SOURCES.length) return Promise.reject(new Error('indisponible'));
+    return fetch(SOURCES[i] + (SOURCES[i].indexOf('?') < 0 ? '?t=' : '&t=') + Math.floor(Date.now() / 300000), { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (j) { if (!j || !Array.isArray(j.articles) || !j.articles.length) throw new Error('vide'); return j.articles; })
+      .catch(function () { return load(i + 1); });
+  }
+  load(0).then(render).catch(function () {
+    showStatus('Les informations de la Ville ne peuvent pas être chargées pour le moment. Retrouvez-les sur aixenprovence.fr.');
+  });
+
+  // Comptage des clics (Matomo, site 19), catégorie « Accueil – Ville »
+  list.parentNode.addEventListener('click', function (e) {
+    var a = e.target.closest('a'); if (!a) return;
+    try {
+      if (!window._paq) return;
+      if (a.classList.contains('news__link')) { var t = a.querySelector('.news__title'); window._paq.push(['trackEvent', 'Accueil – Ville', 'Ouvrir un article', t ? t.textContent : '']); }
+      else window._paq.push(['trackEvent', 'Accueil – Ville', 'Toutes les infos', '']);
+    } catch (err) {}
+  });
+})();
+</script>
+
 </body>
 </html>

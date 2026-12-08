@@ -1,0 +1,39 @@
+# Met à jour ville-aix.json : les 3 derniers articles non archivés de la Ville d'Aix-en-Provence pour Luynes,
+# affichés sur la page d'accueil (après les événements).
+name: Actualités de la Ville (Luynes)
+
+on:
+  schedule:
+    - cron: "17 */2 * * *"   # toutes les 2 heures
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/scripts/ville_aix.py"
+      - ".github/workflows/ville-aix.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ville-aix
+  cancel-in-progress: false
+
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lire le flux et les articles
+        run: python3 .github/scripts/ville_aix.py
+      - name: Enregistrer si changement
+        run: |
+          if [ -n "$(git status --porcelain ville-aix.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+            git add ville-aix.json
+            git commit -m "Actualités de la Ville pour Luynes : mise à jour automatique"
+            git pull --rebase -q origin main
+            git push
+          fi
