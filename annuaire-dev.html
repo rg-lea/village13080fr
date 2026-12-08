@@ -32,14 +32,23 @@
   
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
-  :root{--bg:#F5F6FA;--navy:#242E63;--navy-deep:#171B41;--gold:#FFC500;--gold-dark:#AD8901;--white:#FFF;--muted:rgba(36,46,99,.66);--line:rgba(36,46,99,.12);}
+  :root{--bg:#F5F6FA;--navy:#242E63;--navy-deep:#171B41;--gold:#FFC500;--gold-dark:#AD8901;--gold-text:#7D6300;--white:#FFF;--muted:rgba(36,46,99,.76);--line:rgba(36,46,99,.12);}
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;scroll-padding-top:72px;}
   body{margin:0;background:var(--white);color:var(--navy);font-family:'Outfit',sans-serif;-webkit-font-smoothing:antialiased;}
   img{max-width:100%;display:block;} a{color:inherit;}
   h1,h2,h3{font-weight:700;margin:0;letter-spacing:-0.015em;}
   .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
-  :focus-visible{outline:2px solid var(--gold-dark);outline-offset:3px;}
+  :focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:6px;}
+  .skip{position:absolute;left:12px;top:-60px;z-index:3000;background:var(--gold);color:var(--navy);font-weight:700;padding:10px 16px;border-radius:8px;text-decoration:none;}
+  .skip:focus{top:12px;}
+  .item:focus-visible{outline-offset:2px;}
+  .skel{height:120px;border-radius:16px;background:linear-gradient(90deg,#eceef5 0%,#f8f9fc 50%,#eceef5 100%);background-size:200% 100%;animation:sk 1.2s infinite;}
+  @keyframes sk{to{background-position:-200% 0}}
+  .empty__box{grid-column:1/-1;background:#FFF;border:1px solid var(--line);border-radius:16px;padding:36px 24px;text-align:center;}
+  .empty__box b{display:block;font-size:1.15rem;color:var(--navy);margin-bottom:6px;}
+  .empty__box p{margin:0 auto 16px;max-width:52ch;color:var(--muted);line-height:1.55;}
+  .empty__box .btn{margin:4px;}
   @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}}
 
   /* HEADER 1 */
@@ -95,7 +104,7 @@
   #vue-liste .results{background:var(--bg);}
   #vue-fiche{background:var(--bg);}
   .item,.panel,.week,.fix{background:#FFF!important;}
-  .intro__kicker{font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dark);margin:0 0 12px;}
+  .intro__kicker{font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text);margin:0 0 12px;}
   .intro__row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;}
   .intro h1{font-size:clamp(2rem,4vw,2.9rem);font-weight:800;line-height:1.08;letter-spacing:-0.025em;}
   .intro__lead{margin:12px 0 0;max-width:58ch;color:var(--muted);font-size:1.05rem;line-height:1.6;}
@@ -114,9 +123,9 @@
   .finder__open input::after{content:"";position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:#FFF;transition:left .2s;}
   .finder__open input:checked{background:#1E7A46;} .finder__open input:checked::after{left:18px;}
 
-  .tabs{display:flex;gap:28px;border-bottom:1px solid var(--line);margin-top:34px;overflow-x:auto;scrollbar-width:none;}
+  .tabs{display:flex;flex-wrap:wrap;gap:4px 28px;border-bottom:1px solid var(--line);margin-top:34px;overflow-x:auto;scrollbar-width:none;}
   .tabs::-webkit-scrollbar{display:none;}
-  .tab{font:inherit;font-size:1rem;font-weight:500;color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:12px 0 13px;cursor:pointer;white-space:nowrap;}
+  .tab{min-height:44px;font:inherit;font-size:1rem;font-weight:500;color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:12px 0 13px;cursor:pointer;white-space:nowrap;}
   .tab:hover{color:var(--navy);}
   .tab.is-on{color:var(--navy);font-weight:600;border-bottom-color:var(--gold);}
   .tab span{font-size:.82rem;color:var(--muted);margin-left:4px;font-weight:400;}
@@ -126,7 +135,7 @@
   .results__info button{font:inherit;color:var(--navy);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0;}
   .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
   .group + .group{margin-top:30px;}
-  .group__title{display:flex;align-items:baseline;gap:10px;font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dark);margin:0 0 12px;}
+  .group__title{display:flex;align-items:baseline;gap:10px;font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-text);margin:0 0 12px;}
   .group__title::after{content:"";flex:1;height:1px;background:var(--line);}
   .group__title span{color:var(--muted);font-weight:500;letter-spacing:0;text-transform:none;}
   .item{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:20px;border:1px solid var(--line);border-radius:16px;background:#FFF;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s;}
@@ -136,12 +145,12 @@
   .avatar{width:64px;height:64px;border-radius:14px;overflow:hidden;display:grid;place-items:center;background:#F1F2F7;color:var(--navy);font-weight:700;font-size:1.15rem;border:1px solid var(--line);}
   .avatar img{width:100%;height:100%;object-fit:cover;}
   .item__top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
-  .item__cat{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-dark);}
+  .item__cat{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-text);}
   .item__name{font-size:1.15rem;font-weight:700;line-height:1.25;margin:3px 0 0;}
   .item__desc{color:var(--muted);font-size:.93rem;line-height:1.5;margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
   .item__meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:.88rem;}
   .item__meta span{display:inline-flex;align-items:center;gap:6px;color:var(--muted);}
-  .adh{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;font-weight:600;color:var(--gold-dark);white-space:nowrap;}
+  .adh{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;font-weight:600;color:var(--gold-text);white-space:nowrap;}
   .adh svg{flex:none;}
   .dot{display:inline-flex;align-items:center;gap:6px;font-weight:500;}
   .dot::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;}
@@ -156,11 +165,12 @@
   /* ===== FICHE ===== */
   .crumbs{font-size:.9rem;color:var(--muted);padding:22px 0 0;}
   .crumbs a{color:var(--muted);text-decoration:none;} .crumbs a:hover{color:var(--navy);text-decoration:underline;}
-  .crumbs i{font-style:normal;margin:0 8px;color:var(--gold-dark);}
+  .crumbs i{font-style:normal;margin:0 8px;color:var(--gold-text);}
   .head{display:grid;grid-template-columns:1fr 440px;gap:40px;align-items:center;padding:30px 0 34px;border-bottom:1px solid var(--line);}
   .head--solo{grid-template-columns:1fr;}
   .head__id{display:flex;gap:22px;align-items:flex-start;}
   .head .avatar{width:92px;height:92px;border-radius:20px;font-size:1.6rem;flex:none;}
+  .head h1:focus{outline:none;}
   .head h1{font-size:clamp(1.9rem,3.8vw,2.7rem);font-weight:800;line-height:1.08;letter-spacing:-0.02em;margin:4px 0 0;}
   .head__sub{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:.98rem;color:var(--muted);}
   .head__lead{font-size:1.1rem;line-height:1.6;margin:18px 0 0;max-width:60ch;}
@@ -239,6 +249,7 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#contenu">Aller au contenu</a>
 
 <header class="site-header">
   <a href="https://village.13080.fr" class="site-header__logo-link" aria-label="Retour à l'accueil">
@@ -267,7 +278,7 @@
 </header>
 
 
-<main>
+<main id="contenu" tabindex="-1">
 <div id="vue-liste">
   <section class="intro">
     <div class="wrap">
@@ -277,27 +288,26 @@
           <h1>L'annuaire de Luynes</h1>
           <p class="intro__lead">Commerces, professionnels et associations du village : horaires, coordonnées et activités, réunis au même endroit.</p>
         </div>
-        <div class="stats" id="stats" aria-label="Chiffres de l'annuaire"></div>
       </div>
 
       <form class="finder" role="search" onsubmit="return false">
         <label class="finder__q">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <span class="sr">Rechercher</span>
-          <input type="search" id="q" placeholder="Un nom, une activité, un service…" autocomplete="off">
+          <span class="sr">Rechercher un nom, une activité ou un service</span>
+          <input type="search" id="q" placeholder="Un nom, une activité, un service…" autocomplete="off" enterkeyhint="search" aria-describedby="count">
         </label>
-        <label class="finder__cat"><span class="sr">Catégorie</span><select id="cat"><option value="">Toutes les catégories</option></select></label>
+        <label class="finder__cat"><span class="sr">Filtrer par catégorie</span><select id="cat"><option value="">Toutes les catégories</option></select></label>
         <label class="finder__open"><input type="checkbox" id="ouvert"> Ouvert maintenant</label>
       </form>
 
-      <div class="tabs" id="tabs" role="tablist" aria-label="Rubriques"></div>
+      <div class="tabs" id="tabs" role="group" aria-label="Rubriques"></div>
     </div>
   </section>
 
   <section class="results">
     <div class="wrap">
       <div class="results__info"><span id="count" aria-live="polite"></span><button type="button" id="reset" hidden>Effacer les filtres</button></div>
-      <div id="grid"></div>
+      <div id="grid" aria-busy="true"><div class="skel"></div><div class="skel" style="margin-top:16px"></div></div>
     </div>
   </section>
 
@@ -444,28 +454,42 @@
     var avant = filtrer(true);
     $('tabs').innerHTML = RUBRIQUES.map(function(r){
       var n = avant.filter(function(s){ return !r[0] || s.type === r[0]; }).length;
-      return '<button type="button" role="tab" class="tab' + (f.type === r[0] ? ' is-on' : '') + '" aria-selected="' + (f.type === r[0]) + '" data-type="' + r[0] + '">' + r[1] + '<span>' + n + '</span></button>';
+      return '<button type="button" class="tab' + (f.type === r[0] ? ' is-on' : '') + '" aria-pressed="' + (f.type === r[0]) + '" data-type="' + r[0] + '">' + r[1] + '<span aria-hidden="true">' + n + '</span><span class="sr"> (' + n + ')</span></button>';
     }).join('');
+    majCategories();
     var r = filtrer(false);
-    $('count').textContent = r.length + (r.length > 1 ? ' adresses' : ' adresse');
+    $('count').textContent = r.length ? r.length + (r.length > 1 ? ' adresses trouvées' : ' adresse trouvée') : 'Aucune adresse trouvée';
     $('reset').hidden = !(f.q || f.type || f.cat || f.ouvert);
-    if (!r.length){ grid.innerHTML = '<p class="empty">Aucune adresse ne correspond à votre recherche.</p>'; return; }
+    grid.removeAttribute('aria-busy');
+    majURL();
+    if (!r.length){
+      grid.innerHTML = '<div class="empty__box"><b>Aucune adresse ne correspond</b><p>' + (f.ouvert ? 'Peu d\'adresses sont ouvertes à cette heure-ci. ' : '') + 'Essayez un autre mot ou retirez un filtre. Une adresse manque à l\'annuaire ? Signalez-la à l\'équipe.</p>'
+        + '<button type="button" class="btn btn--line" data-reset>Effacer les filtres</button><a class="btn btn--primary" href="' + FORM_URL + '" target="_blank" rel="noopener">Proposer une adresse</a></div>';
+      return;
+    }
     var g = {}, o = [];
     r.forEach(function(s){ var k = s.categorie || 'Autres'; if (!g[k]){ g[k] = []; o.push(k); } g[k].push(s); });
     o.sort(function(a, b){ return a.localeCompare(b, 'fr'); });
     grid.innerHTML = o.map(function(k){
-      return '<section class="group"><h2 class="group__title">' + esc(k) + '<span>' + g[k].length + '</span></h2><div class="grid">' + g[k].map(carte).join('') + '</div></section>';
+      return '<section class="group" aria-label="' + esc(k) + '"><h2 class="group__title">' + esc(k) + '<span>' + g[k].length + (g[k].length > 1 ? ' adresses' : ' adresse') + '</span></h2><div class="grid">' + g[k].map(carte).join('') + '</div></section>';
     }).join('');
   }
 
-  function prepare(){
+  // La liste des catégories suit la rubrique choisie
+  function majCategories(){
     var cats = {};
-    all.forEach(function(s){ if (s.categorie) cats[s.categorie] = 1; });
-    $('cat').innerHTML = '<option value="">Toutes les catégories</option>' + Object.keys(cats).sort(function(a, b){ return a.localeCompare(b, 'fr'); }).map(function(c){ return '<option>' + esc(c) + '</option>'; }).join('');
-    var n = function(t){ return all.filter(function(s){ return s.type === t; }).length; };
-    $('stats').innerHTML = [['commerce','Commerces'],['professionnel','Professionnels'],['association','Associations']].map(function(x){
-      return '<div class="stat"><strong>' + n(x[0]) + '</strong><span>' + x[1] + '</span></div>';
+    all.forEach(function(s){ if (s.categorie && (!f.type || s.type === f.type)) cats[s.categorie] = (cats[s.categorie] || 0) + 1; });
+    if (f.cat && !cats[f.cat]) f.cat = '';
+    $('cat').innerHTML = '<option value="">Toutes les catégories</option>' + Object.keys(cats).sort(function(a, b){ return a.localeCompare(b, 'fr'); }).map(function(c){
+      return '<option value="' + esc(c) + '"' + (c === f.cat ? ' selected' : '') + '>' + esc(c) + ' (' + cats[c] + ')</option>';
     }).join('');
+  }
+  // Les filtres restent dans l'adresse : le bouton retour depuis une fiche retrouve la même liste
+  function majURL(){
+    var p = new URLSearchParams();
+    if (f.q) p.set('q', f.q); if (f.type) p.set('rubrique', f.type); if (f.cat) p.set('categorie', f.cat); if (f.ouvert) p.set('ouvert', '1');
+    var u = location.pathname + (p.toString() ? '?' + p.toString() : '');
+    if (u !== location.pathname + location.search) history.replaceState(null, '', u);
   }
 
   /* ---------- Fiche ---------- */
@@ -502,7 +526,7 @@
     var actions = [];
     if (co.telephone) actions.push('<a class="btn btn--gold" href="tel:' + esc(tel(co.telephone)) + '">' + I.tel + 'Appeler</a>');
     if (route) actions.push('<a class="btn btn--line" href="' + esc(route) + '" target="_blank" rel="noopener">' + I.pin + 'Itinéraire</a>');
-    if (url(co.site_web)) actions.push('<a class="btn btn--line" href="' + esc(co.site_web) + '" target="_blank" rel="noopener">' + I.web + 'Site web</a>');
+    if (url(co.site_web)) actions.push('<a class="btn btn--line" href="' + esc(co.site_web) + '" target="_blank" rel="noopener" title="Ouvre le site dans un nouvel onglet">' + I.web + 'Site web</a>');
     actions.push('<a class="btn btn--line" href="#partager">' + I.share + 'Partager</a>');
 
     var info = [];
@@ -533,12 +557,12 @@
     if (proches.length < 2) proches = proches.concat(all.filter(function(x){ return x !== s && x.categorie !== s.categorie && x.type === s.type; }));
 
     vueFiche.innerHTML = '<div class="wrap">'
-      + '<nav class="crumbs" aria-label="Fil d\'Ariane"><a href="' + esc(location.pathname) + '">Annuaire</a><i>›</i>'
-      + (s.categorie ? '<a href="' + esc(location.pathname) + '?categorie=' + encodeURIComponent(s.categorie) + '">' + esc(s.categorie) + '</a><i>›</i>' : '') + '<span>' + esc(s.nom) + '</span></nav>'
+      + '<nav class="crumbs" aria-label="Fil d\'Ariane"><a href="' + esc(location.pathname) + '" id="retour">← Annuaire</a><i aria-hidden="true">›</i>'
+      + (s.categorie ? '<a href="' + esc(location.pathname) + '?categorie=' + encodeURIComponent(s.categorie) + '">' + esc(s.categorie) + '</a><i aria-hidden="true">›</i>' : '') + '<span aria-current="page">' + esc(s.nom) + '</span></nav>'
       + '<header class="head' + (photo ? '' : ' head--solo') + '"><div>'
       + '<div class="head__id">' + avatar(s) + '<div>'
       + '<span class="item__cat">' + esc([TYPES[s.type], s.sous_categorie || s.categorie].filter(Boolean).join(' · ')) + '</span>'
-      + '<h1>' + esc(s.nom) + '</h1>'
+      + '<h1 id="titre-fiche" tabindex="-1">' + esc(s.nom) + '</h1>'
       + '<div class="head__sub">' + (lieu(loc) ? '<span>' + esc(lieu(loc)) + '</span>' : '') + (st ? '<span class="dot dot--' + st.cls + '">' + st.txt + '</span>' : '') + (s.adherent ? '<span class="adh">' + I.star + 'Adhérent du CIQ Luynes en action</span>' : '') + '</div>'
       + '</div></div>'
       + (s.description_courte ? '<p class="head__lead">' + esc(s.description_courte) + '</p>' : '')
@@ -576,6 +600,11 @@
     document.title = s.nom + ' | Annuaire de Luynes';
     vueListe.hidden = true; vueFiche.hidden = false;
     window.scrollTo(0, 0);
+    $('titre-fiche').focus({preventScroll: true});
+    $('retour').addEventListener('click', function(e){
+      var ref = document.referrer;
+      if (ref && ref.indexOf(location.origin + location.pathname) === 0 && ref.indexOf('fiche=') === -1){ e.preventDefault(); history.back(); }
+    });
     return true;
   }
 
@@ -603,10 +632,11 @@
   $('cat').addEventListener('change', function(e){ f.cat = e.target.value; render(); });
   $('ouvert').addEventListener('change', function(e){ f.ouvert = e.target.checked; render(); });
   $('tabs').addEventListener('click', function(e){ var b = e.target.closest('.tab'); if (b){ f.type = b.getAttribute('data-type'); render(); } });
-  $('reset').addEventListener('click', function(){
-    f = {q:'', type:'', cat:'', ouvert:false};
-    $('q').value = ''; $('cat').value = ''; $('ouvert').checked = false; render();
-  });
+  function effacer(){ f = {q:'', type:'', cat:'', ouvert:false}; $('q').value = ''; $('ouvert').checked = false; render(); $('q').focus(); }
+  $('reset').addEventListener('click', effacer);
+  grid.addEventListener('click', function(e){ if (e.target.closest('[data-reset]')) effacer(); });
+  // l'état « ouvert / fermé » se met à jour toutes les minutes
+  setInterval(function(){ if (!vueListe.hidden && all.length) render(); }, 60000);
   document.addEventListener('error', function(e){
     var t = e.target; if (!t || t.tagName !== 'IMG') return;
     if (t.classList.contains('head__photo')){ var h = t.closest('.head'); t.remove(); if (h) h.classList.add('head--solo'); }
@@ -623,11 +653,11 @@
       if (!id && location.hash.length > 1 && location.hash !== '#partager') id = decodeURIComponent(location.hash.slice(1));
       if (id && fiche(id)) return;
       if (id) history.replaceState(null, '', location.pathname);
-      prepare();
-      if (p.get('categorie')){ f.cat = p.get('categorie'); $('cat').value = f.cat; }
+      f.q = p.get('q') || ''; f.type = p.get('rubrique') || ''; f.cat = p.get('categorie') || ''; f.ouvert = p.get('ouvert') === '1';
+      $('q').value = f.q; $('ouvert').checked = f.ouvert;
       render();
     })
-    .catch(function(){ grid.innerHTML = '<p class="empty">L\'annuaire est momentanément indisponible. Réessayez dans quelques instants.</p>'; });
+    .catch(function(){ grid.removeAttribute('aria-busy'); grid.innerHTML = '<div class="empty__box"><b>L\'annuaire n\'a pas pu être chargé</b><p>Vérifiez votre connexion puis réessayez.</p><button type="button" class="btn btn--primary" onclick="location.reload()">Réessayer</button></div>'; });
 })();
 </script>
 </body>
