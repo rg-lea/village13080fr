@@ -288,6 +288,15 @@
   function norm(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   function initiales(nom){ return esc(String(nom || '?').split(/\s+/).filter(function(m){ return m.length > 2; }).slice(0,2).map(function(m){ return m[0]; }).join('').toUpperCase() || '?'); }
   function slug(s){ return norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+  // Plans sur iPhone, iPad et Mac ; Google Maps partout ailleurs
+  var APPLE = /iPhone|iPad|iPod|Macintosh|Mac OS X/i.test(navigator.userAgent);
+  function lienCarte(nom, loc){
+    var lat = parseFloat(loc.latitude), lng = parseFloat(loc.longitude), coord = !isNaN(lat) && !isNaN(lng);
+    var adr = [loc.adresse, loc.code_postal, loc.ville].filter(Boolean).join(', ');
+    if (!coord && !adr) return '';
+    if (APPLE) return 'https://maps.apple.com/?' + (coord ? 'll=' + lat + ',' + lng + '&q=' + encodeURIComponent(nom || adr) : 'q=' + encodeURIComponent(adr));
+    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(coord ? lat + ',' + lng : adr);
+  }
   function min(h){ var p = String(h).split(':'); return (+p[0]) * 60 + (+p[1] || 0); }
   function jourIdx(d){ return (d.getDay() + 6) % 7; }
 
@@ -344,7 +353,7 @@
     if (!s) return false;
     var loc = s.localisation || {}, co = s.coordonnees || {};
     var adresse = [loc.adresse, loc.complement, [loc.code_postal, loc.ville].filter(Boolean).join(' ')].filter(Boolean).map(esc).join('<br>');
-    var carte = (loc.latitude && loc.longitude) ? 'https://www.openstreetmap.org/?mlat=' + encodeURIComponent(loc.latitude) + '&mlon=' + encodeURIComponent(loc.longitude) + '#map=18/' + encodeURIComponent(loc.latitude) + '/' + encodeURIComponent(loc.longitude) : '';
+    var carte = lienCarte(s.nom, loc);
     var infos = [];
     if (adresse) infos.push('<li><span>Adresse</span><span>' + adresse + (carte ? '<br><a href="' + esc(carte) + '" target="_blank" rel="noopener">Voir sur la carte</a>' : '') + '</span></li>');
     if (loc.zone_intervention) infos.push('<li><span>Zone d\'intervention</span><span>' + esc(loc.zone_intervention) + '</span></li>');
