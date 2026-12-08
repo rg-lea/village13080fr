@@ -375,7 +375,6 @@
     var l = img(s.logo);
     return '<span class="avatar">' + (l ? '<img src="' + esc(l) + '" alt="" loading="lazy" referrerpolicy="no-referrer" data-ini="' + initiales(s.nom) + '">' : initiales(s.nom)) + '</span>';
   }
-  function lieu(loc){ return loc.quartier || ''; }
   function lienFiche(s){ return location.origin + location.pathname + '?fiche=' + encodeURIComponent(slug(s.nom)); }
   function toast(t){ var e = $('toast'); e.textContent = t; e.classList.add('is-on'); clearTimeout(toast.t); toast.t = setTimeout(function(){ e.classList.remove('is-on'); }, 2400); }
 
@@ -438,10 +437,11 @@
   }
 
   function carte(s){
-    var st = statut(s), loc = s.localisation || {};
+    var st = statut(s), loc = s.localisation || {}, co = s.coordonnees || {};
     var meta = [];
     if (st) meta.push('<span class="dot dot--' + st.cls + '">' + st.txt + '</span>');
-    if (lieu(loc)) meta.push('<span>' + I.pin + esc(loc.adresse ? loc.adresse : lieu(loc)) + '</span>');
+    if (loc.adresse) meta.push('<span>' + I.pin + esc(loc.adresse) + '</span>');
+    else if (co.telephone) meta.push('<span>' + I.tel + esc(co.telephone) + '</span>');
     return '<a class="item' + (s.adherent ? ' item--adh' : '') + '" href="?fiche=' + encodeURIComponent(slug(s.nom)) + '">' + avatar(s)
       + '<div><div class="item__top"><span class="item__cat">' + esc(s.sous_categorie || s.categorie || TYPES[s.type] || '') + '</span>'
       + (s.adherent ? '<span class="adh">' + I.star + 'Adhérent CIQ</span>' : '') + '</div>'
@@ -563,7 +563,7 @@
       + '<div class="head__id">' + avatar(s) + '<div>'
       + '<span class="item__cat">' + esc([TYPES[s.type], s.sous_categorie || s.categorie].filter(Boolean).join(' · ')) + '</span>'
       + '<h1 id="titre-fiche" tabindex="-1">' + esc(s.nom) + '</h1>'
-      + '<div class="head__sub">' + (lieu(loc) ? '<span>' + esc(lieu(loc)) + '</span>' : '') + (st ? '<span class="dot dot--' + st.cls + '">' + st.txt + '</span>' : '') + (s.adherent ? '<span class="adh">' + I.star + 'Adhérent du CIQ Luynes en action</span>' : '') + '</div>'
+      + '<div class="head__sub">' + (st ? '<span class="dot dot--' + st.cls + '">' + st.txt + '</span>' : '') + (s.adherent ? '<span class="adh">' + I.star + 'Adhérent du CIQ Luynes en action</span>' : '') + '</div>'
       + '</div></div>'
       + (s.description_courte ? '<p class="head__lead">' + esc(s.description_courte) + '</p>' : '')
       + '<div class="actions">' + actions.join('') + '</div></div>'
