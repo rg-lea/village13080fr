@@ -272,6 +272,7 @@
   .share-panel[open] summary{margin-bottom:14px;}
   .body--single{grid-template-columns:minmax(0,560px);}
   .body--single > div:first-child{display:none;}
+  .tag-new{display:inline-flex;align-items:center;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5C4A00;background:#FFF4C2;border-radius:99px;padding:3px 10px;white-space:nowrap;}
 </style>
 </head>
 <body>
@@ -414,6 +415,7 @@
     return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(coord ? lat + ',' + lng : adr);
   }
 
+  function nouveau(s){ return Number(s.annee_creation) === new Date().getFullYear(); }
   function statut(s){
     var now = new Date(), t = now.getHours() * 60 + now.getMinutes(), j = JOURS[jourIdx(now)];
     if (s.fonctionnement === 'sur_rendez_vous') return {cls:'rdv', txt:'Sur rendez-vous'};
@@ -467,6 +469,7 @@
     var cat = s.sous_categorie || s.categorie || TYPES[s.type] || '';
     return '<a class="item' + (s.adherent ? ' item--adh' : '') + '" href="?fiche=' + encodeURIComponent(slug(s.nom)) + '">'
       + '<span class="row__main"><span class="row__name">' + esc(s.nom) + '</span>'
+      + (nouveau(s) ? '<span class="tag-new">Nouveau en ' + new Date().getFullYear() + '</span>' : '')
       + (s.adherent ? '<span class="adh">' + I.star + 'Adhérent</span>' : '') + '</span>'
       + '<span class="row__cat">' + esc(cat) + '</span>'
       + '<span class="row__side">' + (st ? '<span class="dot dot--' + st.cls + '">' + st.txt + '</span>' : '')
@@ -586,7 +589,7 @@
       + '<div class="head__id">' + avatar(s) + '<div>'
       + '<span class="item__cat">' + esc([TYPES[s.type], s.sous_categorie || s.categorie].filter(Boolean).join(' · ')) + '</span>'
       + '<h1 id="titre-fiche" tabindex="-1">' + esc(s.nom) + '</h1>'
-      + '<div class="head__sub">' + (st ? '<span class="dot dot--' + st.cls + '">' + st.txt + '</span>' : '') + (s.adherent ? '<span class="adh">' + I.star + 'Adhérent du CIQ Luynes en action</span>' : '') + '</div>'
+      + '<div class="head__sub">' + (nouveau(s) ? '<span class="tag-new">Nouveau en ' + new Date().getFullYear() + '</span>' : '') + (st ? '<span class="dot dot--' + st.cls + '">' + st.txt + '</span>' : '') + (s.adherent ? '<span class="adh">' + I.star + 'Adhérent du CIQ Luynes en action</span>' : '') + '</div>'
       + '</div></div>'
       + (s.description_courte ? '<p class="head__lead">' + esc(s.description_courte) + '</p>' : '')
       + '<div class="actions">' + actions.join('') + '</div></div>'
