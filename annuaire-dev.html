@@ -108,7 +108,7 @@
 
   /* CARTES */
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
-  .card{position:relative;display:flex;flex-direction:column;background:#FFF;border:1px solid var(--line);border-radius:16px;padding:24px;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:box-shadow .2s ease,transform .15s ease;}
+  .card{position:relative;display:flex;flex-direction:column;text-decoration:none;background:#FFF;border:1px solid var(--line);border-radius:16px;padding:24px;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:box-shadow .2s ease,transform .15s ease;}
   .card:hover{box-shadow:0 10px 28px rgba(36,46,99,.12);transform:translateY(-2px);}
   .card--adh{border-color:rgba(173,137,1,.45);box-shadow:inset 0 3px 0 var(--gold);}
   .card__top{display:flex;align-items:center;gap:14px;}
@@ -127,23 +127,32 @@
   .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0;}
 
   /* FICHE */
-  dialog{width:min(680px,calc(100vw - 24px));max-height:calc(100vh - 32px);padding:0;border:0;border-radius:18px;color:var(--navy);box-shadow:0 24px 60px rgba(23,27,65,.35);}
-  dialog::backdrop{background:rgba(23,27,65,.55);}
-  .fiche__photo{width:100%;height:200px;object-fit:cover;}
-  .fiche__body{padding:26px 28px 30px;}
-  .fiche__close{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:#FFF;color:var(--navy);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2);}
-  .fiche h2{font-size:1.6rem;line-height:1.2;}
-  .fiche .adh{margin-bottom:12px;}
-  .fiche p{line-height:1.6;}
-  .fiche h3{font-size:1rem;margin:24px 0 10px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold-dark);}
-  .hours{width:100%;border-collapse:collapse;font-size:.95rem;}
-  .hours th,.hours td{padding:7px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400;}
+  .fiche{padding:32px 0 80px;}
+  .fiche__back{display:inline-flex;align-items:center;gap:6px;font-size:.95rem;font-weight:500;color:var(--muted);text-decoration:none;margin-bottom:22px;}
+  .fiche__back:hover{color:var(--navy);}
+  .fiche__photo{width:100%;height:clamp(200px,32vw,360px);object-fit:cover;border-radius:18px;margin-bottom:28px;}
+  .fiche__head{display:flex;align-items:center;gap:18px;}
+  .fiche__head .logo{width:76px;height:76px;border-radius:16px;font-size:1.4rem;}
+  .fiche__head h1{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:800;line-height:1.1;letter-spacing:-0.02em;}
+  .fiche__head .card__cat{font-size:.95rem;margin-top:6px;}
+  .fiche__head .adh{margin-top:8px;}
+  .fiche__cols{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:start;margin-top:36px;}
+  .fiche__lead{font-size:1.15rem;line-height:1.6;margin:0 0 6px;}
+  .fiche p{line-height:1.65;}
+  .fiche h2{font-size:1rem;margin:30px 0 12px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold-dark);}
+  .fiche__cols > div > h2:first-child{margin-top:0;}
+  .hours{width:100%;border-collapse:collapse;font-size:.98rem;}
+  .hours th,.hours td{padding:9px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400;}
   .hours td{text-align:right;}
   .hours tr.today th,.hours tr.today td{font-weight:700;}
+  .fiche__aside{background:var(--navy);color:#FFF;border-radius:16px;padding:30px 28px;position:sticky;top:24px;}
+  .fiche__aside h2{color:var(--gold);margin-top:0;}
   .infos{list-style:none;margin:0;padding:0;}
-  .infos li{display:flex;gap:12px;padding:7px 0;line-height:1.45;}
-  .infos li span:first-child{flex:none;width:92px;color:var(--muted);}
-  .infos a{color:var(--navy);font-weight:500;}
+  .infos li{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.16);line-height:1.5;}
+  .infos li:last-child{border-bottom:0;}
+  .infos li span:first-child{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.6);margin-bottom:2px;}
+  .infos a{color:#FFF;font-weight:500;}
+  .infos a:hover{color:var(--gold);}
 
   .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid transparent;transition:transform .15s ease,background-color .15s ease;}
   .btn:hover{transform:translateY(-1px);}
@@ -153,12 +162,11 @@
   .contact .section-head{margin:0 auto 24px;}
   .contact__btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
 
-  @media (max-width:960px){.grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:960px){.grid{grid-template-columns:repeat(2,1fr);}.fiche__cols{grid-template-columns:1fr;gap:32px;}.fiche__aside{position:static;}}
   @media (max-width:640px){
     .grid{grid-template-columns:1fr;}
     .wrap{padding:0 18px;} section{padding:56px 0;}
     .site-footer__logo{width:220px;}
-    .fiche__body{padding:22px 20px 26px;}
   }
 </style>
 </head>
@@ -192,6 +200,7 @@
 
 
 <main>
+<div id="vue-liste">
 <section class="page-title">
   <div class="wrap">
     <p class="badge">Annuaire</p>
@@ -231,11 +240,10 @@
     </div>
   </div>
 </section>
-</main>
+</div>
 
-<dialog id="fiche" aria-labelledby="f-nom">
-  <div class="fiche" id="fiche-body"></div>
-</dialog>
+<article id="vue-fiche" class="fiche" hidden></article>
+</main>
 
 <footer class="site-footer">
   <img src="https://actus.13080.fr/wp-content/uploads/2026/08/CIQ-LEA-Logo-rectangulaire-blanc.png" alt="CIQ Léa" class="site-footer__logo">
@@ -256,7 +264,8 @@
   var all = [], filtre = {q:'', type:''};
 
   var grid = document.getElementById('grid'), count = document.getElementById('count');
-  var dlg = document.getElementById('fiche'), body = document.getElementById('fiche-body');
+  var vueListe = document.getElementById('vue-liste'), vueFiche = document.getElementById('vue-fiche');
+  var TITRE = document.title;
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function url(u){ return /^https?:\/\//i.test(u || '') ? u : ''; }
@@ -296,11 +305,11 @@
     grid.innerHTML = liste.map(function(s){
       var st = statut(s);
       var cat = [s.categorie, s.sous_categorie].filter(Boolean).join(' · ');
-      return '<button type="button" class="card' + (s.adherent ? ' card--adh' : '') + '" data-id="' + esc(s.id) + '">'
+      return '<a class="card' + (s.adherent ? ' card--adh' : '') + '" href="?fiche=' + encodeURIComponent(slug(s.nom)) + '">'
         + '<div class="card__top">' + logoHtml(s) + '<div><h3>' + esc(s.nom) + '</h3><div class="card__cat">' + esc(cat || TYPES[s.type] || '') + '</div>' + (s.adherent ? '<span class="adh">Adhérent CIQ</span>' : '') + '</div></div>'
         + '<p class="card__desc">' + esc(s.description_courte) + '</p>'
         + '<div class="card__foot">' + (st ? '<span class="status status--' + st.cls + '">' + st.txt + '</span>' : '<span></span>') + '<span class="card__more">Voir la fiche →</span></div>'
-        + '</button>';
+        + '</a>';
     }).join('');
   }
 
@@ -315,42 +324,42 @@
     }).join('') + '</tbody></table>';
   }
 
-  function ouvrir(id){
+  function fiche(id){
     var s = all.filter(function(x){ return x.id === id || slug(x.nom) === id; })[0];
-    if (!s) return;
+    if (!s) return false;
     var loc = s.localisation || {}, co = s.coordonnees || {};
     var adresse = [loc.adresse, loc.complement, [loc.code_postal, loc.ville].filter(Boolean).join(' ')].filter(Boolean).map(esc).join('<br>');
     var carte = (loc.latitude && loc.longitude) ? 'https://www.openstreetmap.org/?mlat=' + encodeURIComponent(loc.latitude) + '&mlon=' + encodeURIComponent(loc.longitude) + '#map=18/' + encodeURIComponent(loc.latitude) + '/' + encodeURIComponent(loc.longitude) : '';
     var infos = [];
     if (adresse) infos.push('<li><span>Adresse</span><span>' + adresse + (carte ? '<br><a href="' + esc(carte) + '" target="_blank" rel="noopener">Voir sur la carte</a>' : '') + '</span></li>');
-    if (loc.zone_intervention) infos.push('<li><span>Intervient</span><span>' + esc(loc.zone_intervention) + '</span></li>');
+    if (loc.zone_intervention) infos.push('<li><span>Zone d\'intervention</span><span>' + esc(loc.zone_intervention) + '</span></li>');
     if (co.telephone) infos.push('<li><span>Téléphone</span><span><a href="tel:' + esc(co.telephone.replace(/[^\d+]/g,'')) + '">' + esc(co.telephone) + '</a></span></li>');
     if (co.email) infos.push('<li><span>E-mail</span><span><a href="mailto:' + esc(co.email) + '">' + esc(co.email) + '</a></span></li>');
     if (url(co.site_web)) infos.push('<li><span>Site web</span><span><a href="' + esc(co.site_web) + '" target="_blank" rel="noopener">' + esc(co.site_web.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')) + '</a></span></li>');
     var rs = (co.reseaux_sociaux || []).filter(function(r){ return url(r.url); });
-    if (rs.length) infos.push('<li><span>Réseaux</span><span>' + rs.map(function(r){ return '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.nom) + '</a>'; }).join(' · ') + '</span></li>');
-    if (s.annee_creation) infos.push('<li><span>Créé en</span><span>' + esc(s.annee_creation) + '</span></li>');
-    var photo = img(s.photo), h = horairesHtml(s);
+    if (rs.length) infos.push('<li><span>Réseaux sociaux</span><span>' + rs.map(function(r){ return '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.nom) + '</a>'; }).join(' · ') + '</span></li>');
+    if (s.annee_creation) infos.push('<li><span>Création</span><span>' + esc(s.annee_creation) + '</span></li>');
+    var photo = img(s.photo), h = horairesHtml(s), st = statut(s);
     var cat = [TYPES[s.type], s.categorie, s.sous_categorie].filter(Boolean).join(' · ');
 
-    body.innerHTML = '<button type="button" class="fiche__close" aria-label="Fermer la fiche">×</button>'
+    vueFiche.innerHTML = '<div class="wrap">'
+      + '<a class="fiche__back" href="' + esc(location.pathname) + '">← Retour à l\'annuaire</a>'
       + (photo ? '<img class="fiche__photo" src="' + esc(photo) + '" alt="">' : '')
-      + '<div class="fiche__body">'
-      + (s.adherent ? '<span class="adh">Adhérent CIQ</span>' : '')
-      + '<div class="card__top">' + logoHtml(s) + '<div><h2 id="f-nom">' + esc(s.nom) + '</h2><div class="card__cat">' + esc(cat) + '</div></div></div>'
+      + '<div class="fiche__head">' + logoHtml(s) + '<div><h1>' + esc(s.nom) + '</h1><div class="card__cat">' + esc(cat) + '</div>' + (s.adherent ? '<span class="adh">Adhérent CIQ</span>' : '') + '</div></div>'
+      + '<div class="fiche__cols"><div>'
+      + (s.description_courte ? '<p class="fiche__lead">' + esc(s.description_courte) + '</p>' : '')
       + (s.presentation ? '<p>' + esc(s.presentation) + '</p>' : '')
-      + (h ? '<h3>Horaires</h3>' + h : '')
-      + (infos.length ? '<h3>Coordonnées</h3><ul class="infos">' + infos.join('') + '</ul>' : '')
-      + '</div>';
-    body.querySelector('.fiche__close').addEventListener('click', function(){ dlg.close(); });
-    if (!dlg.open) dlg.showModal();
-    dlg.scrollTop = 0;
-    history.replaceState(null, '', '#' + slug(s.nom));
+      + (h ? '<h2>Horaires' + (st && st.cls !== 'rdv' ? ' <span class="status status--' + st.cls + '" style="text-transform:none;letter-spacing:0;margin-left:8px">' + st.txt + ' en ce moment</span>' : '') + '</h2>' + h : '')
+      + '</div>'
+      + (infos.length ? '<aside class="fiche__aside"><h2>Coordonnées</h2><ul class="infos">' + infos.join('') + '</ul></aside>' : '')
+      + '</div></div>';
+    if (id !== slug(s.nom)) history.replaceState(null, '', '?fiche=' + encodeURIComponent(slug(s.nom)));
+    document.title = s.nom + ' | Annuaire de Luynes';
+    vueListe.hidden = true; vueFiche.hidden = false;
+    window.scrollTo(0, 0);
+    return true;
   }
 
-  grid.addEventListener('click', function(e){ var c = e.target.closest('.card'); if (c) ouvrir(c.getAttribute('data-id')); });
-  dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener('close', function(){ history.replaceState(null, '', location.pathname + location.search); });
   document.getElementById('q').addEventListener('input', function(e){ filtre.q = e.target.value; render(); });
   document.querySelectorAll('.chip').forEach(function(b){
     b.addEventListener('click', function(){
@@ -365,8 +374,14 @@
       all = (d.structures || []).slice().sort(function(a, b){
         return (b.adherent ? 1 : 0) - (a.adherent ? 1 : 0) || String(a.nom).localeCompare(String(b.nom), 'fr');
       });
+      var id = new URLSearchParams(location.search).get('fiche');
+      if (!id && location.hash.length > 1){
+        id = decodeURIComponent(location.hash.slice(1));
+        history.replaceState(null, '', '?fiche=' + encodeURIComponent(id));
+      }
+      if (id && fiche(id)) return;
+      if (id) history.replaceState(null, '', location.pathname);
       render();
-      if (location.hash) ouvrir(decodeURIComponent(location.hash.slice(1)));
     })
     .catch(function(){ grid.innerHTML = '<p class="empty">L\'annuaire est momentanément indisponible. Réessayez dans quelques instants.</p>'; });
 })();
