@@ -25,80 +25,6 @@
     {
       "id": "association-002",
       "type": "association",
-      "nom": "AFM Téléthon - Coordination 13D",
-      "categorie": "Social",
-      "sous_categorie": "Humanitaire, maladies génétiques rares",
-      "description_courte": "",
-      "presentation": "",
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "58 route de Marseille",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {
-        "telephone": "04 42 97 62 46"
-      },
-      "sources": [
-        "https://www.pagesjaunes.fr/annuaire/luynes-13/associations-humanitaires-d-entraide-sociales"
-      ]
-    },
-    {
-      "id": "association-003",
-      "type": "association",
-      "nom": "Amicale Bouliste de Luynes",
-      "categorie": "Sport",
-      "sous_categorie": "Boules",
-      "description_courte": "",
-      "presentation": "",
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "Place de la Libération",
-        "complement": "Mairie annexe",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {
-        "telephone": "06 81 49 57 53",
-        "email": {
-          "utilisateur": "abluynes",
-          "domaine": "sfr.fr"
-        }
-      },
-      "sources": [
-        "https://www.aixenprovence.fr/Annuaire-des-clubs-et-associations-sportives"
-      ]
-    },
-    {
-      "id": "association-004",
-      "type": "association",
-      "nom": "Amicale des personnels du Lycée International d'Aix-en-Provence-Luynes",
-      "categorie": "Vie locale",
-      "sous_categorie": "Amicale",
-      "description_courte": "",
-      "presentation": "",
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {},
-      "sources": [
-        "https://www.helloasso.com/e/reg/provence-alpes-cote--d---azur/dep/bouches-du-rhone/ville/aix-en-provence/cat/loisirs"
-      ]
-    },
-    {
-      "id": "association-005",
-      "type": "association",
       "nom": "Archipel - Espace Jeunes",
       "categorie": "Jeunesse",
       "sous_categorie": "Espace jeunes",
@@ -121,92 +47,7 @@
       ]
     },
     {
-      "id": "association-006",
-      "type": "association",
-      "nom": "Arts Martiaux Luynois",
-      "categorie": "Sport",
-      "sous_categorie": "Taï-jitsu, karaté défense training",
-      "description_courte": "",
-      "presentation": "",
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "Avenue François Vidal",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {
-        "telephone": "06 18 64 54 55",
-        "email": {
-          "utilisateur": "contact",
-          "domaine": "arts-martiaux-luynois.fr"
-        },
-        "site_web": "www.arts-martiaux-luynois.fr"
-      },
-      "sources": [
-        "https://www.aixenprovence.fr/Annuaire-des-clubs-et-associations-sportives"
-      ]
-    },
-    {
-      "id": "association-007",
-      "type": "association",
-      "nom": "Association Li Balaire dou Rèi Renié",
-      "categorie": "Culture",
-      "sous_categorie": "",
-      "description_courte": "",
-      "presentation": "",
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "56 ancienne route nationale 8",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {
-        "telephone": "06 11 93 73 81",
-        "email": {
-          "utilisateur": "bernard.hugues3",
-          "domaine": "wanadoo.fr"
-        }
-      },
-      "sources": [
-        "https://www22.aixenprovence.fr/spip.php?page=annuaire"
-      ]
-    },
-    {
-      "id": "association-008",
-      "type": "association",
-      "nom": "Avenir Sportif Luynois",
-      "categorie": "Sport",
-      "sous_categorie": "Squash",
-      "description_courte": "",
-      "presentation": "",
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "6 chemin des Écoles",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {
-        "telephone": "06 19 23 47 38",
-        "email": {
-          "utilisateur": "jcmarcheschi",
-          "domaine": "cegetel.net"
-        }
-      },
-      "sources": [
-        "https://www.aixenprovence.fr/Annuaire-des-clubs-et-associations-sportives"
-      ]
-    },
-    {
-      "id": "association-009",
+      "id": "association-003",
       "type": "association",
       "nom": "Club Luynes Loisirs",
       "categorie": "Vie locale",
@@ -228,36 +69,35 @@
       ]
     },
     {
-      "id": "association-010",
+      "id": "association-004",
       "type": "association",
-      "nom": "Club Subaquatique Luynois",
-      "categorie": "Sport",
-      "sous_categorie": "Plongée",
+      "nom": "Comité d'Intérêt de Quartier - Luynes en action",
+      "categorie": "Vie locale",
+      "sous_categorie": "Cadre de vie",
       "description_courte": "",
       "presentation": "",
       "logo": "",
       "photo": "",
       "localisation": {
-        "adresse": "240 allée Serge Attard",
+        "adresse": "9 allée de Lodéna",
         "complement": "",
         "code_postal": "13080",
         "ville": "Aix-en-Provence",
         "quartier": "Luynes"
       },
       "coordonnees": {
-        "telephone": "06 11 30 04 91",
+        "telephone": "04 84 83 09 01",
         "email": {
-          "utilisateur": "plongee.luynes",
-          "domaine": "gmail.com"
-        },
-        "site_web": "www.plongee.luynes.free.fr"
+          "utilisateur": "ciq",
+          "domaine": "13080.fr"
+        }
       },
       "sources": [
         "https://www.luynois.fr/annuaire-professionnel/wpbdp_category/associations/"
       ]
     },
     {
-      "id": "association-011",
+      "id": "association-005",
       "type": "association",
       "nom": "Festi'Luynes",
       "categorie": "Vie locale",
@@ -284,82 +124,7 @@
       ]
     },
     {
-      "id": "association-012",
-      "type": "association",
-      "nom": "Habitat Alternatif Social",
-      "categorie": "Social",
-      "sous_categorie": "Association d'entraide",
-      "description_courte": "",
-      "presentation": "",
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "4185 route de Gardanne",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {},
-      "sources": [
-        "https://www.pagesjaunes.fr/annuaire/aix-en-provence-13/association-caritative"
-      ]
-    },
-    {
-      "id": "association-013",
-      "type": "association",
-      "nom": "K2M2A Krav Maga Aix-en-Provence",
-      "categorie": "Sport",
-      "sous_categorie": "Krav maga",
-      "description_courte": "",
-      "presentation": "",
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "1 avenue Jeannine Mavel",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {
-        "telephone": "06 95 89 65 06",
-        "email": {
-          "utilisateur": "info.k2m2a",
-          "domaine": "gmail.com"
-        },
-        "site_web": "www.k2m2a.blogspot.fr"
-      },
-      "sources": [
-        "https://www22.aixenprovence.fr/Annuaire-des-clubs-et-associations-sportives"
-      ]
-    },
-    {
-      "id": "association-014",
-      "type": "association",
-      "nom": "Latina Way",
-      "categorie": "Sport",
-      "sous_categorie": "Danse",
-      "description_courte": "",
-      "presentation": "",
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "200 rue Georges Duby",
-        "complement": "Gymnase Duby",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {
-        "telephone": "06 04 11 66 11"
-      },
-      "sources": [
-        "https://www.luynois.fr/annuaire-professionnel/wpbdp_category/associations/"
-      ]
-    },
-    {
-      "id": "association-015",
+      "id": "association-006",
       "type": "association",
       "nom": "Luynes Sports",
       "categorie": "Sport",
@@ -386,89 +151,7 @@
       ]
     },
     {
-      "id": "association-016",
-      "type": "association",
-      "nom": "Luynes Yoga",
-      "categorie": "Sport",
-      "sous_categorie": "Hatha yoga",
-      "description_courte": "",
-      "presentation": "",
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "7 rue Marie Mauron",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {
-        "telephone": "04 42 24 15 01",
-        "email": {
-          "utilisateur": "luynesyoga13",
-          "domaine": "gmail.com"
-        },
-        "site_web": "www.luynesyoga13.fr"
-      },
-      "sources": [
-        "https://www.luynois.fr/annuaire-professionnel/wpbdp_category/associations/"
-      ]
-    },
-    {
-      "id": "association-017",
-      "type": "association",
-      "nom": "Luynois en Action (L.E.A)",
-      "categorie": "Vie locale",
-      "sous_categorie": "Cadre de vie",
-      "description_courte": "",
-      "presentation": "",
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "9 allée de Lodéna",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {
-        "telephone": "04 84 83 09 01"
-      },
-      "sources": [
-        "https://www.luynois.fr/annuaire-professionnel/wpbdp_category/associations/"
-      ]
-    },
-    {
-      "id": "association-018",
-      "type": "association",
-      "nom": "Provence Sports Outdoor",
-      "categorie": "Sport",
-      "sous_categorie": "VTT, coaching, savoir rouler à vélo",
-      "description_courte": "",
-      "presentation": "",
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "170 rue Elie Jean dit Nono",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {
-        "telephone": "06 19 53 85 45",
-        "email": {
-          "utilisateur": "ecolemcfpaysdaix",
-          "domaine": "gmail.com"
-        },
-        "site_web": "www.provence-sports-outdoor.fr"
-      },
-      "sources": [
-        "https://www.aixenprovence.fr/Annuaire-des-clubs-et-associations-sportives"
-      ]
-    },
-    {
-      "id": "association-019",
+      "id": "association-007",
       "type": "association",
       "nom": "Rythm N'Fit",
       "categorie": "Sport",
@@ -497,36 +180,7 @@
       ]
     },
     {
-      "id": "association-020",
-      "type": "association",
-      "nom": "Ski Club du Pays d'Aix",
-      "categorie": "Sport",
-      "sous_categorie": "Ski alpin de compétition",
-      "description_courte": "",
-      "presentation": "",
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "23 impasse des Muriers",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {
-        "telephone": "06 03 84 36 08",
-        "email": {
-          "utilisateur": "contact",
-          "domaine": "ski-aix.com"
-        },
-        "site_web": "www.ski-aix.com"
-      },
-      "sources": [
-        "https://www.aixenprovence.fr/Annuaire-des-clubs-et-associations-sportives"
-      ]
-    },
-    {
-      "id": "association-021",
+      "id": "association-008",
       "type": "association",
       "nom": "Starfit",
       "categorie": "Sport",
@@ -555,7 +209,7 @@
       ]
     },
     {
-      "id": "association-022",
+      "id": "association-009",
       "type": "association",
       "nom": "Union Cycliste de Luynes (UCL)",
       "categorie": "Sport",
@@ -572,9 +226,8 @@
         "quartier": "Luynes"
       },
       "coordonnees": {
-        "telephone": "06 07 68 79 54",
         "email": {
-          "utilisateur": "nicolas.girardin",
+          "utilisateur": "contact",
           "domaine": "ucluynes.fr"
         },
         "site_web": "www.ucluynes.fr"
@@ -584,84 +237,7 @@
       ]
     },
     {
-      "id": "association-023",
-      "type": "association",
-      "nom": "YTI Yoga et Tradition Indienne",
-      "categorie": "Sport",
-      "sous_categorie": "Yoga",
-      "description_courte": "",
-      "presentation": "",
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "9 hameau de Malouesse, 495 chemin des Frères Gris",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {
-        "telephone": "06 87 24 71 87",
-        "email": {
-          "utilisateur": "yti13",
-          "domaine": "free.fr"
-        },
-        "site_web": "https://www.yoga-tradition-indienne-yti.fr/contacts"
-      },
-      "sources": [
-        "https://www.aixenprovence.fr/Annuaire-des-clubs-et-associations-sportives"
-      ]
-    },
-    {
       "id": "commerce-001",
-      "type": "commerce",
-      "nom": "Actipromotion",
-      "categorie": "Immobilier",
-      "sous_categorie": "Promoteur immobilier",
-      "description_courte": "",
-      "presentation": "",
-      "fonctionnement": "",
-      "horaires": {},
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "775 chemin de la Blaque",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {},
-      "sources": [
-        "https://www.pagesjaunes.fr/annuaire/chemin-de-la-blaque-luynes-aix-en-provence-13/-"
-      ]
-    },
-    {
-      "id": "commerce-002",
-      "type": "commerce",
-      "nom": "Agences Immobilières du Sud",
-      "categorie": "Immobilier",
-      "sous_categorie": "Agence immobilière",
-      "description_courte": "",
-      "presentation": "",
-      "fonctionnement": "",
-      "horaires": {},
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "16 avenue Robert Daugey",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {},
-      "sources": [
-        "https://www.horaires-commerces.fr/13,bouches-du-rhone/luynes"
-      ]
-    },
-    {
-      "id": "commerce-003",
       "type": "commerce",
       "nom": "Aprium Pharmacie des Écoles Luynes",
       "categorie": "Santé",
@@ -688,31 +264,7 @@
       ]
     },
     {
-      "id": "commerce-004",
-      "type": "commerce",
-      "nom": "Aurélia Promotions",
-      "categorie": "Immobilier",
-      "sous_categorie": "Promoteur immobilier",
-      "description_courte": "",
-      "presentation": "",
-      "fonctionnement": "",
-      "horaires": {},
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "775 chemin de la Blaque",
-        "complement": "Domaine 5 Loups",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {},
-      "sources": [
-        "https://www.horaires-commerces.fr/13,bouches-du-rhone/luynes"
-      ]
-    },
-    {
-      "id": "commerce-005",
+      "id": "commerce-002",
       "type": "commerce",
       "nom": "Boucherie Au Petit Luynois",
       "categorie": "Alimentation",
@@ -736,55 +288,7 @@
       ]
     },
     {
-      "id": "commerce-006",
-      "type": "commerce",
-      "nom": "Bureau de tabac Andymath",
-      "categorie": "Commerce de détail",
-      "sous_categorie": "Tabac",
-      "description_courte": "",
-      "presentation": "",
-      "fonctionnement": "",
-      "horaires": {},
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "28 route de Marseille",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {},
-      "sources": [
-        "https://www.horaires-commerces.fr/13,bouches-du-rhone/luynes"
-      ]
-    },
-    {
-      "id": "commerce-007",
-      "type": "commerce",
-      "nom": "Compagnie des Déboucheurs Aix-en-Provence",
-      "categorie": "Services",
-      "sous_categorie": "Débouchage, plomberie",
-      "description_courte": "",
-      "presentation": "",
-      "fonctionnement": "",
-      "horaires": {},
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "3 lotissement la Vernière",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {},
-      "sources": [
-        "https://www.horaires-commerces.fr/13,bouches-du-rhone/luynes"
-      ]
-    },
-    {
-      "id": "commerce-008",
+      "id": "commerce-003",
       "type": "commerce",
       "nom": "Destia Aix-en-Provence",
       "categorie": "Services à la personne",
@@ -808,127 +312,7 @@
       ]
     },
     {
-      "id": "commerce-009",
-      "type": "commerce",
-      "nom": "GABAN SAS",
-      "categorie": "Arts",
-      "sous_categorie": "Artiste peintre",
-      "description_courte": "",
-      "presentation": "",
-      "fonctionnement": "",
-      "horaires": {},
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "335 chemin de la Blaque",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {},
-      "sources": [
-        "https://www.pagesjaunes.fr/annuaire/chemin-de-la-blaque-luynes-aix-en-provence-13/-"
-      ]
-    },
-    {
-      "id": "commerce-010",
-      "type": "commerce",
-      "nom": "Garage Mecanas",
-      "categorie": "Automobile",
-      "sous_categorie": "Garage",
-      "description_courte": "",
-      "presentation": "",
-      "fonctionnement": "",
-      "horaires": {},
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "2220 chemin de la Blaque",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {},
-      "sources": [
-        "https://www.pagesjaunes.fr/annuaire/chemin-de-la-blaque-luynes-aix-en-provence-13/-"
-      ]
-    },
-    {
-      "id": "commerce-011",
-      "type": "commerce",
-      "nom": "GrandOptical Luynes",
-      "categorie": "Santé",
-      "sous_categorie": "Opticien",
-      "description_courte": "",
-      "presentation": "",
-      "fonctionnement": "",
-      "horaires": {},
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "16 avenue Robert Daugey",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {},
-      "sources": [
-        "https://www.horaires-commerces.fr/13,bouches-du-rhone/luynes"
-      ]
-    },
-    {
-      "id": "commerce-012",
-      "type": "commerce",
-      "nom": "Hedy",
-      "categorie": "Alimentation",
-      "sous_categorie": "Primeur",
-      "description_courte": "",
-      "presentation": "",
-      "fonctionnement": "",
-      "horaires": {},
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "69 avenue Fortuné Ferrini",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {},
-      "sources": [
-        "https://www.pagesjaunes.fr/annuaire/avenue-fortune-ferrini-luynes-aix-en-provence-13/-"
-      ]
-    },
-    {
-      "id": "commerce-013",
-      "type": "commerce",
-      "nom": "Joli Bois",
-      "categorie": "Agriculture",
-      "sous_categorie": "Exploitation agricole",
-      "description_courte": "",
-      "presentation": "",
-      "fonctionnement": "",
-      "horaires": {},
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "1365 chemin de la Blaque",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {},
-      "sources": [
-        "https://www.pagesjaunes.fr/annuaire/chemin-de-la-blaque-luynes-aix-en-provence-13/-"
-      ]
-    },
-    {
-      "id": "commerce-014",
+      "id": "commerce-004",
       "type": "commerce",
       "nom": "L'Atelier Antik",
       "categorie": "Alimentation",
@@ -955,62 +339,7 @@
       ]
     },
     {
-      "id": "commerce-015",
-      "type": "commerce",
-      "nom": "Laboratoire de biologie médicale Synlab",
-      "categorie": "Santé",
-      "sous_categorie": "Laboratoire d'analyses",
-      "description_courte": "",
-      "presentation": "",
-      "fonctionnement": "",
-      "horaires": {},
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "160 allée Nicolas de Staël",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {
-        "telephone": "04 65 07 09 19"
-      },
-      "identifiants_legaux": {
-        "siren": "",
-        "siret": "39447322700749",
-        "rna": ""
-      },
-      "sources": [
-        "https://www.pagesjaunes.fr/pros/59670966"
-      ]
-    },
-    {
-      "id": "commerce-016",
-      "type": "commerce",
-      "nom": "LB Energies",
-      "categorie": "Bâtiment",
-      "sous_categorie": "Pompe à chaleur, chauffe-eau thermodynamique",
-      "description_courte": "",
-      "presentation": "",
-      "fonctionnement": "",
-      "horaires": {},
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "1 rue René Caire",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {},
-      "sources": [
-        "https://www.qualit-enr.org/?p=291537"
-      ]
-    },
-    {
-      "id": "commerce-017",
+      "id": "commerce-005",
       "type": "commerce",
       "nom": "Le Comptoir des Amis",
       "categorie": "Restauration",
@@ -1037,31 +366,7 @@
       ]
     },
     {
-      "id": "commerce-018",
-      "type": "commerce",
-      "nom": "Le Mogador",
-      "categorie": "Restauration",
-      "sous_categorie": "Restaurant",
-      "description_courte": "",
-      "presentation": "",
-      "fonctionnement": "",
-      "horaires": {},
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "4 avenue Fortuné Ferrini",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {},
-      "sources": [
-        "https://www.pagesjaunes.fr/annuaire/avenue-fortune-ferrini-luynes-aix-en-provence-13/-"
-      ]
-    },
-    {
-      "id": "commerce-019",
+      "id": "commerce-006",
       "type": "commerce",
       "nom": "Les Halles du Goût",
       "categorie": "Alimentation",
@@ -1085,11 +390,11 @@
       ]
     },
     {
-      "id": "commerce-020",
+      "id": "commerce-007",
       "type": "commerce",
-      "nom": "Luynes Immobilier",
-      "categorie": "Immobilier",
-      "sous_categorie": "Agence immobilière",
+      "nom": "Luynes Télévision Ménager",
+      "categorie": "Commerce",
+      "sous_categorie": "",
       "description_courte": "",
       "presentation": "",
       "fonctionnement": "",
@@ -1097,7 +402,7 @@
       "logo": "",
       "photo": "",
       "localisation": {
-        "adresse": "42 route Nationale 8",
+        "adresse": "10 avenue Robert Daugey",
         "complement": "",
         "code_postal": "13080",
         "ville": "Aix-en-Provence",
@@ -1109,7 +414,7 @@
       ]
     },
     {
-      "id": "commerce-021",
+      "id": "commerce-008",
       "type": "commerce",
       "nom": "Myproject-immo",
       "categorie": "Immobilier",
@@ -1133,55 +438,7 @@
       ]
     },
     {
-      "id": "commerce-022",
-      "type": "commerce",
-      "nom": "Métiers et Paysages",
-      "categorie": "Services",
-      "sous_categorie": "Aménagement et entretien de jardins",
-      "description_courte": "",
-      "presentation": "",
-      "fonctionnement": "",
-      "horaires": {},
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "1770 chemin de la Blaque",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {},
-      "sources": [
-        "https://www.pagesjaunes.fr/annuaire/chemin-de-la-blaque-luynes-aix-en-provence-13/-"
-      ]
-    },
-    {
-      "id": "commerce-023",
-      "type": "commerce",
-      "nom": "Oksana - Allegro Musique",
-      "categorie": "Loisirs et culture",
-      "sous_categorie": "Musique",
-      "description_courte": "",
-      "presentation": "",
-      "fonctionnement": "",
-      "horaires": {},
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "7 rue Montmajour",
-        "complement": "Bât B",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {},
-      "sources": [
-        "https://www.horaires-commerces.fr/13,bouches-du-rhone/luynes"
-      ]
-    },
-    {
-      "id": "commerce-024",
+      "id": "commerce-009",
       "type": "commerce",
       "nom": "Pharmacie Saint Jean",
       "categorie": "Santé",
@@ -1202,215 +459,6 @@
       "coordonnees": {
         "telephone": "04 42 24 11 75"
       },
-      "sources": [
-        "https://www.pagesjaunes.fr/annuaire/avenue-robert-daugey-luynes-aix-en-provence-13/-"
-      ]
-    },
-    {
-      "id": "commerce-025",
-      "type": "commerce",
-      "nom": "PULSAT",
-      "categorie": "Commerce",
-      "sous_categorie": "",
-      "description_courte": "",
-      "presentation": "",
-      "fonctionnement": "",
-      "horaires": {},
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "10 avenue Robert Daugey",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {},
-      "sources": [
-        "https://www.horaires-commerces.fr/13,bouches-du-rhone/luynes"
-      ]
-    },
-    {
-      "id": "commerce-026",
-      "type": "commerce",
-      "nom": "Vousfinancer Luynes",
-      "categorie": "Finance",
-      "sous_categorie": "Courtage en crédit",
-      "description_courte": "",
-      "presentation": "",
-      "fonctionnement": "",
-      "horaires": {},
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "33 bis route de Marseille",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {},
-      "sources": [
-        "https://www.horaires-commerces.fr/13,bouches-du-rhone/luynes"
-      ]
-    },
-    {
-      "id": "institution-001",
-      "type": "institution",
-      "nom": "Collège Sophie Germain (Collège de Luynes)",
-      "categorie": "Enseignement",
-      "sous_categorie": "Collège public",
-      "description_courte": "",
-      "presentation": "",
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "90 rue Pierre Bartoletti",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {},
-      "identifiants_legaux": {
-        "siren": "200051951",
-        "siret": "20005195100016",
-        "rna": ""
-      },
-      "sources": [
-        "https://www.verif.com/societe/COLLEGE-DE-LUYNES-200051951/"
-      ]
-    },
-    {
-      "id": "institution-002",
-      "type": "institution",
-      "nom": "I.B.S. of Provence (International Bilingual School of Provence)",
-      "categorie": "Enseignement",
-      "sous_categorie": "École internationale privée",
-      "description_courte": "",
-      "presentation": "",
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "500 route de Bouc Bel Air",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {},
-      "sources": [
-        "https://www.horaires-commerces.fr/13,bouches-du-rhone/luynes"
-      ]
-    },
-    {
-      "id": "institution-003",
-      "type": "institution",
-      "nom": "La Poste Aix-en-Provence Luynes",
-      "categorie": "Services publics",
-      "sous_categorie": "Bureau de poste",
-      "description_courte": "",
-      "presentation": "",
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "18 avenue Robert Daugey",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {},
-      "sources": [
-        "https://www.horaires-commerces.fr/13,bouches-du-rhone/luynes"
-      ]
-    },
-    {
-      "id": "institution-004",
-      "type": "institution",
-      "nom": "Mairie annexe de Luynes",
-      "categorie": "Services publics",
-      "sous_categorie": "Mairie annexe",
-      "description_courte": "",
-      "presentation": "",
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "Place de la Libération",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {},
-      "sources": [
-        "https://api-avis-situation-sirene.insee.fr/identification/pdf/21130001701085"
-      ]
-    },
-    {
-      "id": "professionnel-001",
-      "type": "professionnel",
-      "nom": "Fabrizio Bembo",
-      "categorie": "Santé animale",
-      "sous_categorie": "Vétérinaire (équin)",
-      "description_courte": "",
-      "presentation": "",
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "1470 chemin de la Blaque",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {},
-      "sources": [
-        "https://www.pagesjaunes.fr/annuaire/chemin-de-la-blaque-luynes-aix-en-provence-13/-"
-      ]
-    },
-    {
-      "id": "professionnel-002",
-      "type": "professionnel",
-      "nom": "Laure Mariani",
-      "categorie": "Santé",
-      "sous_categorie": "Infirmière libérale",
-      "description_courte": "",
-      "presentation": "",
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "2 avenue des Libérateurs",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {
-        "telephone": "06 64 77 24 28"
-      },
-      "sources": [
-        "https://www.doctolib.fr/infirmier/aix-en-provence/laure-mariani"
-      ]
-    },
-    {
-      "id": "professionnel-003",
-      "type": "professionnel",
-      "nom": "Élodie Boudon",
-      "categorie": "Santé",
-      "sous_categorie": "Infirmière libérale",
-      "description_courte": "",
-      "presentation": "",
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "10 avenue Robert Daugey",
-        "complement": "",
-        "code_postal": "13080",
-        "ville": "Aix-en-Provence",
-        "quartier": "Luynes"
-      },
-      "coordonnees": {},
       "sources": [
         "https://www.pagesjaunes.fr/annuaire/avenue-robert-daugey-luynes-aix-en-provence-13/-"
       ]
