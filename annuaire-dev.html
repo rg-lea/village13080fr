@@ -263,6 +263,15 @@
     .grid .item{grid-template-columns:1fr;gap:4px;padding:14px 16px;}
     .row__side{justify-self:start;}
   }
+
+  /* Fiche : partage replié */
+  .share-panel summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+  .share-panel summary::-webkit-details-marker{display:none;}
+  .share-panel summary::after{content:"Afficher";font-size:.85rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--gold-text);}
+  .share-panel[open] summary::after{content:"Masquer";}
+  .share-panel[open] summary{margin-bottom:14px;}
+  .body--single{grid-template-columns:minmax(0,560px);}
+  .body--single > div:first-child{display:none;}
 </style>
 </head>
 <body>
@@ -556,7 +565,7 @@
     var mapHtml = (!isNaN(lat) && !isNaN(lng)) ? '<iframe class="map" title="Plan d\'accès" loading="lazy" referrerpolicy="no-referrer" src="https://www.openstreetmap.org/export/embed.html?bbox=' + (lng - .004) + '%2C' + (lat - .0022) + '%2C' + (lng + .004) + '%2C' + (lat + .0022) + '&amp;layer=mapnik&amp;marker=' + lat + '%2C' + lng + '"></iframe>' : '';
 
     var txt = s.nom + (s.sous_categorie ? ' (' + s.sous_categorie + ')' : '') + ' – Annuaire';
-    var share = '<section class="panel share-panel" id="partager"><h2>Partager cette fiche</h2><div class="share">'
+    var share = '<details class="panel share-panel" id="partager"><summary>Partager cette fiche</summary><div class="share">'
       + (navigator.share ? '<button type="button" data-share="natif">' + I.more + 'Partager…</button>' : '')
       + '<a href="https://wa.me/?text=' + encodeURIComponent(txt + ' ' + lien) + '" target="_blank" rel="noopener">' + I.wa + 'WhatsApp</a>'
       + '<a href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(lien) + '" target="_blank" rel="noopener">' + I.fb + 'Facebook</a>'
@@ -565,7 +574,7 @@
       + '<button type="button" data-share="copier">' + I.copy + 'Copier le lien</button>'
       + '<button type="button" data-share="qr">' + I.qr + 'QR code</button>'
       + '<button type="button" data-share="imprimer">' + I.print + 'Imprimer</button>'
-      + '</div><div class="qr" id="qr"><div id="qr-box"></div><p><a href="#" id="qr-dl" download="qr-' + esc(slug(s.nom)) + '.png">Télécharger le QR code</a></p></div></section>';
+      + '</div><div class="qr" id="qr"><div id="qr-box"></div><p><a href="#" id="qr-dl" download="qr-' + esc(slug(s.nom)) + '.png">Télécharger le QR code</a></p></div></details>';
 
     var proches = all.filter(function(x){ return x !== s && x.categorie === s.categorie; });
     if (proches.length < 2) proches = proches.concat(all.filter(function(x){ return x !== s && x.categorie !== s.categorie && x.type === s.type; }));
@@ -583,13 +592,12 @@
       + '<div class="actions">' + actions.join('') + '</div></div>'
       + (photo ? '<img class="head__photo" src="' + esc(photo) + '" alt="" referrerpolicy="no-referrer">' : '')
       + '</header>'
-      + '<div class="body"><div>'
+      + '<div class="body' + (s.presentation || sem ? '' : ' body--single') + '"><div>'
       + (s.presentation ? '<section class="sec"><h2>Présentation</h2><p>' + esc(s.presentation) + '</p></section>' : '')
       + (sem ? '<section class="sec"><h2>' + sem.titre + '</h2>' + sem.html + '</section>' : '')
-      + share
       + '</div><aside>'
       + (info.length ? '<section class="panel"><h2>Informations pratiques</h2>' + mapHtml + '<ul class="info">' + info.join('') + '</ul></section>' : '')
-      + '</aside></div>'
+      + share + '</aside></div>'
       + '<div class="fix"><p>Vous êtes ' + esc(s.nom) + ' ou une information est inexacte&nbsp;?</p><a class="btn btn--line" href="' + FORM_URL + '" target="_blank" rel="noopener">Demander une modification</a></div>'
       + (proches.length ? '<section class="more"><h2>À découvrir aussi</h2><div class="grid">' + proches.slice(0, 4).map(carte).join('') + '</div></section>' : '')
       + '</div>';
@@ -610,6 +618,10 @@
       if (k === 'qr') qrcode(lien);
     });
 
+    var sb = vueFiche.querySelector('#partager');
+    vueFiche.querySelectorAll('a[href="#partager"]').forEach(function(a){
+      a.addEventListener('click', function(e){ e.preventDefault(); sb.open = true; sb.scrollIntoView({behavior: 'smooth', block: 'center'}); });
+    });
     if (id !== slug(s.nom)) history.replaceState(null, '', '?fiche=' + encodeURIComponent(slug(s.nom)));
     document.title = s.nom + ' | Annuaire';
     vueListe.hidden = true; vueFiche.hidden = false;
