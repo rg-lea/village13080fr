@@ -148,7 +148,7 @@
    "nom": "Myproject-immo",
    "categorie": "Immobilier",
    "sous_categorie": "Agence immobilière",
-   "adherent": false,
+   "adherent": true,
    "description_courte": "",
    "presentation": "",
    "fonctionnement": "",
