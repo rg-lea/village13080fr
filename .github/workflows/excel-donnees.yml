@@ -1,14 +1,11 @@
-# Relit le classeur Excel des données (agenda complémentaire et annuaire) chaque jour à 10h et 19h (heure de Paris),
-# comme les actualités de la Ville
+# Relit le classeur Excel des données (agenda complémentaire et annuaire) à 10h et 19h, lancé par la tâche planifiée OVH
+# reveil-github.php (le réveil programmé de GitHub ne se déclenche pas sur ce dépôt)
 # et met à jour agenda/evenements.json et annuaire/annuaire.json s'ils ont changé.
 # Le lien de partage du classeur (« Toute personne disposant du lien », lecture seule) est rangé dans
 # le secret EXCEL_DONNEES_URL du dépôt. Aucun outil extérieur n'écrit dans le dépôt : seule cette tâche le fait.
 name: Données du classeur Excel (agenda et annuaire)
 
 on:
-  schedule:
-    # Test : 15h25 UTC, soit 16h25 heure de Paris
-    - cron: "25 15 * * *"
   workflow_dispatch:
   push:
     branches: [main]

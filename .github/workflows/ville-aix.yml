@@ -1,11 +1,8 @@
-# Met à jour ville-aix.json (tous les jours à 10h et 19h) : les derniers articles non archivés de la Ville d'Aix-en-Provence pour Luynes,
+# Met à jour ville-aix.json (lancé à 10h et 19h par la tâche planifiée OVH reveil-github.php) : les derniers articles non archivés de la Ville d'Aix-en-Provence pour Luynes,
 # affichés sur la page d'accueil (après les événements).
 name: Actualités de la Ville (Luynes)
 
 on:
-  schedule:
-    # Test : 15h25 UTC, soit 16h25 heure de Paris
-    - cron: "25 15 * * *"
   workflow_dispatch:
   push:
     branches: [main]
