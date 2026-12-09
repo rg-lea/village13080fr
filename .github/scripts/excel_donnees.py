@@ -11,7 +11,7 @@ Le classeur a trois onglets : « Mode d'emploi », « Agenda » et « Annuaire �
 reconnues par leur titre (l'ordre peut changer). Une ligne illisible est écartée et signalée
 dans le journal de la tâche GitHub, sans bloquer les autres.
 """
-import io, json, os, re, sys, unicodedata, urllib.request
+import io, json, os, re, sys, unicodedata, urllib.error, urllib.request
 from datetime import date, datetime, time
 
 AGENDA = "agenda/evenements.json"
@@ -273,9 +273,17 @@ def telecharger(lien):
     lien = lien.strip()
     if "download=1" not in lien:
         lien += ("&" if "?" in lien else "?") + "download=1"
-    req = urllib.request.Request(lien, headers={"User-Agent": "village.13080.fr (lecture du classeur des donnees)"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        b = r.read()
+    # SharePoint répond au lien de partage par une redirection qui pose un cookie d'accès :
+    # sans ce cookie, la page suivante répond « 403 Forbidden ».
+    import http.cookiejar
+    ouvreur = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    req = urllib.request.Request(lien, headers={"User-Agent": "Mozilla/5.0 (village.13080.fr, lecture du classeur des donnees)"})
+    try:
+        with ouvreur.open(req, timeout=60) as r:
+            b = r.read()
+    except urllib.error.HTTPError as e:
+        sys.exit(f"::error::Le classeur n'a pas pu être téléchargé (erreur {e.code}). Vérifiez que le lien de partage est bien "
+                 "« Tout le monde » / « Toute personne disposant du lien », en lecture, sans date d'expiration.")
     if not b.startswith(b"PK"):
         sys.exit("::error::Le lien ne renvoie pas un fichier Excel. Vérifiez que le partage est « Toute personne disposant du lien » "
                  "(lecture seule) et que le lien n'a pas expiré.")
