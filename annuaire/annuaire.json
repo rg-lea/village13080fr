@@ -2,6 +2,86 @@
  "_attention": "Fichier rempli automatiquement depuis le classeur Excel (onglet Annuaire) : toute modification faite ici sera remplacée.",
  "structures": [
   {
+   "id": "aapf-pompes-funebres",
+   "type": "commerce",
+   "nom": "AAPF - Pompes funèbres",
+   "categorie": "",
+   "sous_categorie": "",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "admicours",
+   "type": "commerce",
+   "nom": "AdmiCours",
+   "categorie": "Éducation",
+   "sous_categorie": "",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "agence-ghibaudo-immobilier",
+   "type": "commerce",
+   "nom": "Agence Ghibaudo Immobilier",
+   "categorie": "Immobilier",
+   "sous_categorie": "",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "agence-immobiliere-alexandre-petrucci",
+   "type": "commerce",
+   "nom": "Agence Immobilière Alexandre Petrucci",
+   "categorie": "Immobilier",
+   "sous_categorie": "",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
    "id": "commerce-001",
    "type": "commerce",
    "nom": "Aprium Pharmacie des Écoles Luynes",
@@ -27,11 +107,31 @@
    ]
   },
   {
+   "id": "bernard-hostalery",
+   "type": "professionnel",
+   "nom": "Bernard Hostalery",
+   "categorie": "Artisan",
+   "sous_categorie": "",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
    "id": "commerce-002",
    "type": "commerce",
    "nom": "Boucherie Au Petit Luynois",
    "categorie": "Alimentation",
-   "sous_categorie": "Boucherie-épicerie",
+   "sous_categorie": "Boucherie",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
@@ -49,11 +149,111 @@
    ]
   },
   {
+   "id": "ciabaud-immobilier",
+   "type": "commerce",
+   "nom": "Ciabaud Immobilier",
+   "categorie": "Immobilier",
+   "sous_categorie": "Agence immobilière",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "coiff-co",
+   "type": "commerce",
+   "nom": "Coiff&Co",
+   "categorie": "Bien-être",
+   "sous_categorie": "Coiffeur",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "institut-enza",
+   "type": "commerce",
+   "nom": "Institut Enza",
+   "categorie": "Bien-être",
+   "sous_categorie": "Institut",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "la-pizza-verte",
+   "type": "commerce",
+   "nom": "La Pizza Verte",
+   "categorie": "Restauration",
+   "sous_categorie": "Pizzeria",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "la-tabatiere",
+   "type": "commerce",
+   "nom": "La Tabatière",
+   "categorie": "Boutique",
+   "sous_categorie": "Tabac",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
    "id": "commerce-004",
    "type": "commerce",
    "nom": "L'Atelier Antik",
    "categorie": "Alimentation",
-   "sous_categorie": "Boulangerie-pâtisserie",
+   "sous_categorie": "Boulangerie",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
@@ -78,7 +278,7 @@
    "type": "commerce",
    "nom": "Le Comptoir des Amis",
    "categorie": "Restauration",
-   "sous_categorie": "Restaurant",
+   "sous_categorie": "",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
@@ -103,7 +303,7 @@
    "type": "commerce",
    "nom": "Les Halles du Goût",
    "categorie": "Alimentation",
-   "sous_categorie": "",
+   "sous_categorie": "Primeur - Épicier",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
@@ -119,6 +319,86 @@
    "sources": [
     "https://www.pagesjaunes.fr/annuaire/avenue-robert-daugey-luynes-aix-en-provence-13/-"
    ]
+  },
+  {
+   "id": "long-bun",
+   "type": "commerce",
+   "nom": "Long Bún",
+   "categorie": "Restauration",
+   "sous_categorie": "Vietnamien",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "l-orge",
+   "type": "commerce",
+   "nom": "L'Orge",
+   "categorie": "Alimentation",
+   "sous_categorie": "Boulangerie",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "luynes-conduite",
+   "type": "commerce",
+   "nom": "Luynes Conduite",
+   "categorie": "Auto",
+   "sous_categorie": "Auto-école",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "luynes-optique",
+   "type": "commerce",
+   "nom": "Luynes Optique",
+   "categorie": "Santé",
+   "sous_categorie": "Opticien",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
   },
   {
    "id": "commerce-007",
@@ -141,6 +421,86 @@
    "sources": [
     "https://www.horaires-commerces.fr/13,bouches-du-rhone/luynes"
    ]
+  },
+  {
+   "id": "luynes-viande",
+   "type": "commerce",
+   "nom": "Luynes Viande",
+   "categorie": "Alimentation",
+   "sous_categorie": "Boucherie",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "maison-barone",
+   "type": "commerce",
+   "nom": "Maison Barone",
+   "categorie": "Alimentation",
+   "sous_categorie": "Boulangerie - Patisserie - Chocolatier",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "maison-de-la-presse",
+   "type": "commerce",
+   "nom": "Maison de la Presse",
+   "categorie": "",
+   "sous_categorie": "",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "mon-p-tit-colibri",
+   "type": "commerce",
+   "nom": "Mon P'tit Colibri",
+   "categorie": "",
+   "sous_categorie": "",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
   },
   {
    "id": "commerce-008",
@@ -187,6 +547,206 @@
    "sources": [
     "https://www.pagesjaunes.fr/annuaire/avenue-robert-daugey-luynes-aix-en-provence-13/-"
    ]
+  },
+  {
+   "id": "pharmacie-saint-jean",
+   "type": "commerce",
+   "nom": "Pharmacie Saint Jean",
+   "categorie": "",
+   "sous_categorie": "",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "point-p",
+   "type": "commerce",
+   "nom": "Point P",
+   "categorie": "",
+   "sous_categorie": "",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "pompes-funebres-et-marbrerie-du-pays-aixois",
+   "type": "commerce",
+   "nom": "Pompes Funèbres et Marbrerie du Pays Aixois",
+   "categorie": "",
+   "sous_categorie": "",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "retouches-et-creations",
+   "type": "commerce",
+   "nom": "Retouches et Créations",
+   "categorie": "",
+   "sous_categorie": "",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "santons-jouve",
+   "type": "professionnel",
+   "nom": "Santons Jouve",
+   "categorie": "",
+   "sous_categorie": "",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "spar",
+   "type": "commerce",
+   "nom": "SPAR",
+   "categorie": "",
+   "sous_categorie": "",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "studio-avenue",
+   "type": "commerce",
+   "nom": "Studio Avenue",
+   "categorie": "",
+   "sous_categorie": "",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "sushi-kope",
+   "type": "commerce",
+   "nom": "Sushi KoPe",
+   "categorie": "",
+   "sous_categorie": "",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "tra-vinh",
+   "type": "commerce",
+   "nom": "Tra Vinh",
+   "categorie": "",
+   "sous_categorie": "",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "un-air-de-guinguette",
+   "type": "commerce",
+   "nom": "Un Air de Guinguette",
+   "categorie": "",
+   "sous_categorie": "",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
   }
  ]
 }
