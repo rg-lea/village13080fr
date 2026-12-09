@@ -1,0 +1,45 @@
+# Relit le classeur Excel des données (agenda complémentaire et annuaire) tous les quarts d'heure
+# et met à jour agenda/evenements.json et annuaire/annuaire.json s'ils ont changé.
+# Le lien de partage du classeur (« Toute personne disposant du lien », lecture seule) est rangé dans
+# le secret EXCEL_DONNEES_URL du dépôt. Aucun outil extérieur n'écrit dans le dépôt : seule cette tâche le fait.
+name: Données du classeur Excel (agenda et annuaire)
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/scripts/excel_donnees.py"
+      - ".github/workflows/excel-donnees.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: excel-donnees
+  cancel-in-progress: false
+
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Outils
+        run: pip install --quiet openpyxl
+      - name: Lire le classeur
+        env:
+          EXCEL_DONNEES_URL: ${{ secrets.EXCEL_DONNEES_URL }}
+        run: python3 .github/scripts/excel_donnees.py lire
+      - name: Enregistrer si changement
+        run: |
+          if [ -n "$(git status --porcelain agenda/evenements.json annuaire/annuaire.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+            git add agenda/evenements.json annuaire/annuaire.json
+            git commit -m "Données du classeur Excel : mise à jour automatique"
+            git pull --rebase -q origin main
+            git push
+          fi
