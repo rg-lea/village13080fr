@@ -1,4 +1,5 @@
-# Relit le classeur Excel des données (agenda complémentaire et annuaire) tous les quarts d'heure
+# Relit le classeur Excel des données (agenda complémentaire et annuaire) chaque jour à 10h et 19h (heure de Paris),
+# comme les actualités de la Ville
 # et met à jour agenda/evenements.json et annuaire/annuaire.json s'ils ont changé.
 # Le lien de partage du classeur (« Toute personne disposant du lien », lecture seule) est rangé dans
 # le secret EXCEL_DONNEES_URL du dépôt. Aucun outil extérieur n'écrit dans le dépôt : seule cette tâche le fait.
@@ -6,7 +7,9 @@ name: Données du classeur Excel (agenda et annuaire)
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    # 10h et 19h, heure de Paris. GitHub ne connaît que l'heure UTC : on se lance à la fois aux heures d'hiver
+    # (9h et 18h UTC) et d'été (8h et 17h UTC), et l'étape « Heure de Paris » ne garde que le bon passage.
+    - cron: "5 8,9,17,18 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -26,14 +29,24 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Heure de Paris
+        id: heure
+        run: |
+          H=$(TZ=Europe/Paris date +%H)
+          echo "Heure de Paris : $H h"
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$H" = "10" ] || [ "$H" = "19" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "Pas l'heure prévue (10h ou 19h) : rien à faire."; fi
       - uses: actions/checkout@v4
+        if: steps.heure.outputs.go == '1'
       - name: Outils
+        if: steps.heure.outputs.go == '1'
         run: pip install --quiet openpyxl
       - name: Lire le classeur
+        if: steps.heure.outputs.go == '1'
         env:
           EXCEL_DONNEES_URL: ${{ secrets.EXCEL_DONNEES_URL }}
         run: python3 .github/scripts/excel_donnees.py lire
       - name: Enregistrer si changement
+        if: steps.heure.outputs.go == '1'
         run: |
           if [ -n "$(git status --porcelain agenda/evenements.json annuaire/annuaire.json)" ]; then
             git config user.name "github-actions[bot]"
