@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Les bus de Luynes – horaires | village.13080.fr</title>
+<title>Horaires des bus - Le village de Luynes (13) | village.13080.fr</title>
 <link rel="icon" href="https://actus.13080.fr/wp-content/uploads/2026/08/CIQ-LEA-Logo-carre-bleu.png">
 <link rel="apple-touch-icon" href="https://actus.13080.fr/wp-content/uploads/2026/08/CIQ-LEA-Logo-carre-bleu.png">
 <meta name="apple-mobile-web-app-title" content="Bus Luynes">
@@ -520,7 +520,7 @@ function queryString(){var q=new URLSearchParams();
  return q.toString()}
 function writeURL(){var s=queryString();try{history.replaceState(null,'',location.pathname+(s?'?'+s:''))}catch(e){}
  var c=curStop(),m=document.querySelector('meta[name="apple-mobile-web-app-title"]');
- if(c){var d=lineData(S.line);document.title='Bus '+S.line+' → '+d.lines[S.line].dirs[S.dir].head+' · '+c.label+' | village.13080.fr';if(m)m.content='Bus '+S.line+' '+c.label}
+ if(c){var d=lineData(S.line);document.title='Bus '+S.line+' → '+d.lines[S.line].dirs[S.dir].head+' · '+c.label+' - Le village de Luynes (13) | village.13080.fr';if(m)m.content='Bus '+S.line+' '+c.label}
  else{document.title=BASE_TITLE;if(m)m.content='Bus Luynes'}
  setManifest()}
 function save(){var c=curStop();if(!c)return;try{localStorage.setItem(LKEY,JSON.stringify({line:S.line,dir:S.dir,stop:c.id}))}catch(e){}}

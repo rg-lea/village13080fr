@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Agenda de Luynes – événements et sorties | village.13080.fr</title>
+<title>Agenda - Le village de Luynes (13) | village.13080.fr</title>
 <meta name="description" content="Concerts, marchés, fêtes, expositions : les événements à venir à Luynes (13080 Aix-en-Provence) et alentours, mis à jour en continu.">
 <link rel="canonical" href="https://village.13080.fr/agenda">
 <meta property="og:type" content="website">
@@ -726,10 +726,10 @@ function renderDetail(){
   if(!searched&&(state.events.length||state.error)){box.innerHTML='<div class="skel" style="height:420px"></div>';
    searchDetail().then(function(x){detailEvent=x;renderDetail()});return}
   if(!searched)return;
-  document.title='Événement introuvable – Agenda de Luynes | village.13080.fr';
+  document.title='Événement introuvable - Le village de Luynes (13) | village.13080.fr';
   box.innerHTML='<section class="card empty"><h2>Cet événement n’est plus au programme</h2><p>Il est peut-être terminé, ou a été retiré par son organisateur.</p><a class="btn btn--gold" href="agenda">Voir tout l’agenda</a></section>';return}
  detailEvent=e;
- document.title=e.title+' – Agenda de Luynes | village.13080.fr';
+ document.title=e.title+' - Le village de Luynes (13) | village.13080.fr';
  var fut=futureOf(e),done=!fut.length,reg=isRegular(e),p=(fut[0]||e.periods[e.periods.length-1]),h='<article class="det__grid">';
  // visuel
  h+='<div class="det__media">';
