@@ -1259,6 +1259,30 @@
    "sources": []
   },
   {
+   "id": "comite-d-interet-de-quartier-luynes-en-action-ciq-lea",
+   "type": "association",
+   "nom": "Comité d'Intérêt de Quartier - Luynes en action (CIQ LEA)",
+   "categorie": "Social",
+   "sous_categorie": "Cadre de vie",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "annee_creation": 2021,
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "9 ALLEE de Lodena\nLuynes\n13080 Aix-en-Provence",
+    "complement": ""
+   },
+   "coordonnees": {
+    "telephone": "04 84 83 09 01",
+    "email": "contact@luynoisenaction.fr"
+   },
+   "sources": []
+  },
+  {
    "id": "comite-d-interet-de-quartier-des-chemins-de-malouesse-et-bon-rencontre",
    "type": "association",
    "nom": "Comité d'Intérêt de Quartier des chemins de Malouesse et Bon Rencontre",
@@ -1489,30 +1513,6 @@
    },
    "coordonnees": {
     "email": "luynesyoga13@gmail.com"
-   },
-   "sources": []
-  },
-  {
-   "id": "luynois-en-action",
-   "type": "association",
-   "nom": "Luynois en Action",
-   "categorie": "Social",
-   "sous_categorie": "Cadre de vie",
-   "adherent": false,
-   "description_courte": "",
-   "presentation": "",
-   "fonctionnement": "",
-   "horaires": {},
-   "annee_creation": 2021,
-   "logo": "",
-   "photo": "",
-   "localisation": {
-    "adresse": "9 ALLEE de Lodena\nLuynes\n13080 Aix-en-Provence",
-    "complement": ""
-   },
-   "coordonnees": {
-    "telephone": "04 84 83 09 01",
-    "email": "contact@luynoisenaction.fr"
    },
    "sources": []
   },
