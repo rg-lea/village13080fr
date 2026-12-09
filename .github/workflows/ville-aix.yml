@@ -4,9 +4,8 @@ name: Actualités de la Ville (Luynes)
 
 on:
   schedule:
-    # Test : 16h20, heure de Paris
-    - cron: "20 16 * * *"
-      timezone: "Europe/Paris"
+    # Test : 15h25 UTC, soit 16h25 heure de Paris
+    - cron: "25 15 * * *"
   workflow_dispatch:
   push:
     branches: [main]
