@@ -24,6 +24,12 @@ def texte(fragment):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment or ""))).strip()
 
 
+def titre_page(page):
+    """Titre exact de l'article tel qu'affiché sur le site de la Ville (h1), sans reformulation."""
+    m = re.search(r"<h1\b[^>]*>(.*?)</h1>", page, re.S | re.I)
+    return texte(m.group(1)) if m else ""
+
+
 def archive(page):
     """Vrai si le titre (h1) de l'article porte la mention « Archive »."""
     m = re.search(r"<h1\b[^>]*>(.*?)</h1>", page, re.S | re.I)
@@ -43,13 +49,16 @@ def main():
         if not titre or not lien:
             continue
         try:
-            arch = archive(lire(lien))
+            page = lire(lien)
+            arch = archive(page)
         except Exception as e:  # page injoignable : on ne la retient pas
             print(f"  ? {titre} : page illisible ({e})")
             continue
         print(f"  {'archivé ' if arch else 'retenu  '} {date[:10]} {titre}")
         if arch:
             continue
+        # Le titre du flux RSS est parfois réécrit par la Ville (ex. « Luynes - … ») : on garde le vrai titre de l'article
+        titre = titre_page(page) or titre
         corps = item.findtext("content:encoded", namespaces=NS) or item.findtext("description") or ""
         img = re.search(r'<img[^>]+src="([^"]+)"', corps)
         image = html.unescape(img.group(1)) if img else ""
