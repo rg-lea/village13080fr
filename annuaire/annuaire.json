@@ -2,6 +2,86 @@
  "_attention": "Fichier rempli automatiquement depuis le classeur Excel (onglet Annuaire) : toute modification faite ici sera remplacée.",
  "structures": [
   {
+   "id": "bernard-hostalery",
+   "type": "professionnel",
+   "nom": "Bernard Hostalery",
+   "categorie": "Artisan",
+   "sous_categorie": "Ébéniste",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "elec-plus-axel-marques",
+   "type": "professionnel",
+   "nom": "Élec-Plus (Axel Marques)",
+   "categorie": "Artisan",
+   "sous_categorie": "Électricien",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "etude-notariale-barboni",
+   "type": "professionnel",
+   "nom": "Étude notariale Barboni",
+   "categorie": "Services",
+   "sous_categorie": "Notaire",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "les-jardins-de-marc-stref",
+   "type": "professionnel",
+   "nom": "Les Jardins de Marc Stref",
+   "categorie": "Services",
+   "sous_categorie": "Paysagiste",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
    "id": "aapf-pompes-funebres",
    "type": "commerce",
    "nom": "AAPF - Pompes funèbres",
@@ -105,11 +185,31 @@
    "sources": []
   },
   {
-   "id": "bernard-hostalery",
-   "type": "professionnel",
-   "nom": "Bernard Hostalery",
-   "categorie": "Artisan",
-   "sous_categorie": "Ébéniste",
+   "id": "commerce-002",
+   "type": "commerce",
+   "nom": "Boucherie Au Petit Luynois",
+   "categorie": "Alimentation",
+   "sous_categorie": "Boucherie",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "36 ancienne route Nationale 8",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "brasserie-des-sports",
+   "type": "commerce",
+   "nom": "Brasserie des Sports",
+   "categorie": "Restauration",
+   "sous_categorie": "Bar - Café",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
@@ -125,11 +225,11 @@
    "sources": []
   },
   {
-   "id": "commerce-002",
+   "id": "cafe-georges",
    "type": "commerce",
-   "nom": "Boucherie Au Petit Luynois",
-   "categorie": "Alimentation",
-   "sous_categorie": "Boucherie",
+   "nom": "Café Georges",
+   "categorie": "Restauration",
+   "sous_categorie": "Bar - Café",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
@@ -138,7 +238,27 @@
    "logo": "",
    "photo": "",
    "localisation": {
-    "adresse": "36 ancienne route Nationale 8",
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "christophe-diffusion",
+   "type": "commerce",
+   "nom": "Christophe Diffusion",
+   "categorie": "Bien-être",
+   "sous_categorie": "Coiffeur",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
     "complement": ""
    },
    "coordonnees": {},
@@ -185,11 +305,112 @@
    "sources": []
   },
   {
+   "id": "construction-et-renovation-r2g",
+   "type": "commerce",
+   "nom": "Construction et Rénovation R2G",
+   "categorie": "Artisan",
+   "sous_categorie": "Rénovation",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "encimera",
+   "type": "commerce",
+   "nom": "Encimera",
+   "categorie": "Restauration",
+   "sous_categorie": "Cuisine traditionnelle",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "annee_creation": 2026,
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "feeling-coiffure",
+   "type": "commerce",
+   "nom": "Feeling Coiffure",
+   "categorie": "Bien-être",
+   "sous_categorie": "Coiffeur",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "garage-mavel",
+   "type": "commerce",
+   "nom": "Garage Mavel",
+   "categorie": "Auto",
+   "sous_categorie": "Garage automobile",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
    "id": "institut-enza",
    "type": "commerce",
    "nom": "Institut Enza",
    "categorie": "Bien-être",
    "sous_categorie": "Institut",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "kurt",
+   "type": "commerce",
+   "nom": "Kürt",
+   "categorie": "Bien-être",
+   "sous_categorie": "Coiffeur",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
@@ -471,11 +692,51 @@
    "sources": []
   },
   {
+   "id": "maison-saint-sa",
+   "type": "commerce",
+   "nom": "Maison Saint-Sa",
+   "categorie": "Boutique",
+   "sous_categorie": "Décoration",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
    "id": "mon-p-tit-colibri",
    "type": "commerce",
    "nom": "Mon P'tit Colibri",
    "categorie": "Boutique",
    "sous_categorie": "Épicerie bio",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "musiques-a-vent",
+   "type": "commerce",
+   "nom": "Musiques à Vent",
+   "categorie": "Boutique",
+   "sous_categorie": "Instruments de musique",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
@@ -505,6 +766,26 @@
    "photo": "",
    "localisation": {
     "adresse": "42-44 ancienne route nationale 8",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "o-shelbys",
+   "type": "commerce",
+   "nom": "O'Shelbys",
+   "categorie": "Restauration",
+   "sous_categorie": "Pub",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
     "complement": ""
    },
    "coordonnees": {},
@@ -613,11 +894,51 @@
    "sources": []
   },
   {
+   "id": "societe-generale",
+   "type": "commerce",
+   "nom": "Société Générale",
+   "categorie": "Services",
+   "sous_categorie": "Banque",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
    "id": "spar",
    "type": "commerce",
    "nom": "SPAR",
    "categorie": "Alimentation",
    "sous_categorie": "Supérette",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "sporting-auto-ecole",
+   "type": "commerce",
+   "nom": "Sporting Auto-École",
+   "categorie": "Auto",
+   "sous_categorie": "Auto-école",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
@@ -713,247 +1034,6 @@
    "sources": []
   },
   {
-   "id": "encimera",
-   "type": "commerce",
-   "nom": "Encimera",
-   "categorie": "Restauration",
-   "sous_categorie": "Cuisine traditionnelle",
-   "adherent": false,
-   "description_courte": "",
-   "presentation": "",
-   "fonctionnement": "",
-   "horaires": {},
-   "annee_creation": 2026,
-   "logo": "",
-   "photo": "",
-   "localisation": {
-    "adresse": "",
-    "complement": ""
-   },
-   "coordonnees": {},
-   "sources": []
-  },
-  {
-   "id": "garage-mavel",
-   "type": "commerce",
-   "nom": "Garage Mavel",
-   "categorie": "Auto",
-   "sous_categorie": "Garage automobile",
-   "adherent": false,
-   "description_courte": "",
-   "presentation": "",
-   "fonctionnement": "",
-   "horaires": {},
-   "logo": "",
-   "photo": "",
-   "localisation": {
-    "adresse": "",
-    "complement": ""
-   },
-   "coordonnees": {},
-   "sources": []
-  },
-  {
-   "id": "maison-saint-sa",
-   "type": "commerce",
-   "nom": "Maison Saint-Sa",
-   "categorie": "Boutique",
-   "sous_categorie": "Décoration",
-   "adherent": false,
-   "description_courte": "",
-   "presentation": "",
-   "fonctionnement": "",
-   "horaires": {},
-   "logo": "",
-   "photo": "",
-   "localisation": {
-    "adresse": "",
-    "complement": ""
-   },
-   "coordonnees": {},
-   "sources": []
-  },
-  {
-   "id": "cafe-georges",
-   "type": "commerce",
-   "nom": "Café Georges",
-   "categorie": "Restauration",
-   "sous_categorie": "Bar - Café",
-   "adherent": false,
-   "description_courte": "",
-   "presentation": "",
-   "fonctionnement": "",
-   "horaires": {},
-   "logo": "",
-   "photo": "",
-   "localisation": {
-    "adresse": "",
-    "complement": ""
-   },
-   "coordonnees": {},
-   "sources": []
-  },
-  {
-   "id": "o-shelbys",
-   "type": "commerce",
-   "nom": "O'Shelbys",
-   "categorie": "Restauration",
-   "sous_categorie": "Pub",
-   "adherent": false,
-   "description_courte": "",
-   "presentation": "",
-   "fonctionnement": "",
-   "horaires": {},
-   "logo": "",
-   "photo": "",
-   "localisation": {
-    "adresse": "",
-    "complement": ""
-   },
-   "coordonnees": {},
-   "sources": []
-  },
-  {
-   "id": "kurt",
-   "type": "commerce",
-   "nom": "Kürt",
-   "categorie": "Bien-être",
-   "sous_categorie": "Coiffeur",
-   "adherent": false,
-   "description_courte": "",
-   "presentation": "",
-   "fonctionnement": "",
-   "horaires": {},
-   "logo": "",
-   "photo": "",
-   "localisation": {
-    "adresse": "",
-    "complement": ""
-   },
-   "coordonnees": {},
-   "sources": []
-  },
-  {
-   "id": "feeling-coiffure",
-   "type": "commerce",
-   "nom": "Feeling Coiffure",
-   "categorie": "Bien-être",
-   "sous_categorie": "Coiffeur",
-   "adherent": false,
-   "description_courte": "",
-   "presentation": "",
-   "fonctionnement": "",
-   "horaires": {},
-   "logo": "",
-   "photo": "",
-   "localisation": {
-    "adresse": "",
-    "complement": ""
-   },
-   "coordonnees": {},
-   "sources": []
-  },
-  {
-   "id": "elec-plus-axel-marques",
-   "type": "professionnel",
-   "nom": "Élec-Plus (Axel Marques)",
-   "categorie": "Artisan",
-   "sous_categorie": "Électricien",
-   "adherent": false,
-   "description_courte": "",
-   "presentation": "",
-   "fonctionnement": "",
-   "horaires": {},
-   "logo": "",
-   "photo": "",
-   "localisation": {
-    "adresse": "",
-    "complement": ""
-   },
-   "coordonnees": {},
-   "sources": []
-  },
-  {
-   "id": "construction-et-renovation-r2g",
-   "type": "commerce",
-   "nom": "Construction et Rénovation R2G",
-   "categorie": "Artisan",
-   "sous_categorie": "Rénovation",
-   "adherent": false,
-   "description_courte": "",
-   "presentation": "",
-   "fonctionnement": "",
-   "horaires": {},
-   "logo": "",
-   "photo": "",
-   "localisation": {
-    "adresse": "",
-    "complement": ""
-   },
-   "coordonnees": {},
-   "sources": []
-  },
-  {
-   "id": "les-jardins-de-marc-stref",
-   "type": "professionnel",
-   "nom": "Les Jardins de Marc Stref",
-   "categorie": "Services",
-   "sous_categorie": "Paysagiste",
-   "adherent": false,
-   "description_courte": "",
-   "presentation": "",
-   "fonctionnement": "",
-   "horaires": {},
-   "logo": "",
-   "photo": "",
-   "localisation": {
-    "adresse": "",
-    "complement": ""
-   },
-   "coordonnees": {},
-   "sources": []
-  },
-  {
-   "id": "etude-notariale-barboni",
-   "type": "professionnel",
-   "nom": "Étude notariale Barboni",
-   "categorie": "Services",
-   "sous_categorie": "Notaire",
-   "adherent": false,
-   "description_courte": "",
-   "presentation": "",
-   "fonctionnement": "",
-   "horaires": {},
-   "logo": "",
-   "photo": "",
-   "localisation": {
-    "adresse": "",
-    "complement": ""
-   },
-   "coordonnees": {},
-   "sources": []
-  },
-  {
-   "id": "musiques-a-vent",
-   "type": "commerce",
-   "nom": "Musiques à Vent",
-   "categorie": "Boutique",
-   "sous_categorie": "Instruments de musique",
-   "adherent": false,
-   "description_courte": "",
-   "presentation": "",
-   "fonctionnement": "",
-   "horaires": {},
-   "logo": "",
-   "photo": "",
-   "localisation": {
-    "adresse": "",
-    "complement": ""
-   },
-   "coordonnees": {},
-   "sources": []
-  },
-  {
    "id": "vincian-ails",
    "type": "commerce",
    "nom": "Vincian'Ails",
@@ -971,6 +1051,589 @@
     "complement": ""
    },
    "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "amicale-des-sapeurs-pompiers",
+   "type": "association",
+   "nom": "Amicale des Sapeurs Pompiers",
+   "categorie": "Social",
+   "sous_categorie": "Amicale",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "annee_creation": 2009,
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "Quartier rampelin - rn8\n590 ROUTE De marseille\n13080 Luynes",
+    "complement": ""
+   },
+   "coordonnees": {
+    "telephone": "04 42 60 38 40"
+   },
+   "sources": []
+  },
+  {
+   "id": "archipel-espace-jeunes",
+   "type": "association",
+   "nom": "Archipel - Espace Jeunes",
+   "categorie": "Loisirs",
+   "sous_categorie": "Jeunesse",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "annee_creation": 2015,
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "Espace Julien Col\nParc Jacques Koren Melkonian\nAllée Serge Attard\n13080 Aix-en-Provence",
+    "complement": ""
+   },
+   "coordonnees": {
+    "telephone": "09 66 94 78 09",
+    "email": "luynesjeunes@asso-archipel.com"
+   },
+   "sources": []
+  },
+  {
+   "id": "association-des-combattants-de-luynes",
+   "type": "association",
+   "nom": "Association des combattants de Luynes",
+   "categorie": "Social",
+   "sous_categorie": "Amicale",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "annee_creation": 1969,
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "32 AVENUE DES LIBÉRATEURS\n13080 AIX EN PROVENCE\nFRANCE",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "association-des-parents-d-eleves-de-l-enseignement-public",
+   "type": "association",
+   "nom": "Association des Parents d'Élèves de l'Enseignement Public",
+   "categorie": "Social",
+   "sous_categorie": "Association de parents d'élèves",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "annee_creation": 1993,
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {
+    "email": "peepaix@peep.asso.fr"
+   },
+   "sources": []
+  },
+  {
+   "id": "association-des-parents-d-eleves-de-luynes",
+   "type": "association",
+   "nom": "Association des Parents d'Élèves de Luynes",
+   "categorie": "Social",
+   "sous_categorie": "Association de parents d'élèves",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "annee_creation": 1998,
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "EC MATERNELLE ET ELEMENTAIRE E PEISSO\nEC MATERNELLE ET ELEMENTAIRE E. PEISSO 60 ALLÉE SERGE ATTARD\n13080 AIX EN PROVENCE\nFRANCE",
+    "complement": ""
+   },
+   "coordonnees": {
+    "email": "apelpeisson@gmail.com"
+   },
+   "sources": []
+  },
+  {
+   "id": "association-des-parents-d-eleves-des-etablissements-a-vocation-internationale-de",
+   "type": "association",
+   "nom": "Association des Parents d'Élèves des Établissements à Vocation Internationale de l'Académie de Aix en Provence Marseille",
+   "categorie": "Social",
+   "sous_categorie": "Association de parents d'élèves",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "annee_creation": 2000,
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "LYCÉE GEORGES DUBY\nLYCÉE GEORGES DUBY AVENUE G.DUBY\n13080 AIX EN PROVENCE\nFRANCE",
+    "complement": ""
+   },
+   "coordonnees": {
+    "email": "contact@apelevia.fr"
+   },
+   "sources": []
+  },
+  {
+   "id": "association-pour-le-developpement-et-l-inclusion-des-jeunes-et-des-personnes-en-",
+   "type": "association",
+   "nom": "Association pour le Développement et l'Inclusion des Jeunes et des personnes en situation de Handicap",
+   "categorie": "Social",
+   "sous_categorie": "Inclusion",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "annee_creation": 1983,
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "277 CHEMIN DES FRERES GRIS\n13080 AIX EN PROVENCE\nFRANCE",
+    "complement": ""
+   },
+   "coordonnees": {
+    "telephone": "04 42 60 96 80\n04 42 24 19 60",
+    "email": "adij.siegesocial@gmail.com\nadij.esatdeluynes@laposte.net"
+   },
+   "sources": []
+  },
+  {
+   "id": "ciq-luynois",
+   "type": "association",
+   "nom": "CIQ Luynois",
+   "categorie": "Social",
+   "sous_categorie": "Cadre de vie",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "annee_creation": 1998,
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {
+    "email": "ciqluynois@free.fr"
+   },
+   "sources": []
+  },
+  {
+   "id": "club-subaquatique-luynois",
+   "type": "association",
+   "nom": "Club Subaquatique Luynois",
+   "categorie": "Sport",
+   "sous_categorie": "Natation",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "annee_creation": 1980,
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "13 CHEMIN ROBERT\n13100 AIX EN PROVENCE\nFRANCE",
+    "complement": ""
+   },
+   "coordonnees": {
+    "email": "plongee13@orange.fr\ncsl.luynes13@gmail.com"
+   },
+   "sources": []
+  },
+  {
+   "id": "comite-d-interet-de-quartier-des-chemins-de-malouesse-et-bon-rencontre",
+   "type": "association",
+   "nom": "Comité d'Intérêt de Quartier des chemins de Malouesse et Bon Rencontre",
+   "categorie": "Social",
+   "sous_categorie": "Cadre de vie",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "annee_creation": 2020,
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {
+    "email": "ciqmalouessebonrencontre@gmail.com"
+   },
+   "sources": []
+  },
+  {
+   "id": "festi-luynes",
+   "type": "association",
+   "nom": "Festi'Luynes",
+   "categorie": "Loisirs",
+   "sous_categorie": "Comité des fêtes",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "annee_creation": 2025,
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "3 CHEMIN des Écoles\n13080 Aix-en-Provence",
+    "complement": ""
+   },
+   "coordonnees": {
+    "telephone": "06 51 61 86 98",
+    "email": "festiluynes@gmail.com"
+   },
+   "sources": []
+  },
+  {
+   "id": "gym-volontaire-luynoise",
+   "type": "association",
+   "nom": "Gym Volontaire Luynoise",
+   "categorie": "Sport",
+   "sous_categorie": "Gymnastique",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "annee_creation": 1977,
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "4 RUE DES TULIPIERS\n13080 AIX EN PROVENCE\nFRANCE",
+    "complement": ""
+   },
+   "coordonnees": {
+    "telephone": "06 85 85 32 10",
+    "email": "gvluynes@gmail.com"
+   },
+   "sources": []
+  },
+  {
+   "id": "jeunesse-luynoise-sports-et-loisirs-planet-jeunes",
+   "type": "association",
+   "nom": "Jeunesse Luynoise Sports et Loisirs - Planet' Jeunes",
+   "categorie": "Social",
+   "sous_categorie": "Jeunesse",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "annee_creation": 2003,
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "60 route Départementale 8\n13080 Aix-en-Provence",
+    "complement": ""
+   },
+   "coordonnees": {
+    "telephone": "06 79 09 26 47",
+    "email": "jlsl.planetjeunes@gmail.com"
+   },
+   "sources": []
+  },
+  {
+   "id": "ludotheque-des-petits-bouts-de-luynes",
+   "type": "association",
+   "nom": "Ludothèque des petits bouts de Luynes",
+   "categorie": "Loisirs",
+   "sous_categorie": "Jeunesse",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "annee_creation": 2020,
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "BATIMENT B5\n30 AVENUE ROBERT DAUGEY\n13080 AIX EN PROVENCE\nFRANCE",
+    "complement": ""
+   },
+   "coordonnees": {
+    "email": "ludo.petitsboutsdeluynes@gmail.com"
+   },
+   "sources": []
+  },
+  {
+   "id": "luynes-en-fetes",
+   "type": "association",
+   "nom": "Luynes en Fêtes",
+   "categorie": "Loisirs",
+   "sous_categorie": "Comité des fêtes",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "annee_creation": 2023,
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "Luynes\n9 ALLEES DE LODENA\n13080 AIX EN PROVENCE\nFRANCE",
+    "complement": ""
+   },
+   "coordonnees": {
+    "telephone": "06 70 76 10 26",
+    "email": "comite@luynesenfetes.fr"
+   },
+   "sources": []
+  },
+  {
+   "id": "luynes-loisirs",
+   "type": "association",
+   "nom": "Luynes Loisirs",
+   "categorie": "Loisirs",
+   "sous_categorie": "Club",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "annee_creation": 1995,
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "32 avenue des libérateurs\n13080 AIX EN PROVENCE\nFRANCE",
+    "complement": ""
+   },
+   "coordonnees": {
+    "telephone": "04 42 65 83 77",
+    "email": "luynes.loisirs@orange.fr"
+   },
+   "sources": []
+  },
+  {
+   "id": "luynes-sports",
+   "type": "association",
+   "nom": "Luynes Sports",
+   "categorie": "Sport",
+   "sous_categorie": "Football",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "annee_creation": 1947,
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "1 avenue françois vidal\n13080 luynes\nFRANCE",
+    "complement": ""
+   },
+   "coordonnees": {
+    "telephone": "04 42 24 07 03",
+    "email": "luynes.sports@gmail.com"
+   },
+   "sources": []
+  },
+  {
+   "id": "luynes-village-animation",
+   "type": "association",
+   "nom": "Luynes Village Animation",
+   "categorie": "Loisirs",
+   "sous_categorie": "Comité des fêtes",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "annee_creation": 2025,
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "1er Étage Residence Ystia Bat E Luynes\n50 RUE Georges Duby\n13080 Aix-en-Provence",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "luynes-yoga",
+   "type": "association",
+   "nom": "Luynes Yoga",
+   "categorie": "Sport",
+   "sous_categorie": "Yoga",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "annee_creation": 1975,
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "7 RUE MARIE MAURON\n13080 AIX EN PROVENCE\nFRANCE",
+    "complement": ""
+   },
+   "coordonnees": {
+    "email": "luynesyoga13@gmail.com"
+   },
+   "sources": []
+  },
+  {
+   "id": "luynois-en-action",
+   "type": "association",
+   "nom": "Luynois en Action",
+   "categorie": "Social",
+   "sous_categorie": "Cadre de vie",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "annee_creation": 2021,
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "9 ALLEE de Lodena\nLuynes\n13080 Aix-en-Provence",
+    "complement": ""
+   },
+   "coordonnees": {
+    "telephone": "04 84 83 09 01",
+    "email": "contact@luynoisenaction.fr"
+   },
+   "sources": []
+  },
+  {
+   "id": "musikaluyn",
+   "type": "association",
+   "nom": "Musikaluyn",
+   "categorie": "Culture",
+   "sous_categorie": "Musique",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "annee_creation": 1994,
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "Luynes\n2 SQUARE Abbé Blaise\n13080 AIX EN PROVENCE",
+    "complement": ""
+   },
+   "coordonnees": {
+    "email": "ecolemusikaluyn@gmail.com"
+   },
+   "sources": []
+  },
+  {
+   "id": "rythmn-fit",
+   "type": "association",
+   "nom": "Rythmn' Fit",
+   "categorie": "Sport",
+   "sous_categorie": "Danse",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "annee_creation": 2013,
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "Bât A Résidence Le Patio de Luynes\n75 rue Georges Duby\n13080 LUYNES",
+    "complement": ""
+   },
+   "coordonnees": {
+    "telephone": "06 28 06 36 88",
+    "email": "rythmnfit@gmail.com"
+   },
+   "sources": []
+  },
+  {
+   "id": "starfit",
+   "type": "association",
+   "nom": "Starfit",
+   "categorie": "Sport",
+   "sous_categorie": "Danse",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "annee_creation": 2014,
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "Quartier Turin\n35 ROUTE de Bouc Bel Air\n13080 Aix-en-Provence",
+    "complement": ""
+   },
+   "coordonnees": {
+    "telephone": "06 13 01 51 38",
+    "email": "mariestarfitness1@hotmail.fr"
+   },
+   "sources": []
+  },
+  {
+   "id": "union-cycliste-de-luynes",
+   "type": "association",
+   "nom": "Union Cycliste de Luynes",
+   "categorie": "Sport",
+   "sous_categorie": "Cyclisme",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "annee_creation": 1977,
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "Luynes\n9 ALLÉE DE LODENA\n13080 AIX-EN-PROVENCE\nFRANCE",
+    "complement": ""
+   },
+   "coordonnees": {
+    "telephone": "06 09 61 41 89",
+    "email": "contact@ucluynes.fr"
+   },
+   "sources": []
+  },
+  {
+   "id": "vespa-club-d-aix-en-provence",
+   "type": "association",
+   "nom": "Vespa Club d'Aix-en-Provence",
+   "categorie": "Loisirs",
+   "sous_categorie": "Club",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "annee_creation": 1953,
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "30 RUE MONIQUE LAVISON\n13080 AIX-EN-PROVENCE\nFRANCE",
+    "complement": ""
+   },
+   "coordonnees": {
+    "email": "vespaclubaix@gmail.com"
+   },
    "sources": []
   }
  ]
