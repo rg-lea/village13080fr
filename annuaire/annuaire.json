@@ -1209,8 +1209,8 @@
     "complement": ""
    },
    "coordonnees": {
-    "telephone": "04 42 60 96 80\n04 42 24 19 60",
-    "email": "adij.siegesocial@gmail.com\nadij.esatdeluynes@laposte.net"
+    "telephone": "04 42 60 96 80",
+    "email": "adij.esatdeluynes@laposte.net"
    },
    "sources": []
   },
@@ -1255,9 +1255,7 @@
     "adresse": "13 CHEMIN ROBERT\n13100 AIX EN PROVENCE\nFRANCE",
     "complement": ""
    },
-   "coordonnees": {
-    "email": "plongee13@orange.fr\ncsl.luynes13@gmail.com"
-   },
+   "coordonnees": {},
    "sources": []
   },
   {
