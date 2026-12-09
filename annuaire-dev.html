@@ -484,20 +484,20 @@
     }).join('');
     majCategories();
     var r = filtrer(false);
-    $('count').textContent = r.length ? r.length + (r.length > 1 ? ' adresses trouvées' : ' adresse trouvée') : 'Aucune adresse trouvée';
+    $('count').textContent = r.length ? r.length + (r.length > 1 ? ' résultats' : ' résultat') : 'Aucun résultat';
     $('reset').hidden = !(f.q || f.type || f.cat || f.ouvert);
     grid.removeAttribute('aria-busy');
     majURL();
     if (!r.length){
-      grid.innerHTML = '<div class="empty__box"><b>Aucune adresse ne correspond</b><p>' + (f.ouvert ? 'Peu d\'adresses sont ouvertes à cette heure-ci. ' : '') + 'Essayez un autre mot ou retirez un filtre. Une adresse manque à l\'annuaire ? Signalez-la à l\'équipe.</p>'
-        + '<button type="button" class="btn btn--line" data-reset>Effacer les filtres</button><a class="btn btn--primary" href="' + FORM_URL + '" target="_blank" rel="noopener">Proposer une adresse</a></div>';
+      grid.innerHTML = '<div class="empty__box"><b>Aucun résultat</b><p>' + (f.ouvert ? 'Peu de structures sont ouvertes à cette heure-ci. ' : '') + 'Essayez un autre mot ou retirez un filtre. Il manque quelqu\'un dans l\'annuaire ? Signalez-le à l\'équipe.</p>'
+        + '<button type="button" class="btn btn--line" data-reset>Effacer les filtres</button><a class="btn btn--primary" href="' + FORM_URL + '" target="_blank" rel="noopener">Proposer une fiche</a></div>';
       return;
     }
     var g = {}, o = [];
     r.forEach(function(s){ var k = s.categorie || 'Autres'; if (!g[k]){ g[k] = []; o.push(k); } g[k].push(s); });
     o.sort(function(a, b){ return a.localeCompare(b, 'fr'); });
     grid.innerHTML = o.map(function(k){
-      return '<section class="group" aria-label="' + esc(k) + '"><h2 class="group__title">' + esc(k) + '<span>' + g[k].length + (g[k].length > 1 ? ' adresses' : ' adresse') + '</span></h2><div class="grid">' + g[k].map(carte).join('') + '</div></section>';
+      return '<section class="group" aria-label="' + esc(k) + '"><h2 class="group__title">' + esc(k) + '<span>' + g[k].length + (g[k].length > 1 ? ' résultats' : ' résultat') + '</span></h2><div class="grid">' + g[k].map(carte).join('') + '</div></section>';
     }).join('');
   }
 
