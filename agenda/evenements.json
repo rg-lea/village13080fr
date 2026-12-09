@@ -55,5 +55,33 @@
   "mis_a_jour": ""
  },
  "_attention": "Fichier rempli automatiquement depuis le classeur Excel (onglet Agenda) : toute modification faite ici sera remplacée.",
- "evenements": []
+ "evenements": [
+  {
+   "id": "test-affichage-2026-12-10",
+   "publie": true,
+   "titre": "Test affichage",
+   "description_courte": "Description courte",
+   "description_longue": "Description longue",
+   "debut": "2026-12-10T12:00",
+   "fin": "2026-12-10T14:00",
+   "autres_dates": [],
+   "statut": "",
+   "lieu": "Salle Ughetti",
+   "adresse": "Allée Serge Attard Luynes 13080 Aix-en-Provence",
+   "latitude": 43.48228573414929,
+   "longitude": 5.418668116584289,
+   "theme": "fetes",
+   "categorie": "",
+   "gratuit": true,
+   "tarif": "",
+   "organisateur": "",
+   "site_web": "https://13080.fr",
+   "reservation": "https://events.13080.fr",
+   "telephone": "04 84 83 09 01",
+   "email": "ciq@13080.fr",
+   "image": "",
+   "credit_image": "",
+   "mis_a_jour": "2026-12-09"
+  }
+ ]
 }
