@@ -5,8 +5,8 @@
    "id": "aapf-pompes-funebres",
    "type": "commerce",
    "nom": "AAPF - Pompes funèbres",
-   "categorie": "",
-   "sous_categorie": "",
+   "categorie": "Services",
+   "sous_categorie": "Pompes funèbres",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
@@ -26,7 +26,7 @@
    "type": "commerce",
    "nom": "AdmiCours",
    "categorie": "Éducation",
-   "sous_categorie": "",
+   "sous_categorie": "Soutien scolaire",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
@@ -46,7 +46,7 @@
    "type": "commerce",
    "nom": "Agence Ghibaudo Immobilier",
    "categorie": "Immobilier",
-   "sous_categorie": "",
+   "sous_categorie": "Agence immobilière",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
@@ -66,7 +66,7 @@
    "type": "commerce",
    "nom": "Agence Immobilière Alexandre Petrucci",
    "categorie": "Immobilier",
-   "sous_categorie": "",
+   "sous_categorie": "Agence immobilière",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
@@ -87,7 +87,7 @@
    "nom": "Aprium Pharmacie des Écoles Luynes",
    "categorie": "Santé",
    "sous_categorie": "Pharmacie",
-   "adherent": false,
+   "adherent": true,
    "description_courte": "",
    "presentation": "",
    "fonctionnement": "",
@@ -102,16 +102,14 @@
     "telephone": "04 42 24 06 52",
     "site_web": "https://ecoles-luynes.aprium-pharmacie.fr/"
    },
-   "sources": [
-    "https://ecoles-luynes.aprium-pharmacie.fr/mapharmacie"
-   ]
+   "sources": []
   },
   {
    "id": "bernard-hostalery",
    "type": "professionnel",
    "nom": "Bernard Hostalery",
    "categorie": "Artisan",
-   "sous_categorie": "",
+   "sous_categorie": "Ébéniste",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
@@ -144,9 +142,7 @@
     "complement": ""
    },
    "coordonnees": {},
-   "sources": [
-    "https://www.cylex-locale.fr/entreprises/boucherie-au-petit-luynois-13527775.html"
-   ]
+   "sources": []
   },
   {
    "id": "ciabaud-immobilier",
@@ -253,7 +249,7 @@
    "type": "commerce",
    "nom": "L'Atelier Antik",
    "categorie": "Alimentation",
-   "sous_categorie": "Boulangerie",
+   "sous_categorie": "Boulangerie-pâtisserie",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
@@ -269,16 +265,14 @@
     "telephone": "04 12 20 32 64",
     "site_web": "https://atelierantik.com"
    },
-   "sources": [
-    "https://www.pagesjaunes.fr/pros/65394785"
-   ]
+   "sources": []
   },
   {
    "id": "commerce-005",
    "type": "commerce",
    "nom": "Le Comptoir des Amis",
    "categorie": "Restauration",
-   "sous_categorie": "",
+   "sous_categorie": "Cuisine traditionnelle",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
@@ -294,16 +288,14 @@
     "telephone": "04 42 99 82 76",
     "site_web": "https://www.comptoirdesamis.fr"
    },
-   "sources": [
-    "https://www.comptoirdesamis.fr/"
-   ]
+   "sources": []
   },
   {
    "id": "commerce-006",
    "type": "commerce",
    "nom": "Les Halles du Goût",
    "categorie": "Alimentation",
-   "sous_categorie": "Primeur - Épicier",
+   "sous_categorie": "Primeur",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
@@ -316,16 +308,14 @@
     "complement": ""
    },
    "coordonnees": {},
-   "sources": [
-    "https://www.pagesjaunes.fr/annuaire/avenue-robert-daugey-luynes-aix-en-provence-13/-"
-   ]
+   "sources": []
   },
   {
    "id": "long-bun",
    "type": "commerce",
    "nom": "Long Bún",
    "categorie": "Restauration",
-   "sous_categorie": "Vietnamien",
+   "sous_categorie": "Cuisine vietnamienne",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
@@ -345,7 +335,7 @@
    "type": "commerce",
    "nom": "L'Orge",
    "categorie": "Alimentation",
-   "sous_categorie": "Boulangerie",
+   "sous_categorie": "Boulangerie-pâtisserie",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
@@ -404,7 +394,7 @@
    "id": "commerce-007",
    "type": "commerce",
    "nom": "Luynes Télévision Ménager",
-   "categorie": "Commerce",
+   "categorie": "Boutique",
    "sous_categorie": "Électroménager",
    "adherent": false,
    "description_courte": "",
@@ -418,9 +408,7 @@
     "complement": ""
    },
    "coordonnees": {},
-   "sources": [
-    "https://www.horaires-commerces.fr/13,bouches-du-rhone/luynes"
-   ]
+   "sources": []
   },
   {
    "id": "luynes-viande",
@@ -447,7 +435,7 @@
    "type": "commerce",
    "nom": "Maison Barone",
    "categorie": "Alimentation",
-   "sous_categorie": "Boulangerie - Patisserie - Chocolatier",
+   "sous_categorie": "Boulangerie-pâtisserie",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
@@ -466,8 +454,8 @@
    "id": "maison-de-la-presse",
    "type": "commerce",
    "nom": "Maison de la Presse",
-   "categorie": "",
-   "sous_categorie": "",
+   "categorie": "Boutique",
+   "sous_categorie": "Presse - Librairie",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
@@ -486,8 +474,8 @@
    "id": "mon-p-tit-colibri",
    "type": "commerce",
    "nom": "Mon P'tit Colibri",
-   "categorie": "",
-   "sous_categorie": "",
+   "categorie": "Boutique",
+   "sous_categorie": "Épicerie bio",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
@@ -508,7 +496,7 @@
    "nom": "Myproject-immo",
    "categorie": "Immobilier",
    "sous_categorie": "Agence immobilière",
-   "adherent": false,
+   "adherent": true,
    "description_courte": "",
    "presentation": "",
    "fonctionnement": "",
@@ -520,9 +508,7 @@
     "complement": ""
    },
    "coordonnees": {},
-   "sources": [
-    "https://www.horaires-commerces.fr/13,bouches-du-rhone/luynes"
-   ]
+   "sources": []
   },
   {
    "id": "commerce-009",
@@ -544,36 +530,14 @@
    "coordonnees": {
     "telephone": "04 42 24 11 75"
    },
-   "sources": [
-    "https://www.pagesjaunes.fr/annuaire/avenue-robert-daugey-luynes-aix-en-provence-13/-"
-   ]
-  },
-  {
-   "id": "pharmacie-saint-jean",
-   "type": "commerce",
-   "nom": "Pharmacie Saint Jean",
-   "categorie": "",
-   "sous_categorie": "",
-   "adherent": false,
-   "description_courte": "",
-   "presentation": "",
-   "fonctionnement": "",
-   "horaires": {},
-   "logo": "",
-   "photo": "",
-   "localisation": {
-    "adresse": "",
-    "complement": ""
-   },
-   "coordonnees": {},
    "sources": []
   },
   {
    "id": "point-p",
    "type": "commerce",
    "nom": "Point P",
-   "categorie": "",
-   "sous_categorie": "",
+   "categorie": "Boutique",
+   "sous_categorie": "Travaux - Bricolage",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
@@ -592,8 +556,8 @@
    "id": "pompes-funebres-et-marbrerie-du-pays-aixois",
    "type": "commerce",
    "nom": "Pompes Funèbres et Marbrerie du Pays Aixois",
-   "categorie": "",
-   "sous_categorie": "",
+   "categorie": "Services",
+   "sous_categorie": "Pompes funèbres",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
@@ -612,8 +576,8 @@
    "id": "retouches-et-creations",
    "type": "commerce",
    "nom": "Retouches et Créations",
-   "categorie": "",
-   "sous_categorie": "",
+   "categorie": "Boutique",
+   "sous_categorie": "Couture et retouches",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
@@ -630,10 +594,10 @@
   },
   {
    "id": "santons-jouve",
-   "type": "professionnel",
+   "type": "commerce",
    "nom": "Santons Jouve",
-   "categorie": "",
-   "sous_categorie": "",
+   "categorie": "Artisan",
+   "sous_categorie": "Santons",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
@@ -652,8 +616,8 @@
    "id": "spar",
    "type": "commerce",
    "nom": "SPAR",
-   "categorie": "",
-   "sous_categorie": "",
+   "categorie": "Alimentation",
+   "sous_categorie": "Supérette",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
@@ -672,9 +636,9 @@
    "id": "studio-avenue",
    "type": "commerce",
    "nom": "Studio Avenue",
-   "categorie": "",
-   "sous_categorie": "",
-   "adherent": false,
+   "categorie": "Bien-être",
+   "sous_categorie": "Coiffeur",
+   "adherent": true,
    "description_courte": "",
    "presentation": "",
    "fonctionnement": "",
@@ -692,8 +656,8 @@
    "id": "sushi-kope",
    "type": "commerce",
    "nom": "Sushi KoPe",
-   "categorie": "",
-   "sous_categorie": "",
+   "categorie": "Restauration",
+   "sous_categorie": "Cuisine japonaise",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
@@ -712,8 +676,8 @@
    "id": "tra-vinh",
    "type": "commerce",
    "nom": "Tra Vinh",
-   "categorie": "",
-   "sous_categorie": "",
+   "categorie": "Restauration",
+   "sous_categorie": "Cuisine vietnamienne",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
@@ -732,8 +696,269 @@
    "id": "un-air-de-guinguette",
    "type": "commerce",
    "nom": "Un Air de Guinguette",
-   "categorie": "",
-   "sous_categorie": "",
+   "categorie": "Restauration",
+   "sous_categorie": "Pizzeria",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "encimera",
+   "type": "commerce",
+   "nom": "Encimera",
+   "categorie": "Restauration",
+   "sous_categorie": "Cuisine traditionnelle",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "annee_creation": 2026,
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "garage-mavel",
+   "type": "commerce",
+   "nom": "Garage Mavel",
+   "categorie": "Auto",
+   "sous_categorie": "Garage automobile",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "maison-saint-sa",
+   "type": "commerce",
+   "nom": "Maison Saint-Sa",
+   "categorie": "Boutique",
+   "sous_categorie": "Décoration",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "cafe-georges",
+   "type": "commerce",
+   "nom": "Café Georges",
+   "categorie": "Restauration",
+   "sous_categorie": "Bar - Café",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "o-shelbys",
+   "type": "commerce",
+   "nom": "O'Shelbys",
+   "categorie": "Restauration",
+   "sous_categorie": "Pub",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "kurt",
+   "type": "commerce",
+   "nom": "Kürt",
+   "categorie": "Bien-être",
+   "sous_categorie": "Coiffeur",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "feeling-coiffure",
+   "type": "commerce",
+   "nom": "Feeling Coiffure",
+   "categorie": "Bien-être",
+   "sous_categorie": "Coiffeur",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "elec-plus-axel-marques",
+   "type": "professionnel",
+   "nom": "Élec-Plus (Axel Marques)",
+   "categorie": "Artisan",
+   "sous_categorie": "Électricien",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "construction-et-renovation-r2g",
+   "type": "commerce",
+   "nom": "Construction et Rénovation R2G",
+   "categorie": "Artisan",
+   "sous_categorie": "Rénovation",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "les-jardins-de-marc-stref",
+   "type": "professionnel",
+   "nom": "Les Jardins de Marc Stref",
+   "categorie": "Services",
+   "sous_categorie": "Paysagiste",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "etude-notariale-barboni",
+   "type": "professionnel",
+   "nom": "Étude notariale Barboni",
+   "categorie": "Services",
+   "sous_categorie": "Notaire",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "musiques-a-vent",
+   "type": "commerce",
+   "nom": "Musiques à Vent",
+   "categorie": "Boutique",
+   "sous_categorie": "Instruments de musique",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": []
+  },
+  {
+   "id": "vincian-ails",
+   "type": "commerce",
+   "nom": "Vincian'Ails",
+   "categorie": "Boutique",
+   "sous_categorie": "Salon de manucure",
    "adherent": false,
    "description_courte": "",
    "presentation": "",
