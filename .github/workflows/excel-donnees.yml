@@ -12,6 +12,8 @@ on:
     - cron: "5 8,9,17,18 * * *"
     # 14h30, heure de Paris (12h30 UTC en été, 13h30 UTC en hiver)
     - cron: "30 12,13 * * *"
+    # TEST du 9 décembre : 16h10, heure de Paris (15h10 UTC)
+    - cron: "10 15 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -36,7 +38,7 @@ jobs:
         run: |
           H=$(TZ=Europe/Paris date +%H)
           echo "Heure de Paris : $H h"
-          if [ "${{ github.event_name }}" != "schedule" ] || [ "$H" = "10" ] || [ "$H" = "14" ] || [ "$H" = "19" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "Pas l'heure prévue (10h, 14h30 ou 19h) : rien à faire."; fi
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$H" = "10" ] || [ "$H" = "14" ] || [ "$H" = "16" ] || [ "$H" = "19" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "Pas l'heure prévue (10h, 14h30 ou 19h) : rien à faire."; fi
       - uses: actions/checkout@v4
         if: steps.heure.outputs.go == '1'
       - name: Outils
