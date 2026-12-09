@@ -458,6 +458,45 @@ function toEvent(o){
   hay:norm([title,cat,shortD,longD,place].join(' '))};
 }
 
+/* ---------- événements complémentaires (agenda/evenements.json) ----------
+   Ajoutés à la main pour compléter Apidae : même présentation que les fiches DATAtourisme.
+   Voir la rubrique « _mode_emploi » en tête du fichier. */
+var LOCAL_URL='agenda/evenements.json';
+var STATUTS={'annulé':['Annulé','EventCancelled'],'annule':['Annulé','EventCancelled'],'reporté':['Reporté','EventPostponed'],'reporte':['Reporté','EventPostponed'],'complet':['Complet','']};
+function toLocal(o){
+ if(!o||typeof o!=='object'||o.publie===false)return null;
+ var title=txt(o.titre);if(!title)return null;
+ var periods=[];
+ [{debut:o.debut,fin:o.fin}].concat(arr(o.autres_dates)).forEach(function(d){
+  if(!d)return;var db=txt(d.debut),fn=txt(d.fin);var s=parseDay(db),e=parseDay(fn)||s;if(!s)return;if(e<s)e=s;
+  periods.push({s:s,e:e,st:parseTime(db.slice(10)),et:parseTime(fn.slice(10))})});
+ if(!periods.length)return null;
+ periods.sort(function(a,b){return a.s-b.s||(a.st<b.st?-1:1)});
+ var lat=parseFloat(txt(o.latitude)),lon=parseFloat(txt(o.longitude));
+ var dist=(isNaN(lat)||isNaN(lon))?null:km(CENTER.lat,CENTER.lon,lat,lon);
+ var th=txt(o.theme),themes=THEMES.some(function(x){return x[0]===th})?[th]:[];
+ var cat=txt(o.categorie)||(themes.length?THEMES.filter(function(x){return x[0]===th})[0][1]:'');
+ var img=safeUrl(o.image),credit=txt(o.credit_image);
+ var place=[txt(o.lieu),txt(o.adresse)].filter(Boolean).join(', ');
+ var st=STATUTS[norm(txt(o.statut))]||null;
+ var shortD=txt(o.description_courte),longD=txt(o.description_longue);
+ return{id:'local:'+(txt(o.id)||slugify(title)+ymd(periods[0].s)),uri:'',title:title,cat:cat,lat:lat,lon:lon,dist:dist,place:place,addr:txt(o.adresse),city:'',
+  periods:periods,shortD:shortD,longD:longD,img:img,credit:credit,imgs:img?[{u:img,c:credit}]:[],slug:slugify(title),themes:themes,
+  free:o.gratuit===true,book:safeUrl(o.reservation),web:safeUrl(o.site_web),tel:txt(o.telephone),mail:/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(txt(o.email))?txt(o.email):'',
+  by:txt(o.organisateur),upd:parseDay(o.mis_a_jour),price:txt(o.tarif),statut:st,local:true,
+  hay:norm([title,cat,shortD,longD,place,txt(o.organisateur)].join(' '))};
+}
+state.apidae=[];state.local=[];state.localReady=false;
+function mergeEvents(){state.events=state.apidae.concat(state.local)}
+function loadLocal(){
+ fetch(LOCAL_URL+'?t='+Math.floor(Date.now()/300000),{cache:'no-cache'})
+ .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+ .then(function(j){var l=[];arr(j&&j.evenements).forEach(function(o){try{var e=toLocal(o);if(e)l.push(e)}catch(x){L('Événement complémentaire ignoré : '+x.message)}});
+  state.local=l;L(l.length+' événement(s) complémentaire(s) lu(s) dans '+LOCAL_URL)})
+ .catch(function(e){L('✗ '+LOCAL_URL+' : '+e.message)})
+ .then(function(){state.localReady=true;mergeEvents();render()});
+}
+
 /* ---------- récupération des données ---------- */
 function timeoutFetch(url,opt,ms){var c=window.AbortController?new AbortController():null;var t=setTimeout(function(){c&&c.abort()},ms||15000);
  opt=opt||{};if(c)opt.signal=c.signal;return fetch(url,opt).finally(function(){clearTimeout(t)})}
@@ -502,7 +541,7 @@ function load(force){
 /* Rendez-vous réguliers : marchés de la zone dont la fiche Apidae n'a plus de date à venir
    (fiche non mise à jour). Affichés à part, avec la date de dernière mise à jour. */
 state.regulars=[];
-function isRegular(e){return e.themes.indexOf('marches')>=0&&!futureOf(e).length}
+function isRegular(e){return!e.local&&e.themes.indexOf('marches')>=0&&!futureOf(e).length}
 function loadRegulars(){
  if(!DT_API_KEY)return;var ck='agenda13080:reguliers:v1',today=ymd(new Date());
  function use(raw){var l=[],seen={};raw.forEach(function(o){var e=null;try{e=toEvent(o)}catch(x){}
@@ -534,7 +573,7 @@ function regBlock(){var r=visibleRegulars();if(!r.length)return'';
 function apply(raw,src,when){
  var map={};raw.forEach(function(o){var e=null;try{e=toEvent(o)}catch(x){L('Fiche ignorée : '+x.message)}
   if(e&&e.dist!=null&&e.dist<=MAX_KM+.5&&!map[e.id])map[e.id]=e});
- state.events=Object.keys(map).map(function(k){return map[k]});state.source=src;state.loadedAt=when;
+ state.apidae=Object.keys(map).map(function(k){return map[k]});mergeEvents();state.source=src;state.loadedAt=when;
  L(state.events.length+' événements retenus dans un rayon de '+MAX_KM+' km');render();
 }
 
@@ -576,8 +615,10 @@ function card(v,i){var e=v.e,p=v.p,h='';
  h+='<div><div class="ev__tags">';
  if(v.ongoing)h+='<span class="tag tag--now">En cours</span>';
  if(e.cat)h+='<span class="tag">'+esc(e.cat)+'</span>';
+ if(e.statut)h+='<span class="tag tag--now">'+esc(e.statut[0])+'</span>';
  if(e.free)h+='<span class="tag">Gratuit</span>';
- h+='<span class="tag">'+distText(e)+'</span></div>';
+ if(e.dist!=null)h+='<span class="tag">'+distText(e)+'</span>';
+ h+='</div>';
  h+='<h2><a class="ev__link" href="'+esc(href(e))+'">'+esc(e.title)+'</a></h2>';
  h+='<p class="ev__when">'+esc(whenText(p))+(v.fut.length>1?' · +'+(v.fut.length-1)+(v.fut.length>2?' autres dates':' autre date'):'')+'</p>';
  if(e.place)h+='<p class="ev__where">'+esc(e.place)+'</p>';
@@ -649,7 +690,7 @@ function parisOffset(d){try{var z=new Intl.DateTimeFormat('en-US',{timeZone:'Eur
 function isoAt(d,t){return t?ymd(d)+'T'+t+':00'+parisOffset(d):ymd(d)}
 function eventLD(e,p){var url='https://village.13080.fr/agenda?e='+encodeURIComponent(e.slug);
  var o={'@context':'https://schema.org','@type':'Event',name:e.title,url:url,startDate:isoAt(p.s,p.st),endDate:isoAt(p.e,p.et||(+p.e===+p.s?'':'')),
-  eventStatus:'https://schema.org/EventScheduled',eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',
+  eventStatus:'https://schema.org/'+(e.statut&&e.statut[1]||'EventScheduled'),eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',
   location:{'@type':'Place',name:(e.place.split(',')[0]||e.city||'Luynes'),address:{'@type':'PostalAddress',streetAddress:e.place,addressLocality:e.city||'Aix-en-Provence',postalCode:(/\b\d{5}\b/.exec(e.place)||['13080'])[0],addressRegion:'Provence-Alpes-Côte d’Azur',addressCountry:'FR'}}};
  if(!o.endDate||o.endDate===o.startDate||(+p.e===+p.s&&!p.et))delete o.endDate;
  if(!isNaN(e.lat))o.location.geo={'@type':'GeoCoordinates',latitude:e.lat,longitude:e.lon};
@@ -725,7 +766,7 @@ function renderDetail(){
  if(!e){
   if(!searched&&(state.events.length||state.error)){box.innerHTML='<div class="skel" style="height:420px"></div>';
    searchDetail().then(function(x){detailEvent=x;renderDetail()});return}
-  if(!searched)return;
+  if(!searched||!state.localReady)return;
   document.title='Événement introuvable - Le village de Luynes (13) | village.13080.fr';
   box.innerHTML='<section class="card empty"><h2>Cet événement n’est plus au programme</h2><p>Il est peut-être terminé, ou a été retiré par son organisateur.</p><a class="btn btn--gold" href="agenda">Voir tout l’agenda</a></section>';return}
  detailEvent=e;
@@ -743,7 +784,7 @@ function renderDetail(){
  // texte
  h+='<div><div class="ev__tags">';
  if(reg)h+='<span class="tag">Rendez-vous régulier</span>';else if(done)h+='<span class="tag">Terminé</span>';else if(p.s<day0(new Date()))h+='<span class="tag tag--now">En cours</span>';
- if(e.cat)h+='<span class="tag">'+esc(e.cat)+'</span>';if(e.free)h+='<span class="tag">Gratuit</span>';if(e.dist!=null)h+='<span class="tag">'+distText(e)+' du centre de Luynes</span>';
+ if(e.statut)h+='<span class="tag tag--now">'+esc(e.statut[0])+'</span>';if(e.cat)h+='<span class="tag">'+esc(e.cat)+'</span>';if(e.free)h+='<span class="tag">Gratuit</span>';if(e.dist!=null)h+='<span class="tag">'+distText(e)+' du centre de Luynes</span>';
  h+='</div><h1>'+esc(e.title)+'</h1>';
  if(e.shortD&&e.longD&&e.longD!==e.shortD)h+='<p class="det__lead">'+esc(e.shortD)+'</p>';
  if(reg)h+='<div class="det__box"><h2>Jours et horaires</h2><p class="det__when ev__stale" style="margin:0">'+esc(staleText(e))+'</p><p style="margin:6px 0 0">Cette fiche officielle n’est plus tenue à jour : les jours et horaires indiqués dans la description peuvent avoir changé. Renseignez-vous avant de vous déplacer.</p>';
@@ -754,6 +795,7 @@ function renderDetail(){
  h+='<div class="det__acts">';
  if(e.book)h+='<a class="btn btn--gold" href="'+esc(e.book)+'" target="_blank" rel="noopener">Réserver</a>';
  if(e.web)h+='<a class="btn" href="'+esc(e.web)+'" target="_blank" rel="noopener">Site de l’organisateur</a>';
+ if(e.mail)h+='<a class="btn" href="mailto:'+esc(e.mail)+'">'+esc(e.mail)+'</a>';
  if(e.tel)h+='<a class="btn" href="tel:'+esc(e.tel.replace(/[^\d+]/g,''))+'">'+esc(e.tel)+'</a>';
  if(!done)h+='<button type="button" class="btn" data-ics-detail>Ajouter à mon agenda</button>';
  h+=favButton(e,true);
@@ -762,13 +804,14 @@ function renderDetail(){
   if(!isNaN(e.lat)&&!isNaN(e.lon)){var dx=.006,dy=.0035;
    h+='<iframe class="det__map" title="Plan d’accès" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox='+(e.lon-dx)+','+(e.lat-dy)+','+(e.lon+dx)+','+(e.lat+dy)+'&amp;layer=mapnik&amp;marker='+e.lat+','+e.lon+'"></iframe>';
    h+='<p style="margin:8px 0 0"><a class="btn btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination='+e.lat+','+e.lon+'" target="_blank" rel="noopener">Itinéraire</a></p>'}
+  else if(e.addr)h+='<p style="margin:8px 0 0"><a class="btn btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination='+encodeURIComponent(e.addr)+'" target="_blank" rel="noopener">Itinéraire</a></p>';
   h+='</div>'}
  if(!done||reg)h+='<div class="det__box" id="bus" hidden></div>';
  var body=e.longD||e.shortD;if(body)h+='<div class="det__body">'+esc(body)+'</div>';
  h+=shareBox(e,p,done);
  if(e.price)h+='<div class="det__box"><h2>Tarifs</h2><p style="margin:0">'+esc(e.price)+'</p></div>';
  var src=[];if(e.by)src.push('Publié par <strong>'+esc(e.by)+'</strong>');if(e.upd)src.push('mis à jour le '+e.upd.toLocaleDateString('fr-FR'));
- h+='<p class="det__src">'+src.join(' · ')+(src.length?'<br>':'')+'Données : DATAtourisme / Apidae (Licence Ouverte 2.0). Vérifiez les informations auprès de l’organisateur avant de vous déplacer. <a href="https://ciq.13080.fr/contact">Signaler une erreur</a></p>';
+ h+='<p class="det__src">'+src.join(' · ')+(src.length?'<br>':'')+(e.local?'':'Données : DATAtourisme / Apidae (Licence Ouverte 2.0). ')+'Vérifiez les informations auprès de l’organisateur avant de vous déplacer. <a href="https://ciq.13080.fr/contact">Signaler une erreur</a></p>';
  h+='</div></article>';
  box.innerHTML=h;
  if(!done){loadWeather(e,p);loadBus(e)}else if(reg)loadBus(e);
@@ -921,6 +964,6 @@ var st2;$('q').addEventListener('input',function(){clearTimeout(st2);st2=setTime
 
 /* ---------- démarrage ---------- */
 if(DETAIL){$('detail').hidden=false;document.querySelector('.hero').hidden=true;document.querySelector('.app').hidden=true;$('a-propos').hidden=true}
-fromURL();render();load(false);
+fromURL();render();loadLocal();load(false);
 })();
 </script></body></html>

@@ -383,7 +383,7 @@
 
 <script>
 (function(){
-  var DATA_URL = '../annuaire-dev.json';
+  var DATA_URL = '/annuaire/annuaire.json';
   var TYPES = {commerce:'Commerce', professionnel:'Professionnel', association:'Association'};
   var LIBELLES = {commerce:'commerces', professionnel:'professionnels', association:'associations'};
   var DATA = [];
@@ -548,7 +548,7 @@
       .then(function(j){
         DATA = Array.isArray(j.structures) ? j.structures : [];
         var h = new Date().toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'});
-        $('maj').textContent = 'Données lues à ' + h + ' dans le fichier annuaire-dev.json.';
+        $('maj').textContent = 'Données lues à ' + h + ' dans le fichier annuaire/annuaire.json.';
         tout();
       })
       .catch(function(){

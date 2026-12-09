@@ -1084,9 +1084,31 @@
 
   // Titres de tous les événements à venir à Luynes, transmis à la section « Infos de la Ville » pour éviter les doublons
   function agendaPret(titres) { window.agendaLuynes = titres; try { document.dispatchEvent(new CustomEvent('agenda:pret')); } catch (e) {} }
-  function pick(raw) {
+  // Événements complémentaires ajoutés à la main (agenda/evenements.json), en plus d'Apidae
+  var LOCAL = fetch('/agenda/evenements.json?t=' + Math.floor(Date.now() / 300000), { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (j) { return arr(j && j.evenements); }).catch(function () { return []; });
+  function pickLocal(l, today, out) {
+    l.forEach(function (o) {
+      if (!o || o.publie === false) return;
+      var title = txt(o.titre); if (!title) return;
+      var lat = parseFloat(txt(o.latitude)), lon = parseFloat(txt(o.longitude));
+      if (!isNaN(lat) && !isNaN(lon) && km(CENTER.lat, CENTER.lon, lat, lon) > SHOW_KM) return;
+      var best = null;
+      [{ debut: o.debut, fin: o.fin }].concat(arr(o.autres_dates)).forEach(function (d) {
+        if (!d) return; var s = day(d.debut), e = day(d.fin) || s; if (!s) return; if (e < s) e = s; if (e < today) return;
+        var key = s < today ? today : s;
+        if (!best || key < best.key) best = { key: key, s: s, e: e, st: hm(txt(d.debut).slice(10)), ongoing: s < today };
+      });
+      if (!best) return;
+      var img = txt(o.image); if (!/^https?:\/\//.test(img)) img = '';
+      out.push({ id: 'local:' + (txt(o.id) || title), title: title, p: best, img: img, place: txt(o.lieu) || txt(o.adresse) });
+    });
+  }
+  function pick(raw, local) {
     var today = new Date(); today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
     var out = [], seen = {};
+    pickLocal(local || [], today, out);
     raw.forEach(function (o) {
       var title = txt(o.label); if (!title) return;
       var loc = arr(o.isLocatedAt)[0] || {}, geo = arr(loc.geo)[0] || {};
@@ -1183,14 +1205,16 @@
   var today = ymd(new Date());
   try {
     var c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-    if (c && c.day === today && Date.now() - c.t < CACHE_MIN * 60000 && c.raw) { render(pick(c.raw)); return; }
+    if (c && c.day === today && Date.now() - c.t < CACHE_MIN * 60000 && c.raw) { LOCAL.then(function (l) { render(pick(c.raw, l)); }); return; }
   } catch (e) {}
   fetchAll(today).then(function (raw) {
     try { localStorage.setItem(CACHE_KEY, JSON.stringify({ day: today, t: Date.now(), src: 'API DATAtourisme', raw: raw })); } catch (e) {}
-    render(pick(raw));
+    return LOCAL.then(function (l) { render(pick(raw, l)); });
   }).catch(function () {
-    agendaPret([]);
-    showStatus('Les événements ne peuvent pas être chargés pour le moment. Retrouvez-les dans l’agenda du village.');
+    return LOCAL.then(function (l) {
+      var r = pick([], l); if (r.length) { render(r); return; }
+      showStatus('Les événements ne peuvent pas être chargés pour le moment. Retrouvez-les dans l’agenda du village.');
+    });
   });
 })();
 </script>
