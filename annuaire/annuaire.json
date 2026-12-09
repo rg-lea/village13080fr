@@ -1,183 +1,192 @@
 {
-  "structures": [
-    {
-      "id": "commerce-001",
-      "type": "commerce",
-      "nom": "Aprium Pharmacie des Écoles Luynes",
-      "categorie": "Santé",
-      "sous_categorie": "Pharmacie",
-      "description_courte": "",
-      "presentation": "",
-      "fonctionnement": "",
-      "horaires": {},
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "8 route de Marseille",
-        "complement": ""
-      },
-      "coordonnees": {
-        "telephone": "04 42 24 06 52",
-        "site_web": "https://ecoles-luynes.aprium-pharmacie.fr/"
-      },
-      "sources": [
-        "https://ecoles-luynes.aprium-pharmacie.fr/mapharmacie"
-      ]
-    },
-    {
-      "id": "commerce-002",
-      "type": "commerce",
-      "nom": "Boucherie Au Petit Luynois",
-      "categorie": "Alimentation",
-      "sous_categorie": "Boucherie-épicerie",
-      "description_courte": "",
-      "presentation": "",
-      "fonctionnement": "",
-      "horaires": {},
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "36 ancienne route Nationale 8",
-        "complement": ""
-      },
-      "coordonnees": {},
-      "sources": [
-        "https://www.cylex-locale.fr/entreprises/boucherie-au-petit-luynois-13527775.html"
-      ]
-    },
-    {
-      "id": "commerce-004",
-      "type": "commerce",
-      "nom": "L'Atelier Antik",
-      "categorie": "Alimentation",
-      "sous_categorie": "Boulangerie-pâtisserie",
-      "description_courte": "",
-      "presentation": "",
-      "fonctionnement": "",
-      "horaires": {},
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "8 ancienne route Nationale 8",
-        "complement": ""
-      },
-      "coordonnees": {
-        "telephone": "04 12 20 32 64",
-        "site_web": "https://atelierantik.com"
-      },
-      "sources": [
-        "https://www.pagesjaunes.fr/pros/65394785"
-      ]
-    },
-    {
-      "id": "commerce-005",
-      "type": "commerce",
-      "nom": "Le Comptoir des Amis",
-      "categorie": "Restauration",
-      "sous_categorie": "Restaurant",
-      "description_courte": "",
-      "presentation": "",
-      "fonctionnement": "",
-      "horaires": {},
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "33 ancienne route de Marseille",
-        "complement": ""
-      },
-      "coordonnees": {
-        "telephone": "04 42 99 82 76",
-        "site_web": "https://www.comptoirdesamis.fr"
-      },
-      "sources": [
-        "https://www.comptoirdesamis.fr/"
-      ]
-    },
-    {
-      "id": "commerce-006",
-      "type": "commerce",
-      "nom": "Les Halles du Goût",
-      "categorie": "Alimentation",
-      "sous_categorie": "",
-      "description_courte": "",
-      "presentation": "",
-      "fonctionnement": "",
-      "horaires": {},
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "10 avenue Robert Daugey",
-        "complement": ""
-      },
-      "coordonnees": {},
-      "sources": [
-        "https://www.pagesjaunes.fr/annuaire/avenue-robert-daugey-luynes-aix-en-provence-13/-"
-      ]
-    },
-    {
-      "id": "commerce-007",
-      "type": "commerce",
-      "nom": "Luynes Télévision Ménager",
-      "categorie": "Commerce",
-      "sous_categorie": "Électroménager",
-      "description_courte": "",
-      "presentation": "",
-      "fonctionnement": "",
-      "horaires": {},
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "10 avenue Robert Daugey",
-        "complement": ""
-      },
-      "coordonnees": {},
-      "sources": [
-        "https://www.horaires-commerces.fr/13,bouches-du-rhone/luynes"
-      ]
-    },
-    {
-      "id": "commerce-008",
-      "type": "commerce",
-      "nom": "Myproject-immo",
-      "categorie": "Immobilier",
-      "sous_categorie": "Agence immobilière",
-      "description_courte": "",
-      "presentation": "",
-      "fonctionnement": "",
-      "horaires": {},
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "42-44 ancienne route nationale 8",
-        "complement": ""
-      },
-      "coordonnees": {},
-      "sources": [
-        "https://www.horaires-commerces.fr/13,bouches-du-rhone/luynes"
-      ]
-    },
-    {
-      "id": "commerce-009",
-      "type": "commerce",
-      "nom": "Pharmacie Saint Jean",
-      "categorie": "Santé",
-      "sous_categorie": "Pharmacie",
-      "description_courte": "",
-      "presentation": "",
-      "fonctionnement": "",
-      "horaires": {},
-      "logo": "",
-      "photo": "",
-      "localisation": {
-        "adresse": "10 avenue Robert Daugey",
-        "complement": ""
-      },
-      "coordonnees": {
-        "telephone": "04 42 24 11 75"
-      },
-      "sources": [
-        "https://www.pagesjaunes.fr/annuaire/avenue-robert-daugey-luynes-aix-en-provence-13/-"
-      ]
-    }
-  ]
+ "_attention": "Fichier rempli automatiquement depuis le classeur Excel (onglet Annuaire) : toute modification faite ici sera remplacée.",
+ "structures": [
+  {
+   "id": "commerce-001",
+   "type": "commerce",
+   "nom": "Aprium Pharmacie des Écoles Luynes",
+   "categorie": "Santé",
+   "sous_categorie": "Pharmacie",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "8 route de Marseille",
+    "complement": ""
+   },
+   "coordonnees": {
+    "telephone": "04 42 24 06 52",
+    "site_web": "https://ecoles-luynes.aprium-pharmacie.fr/"
+   },
+   "sources": [
+    "https://ecoles-luynes.aprium-pharmacie.fr/mapharmacie"
+   ]
+  },
+  {
+   "id": "commerce-002",
+   "type": "commerce",
+   "nom": "Boucherie Au Petit Luynois",
+   "categorie": "Alimentation",
+   "sous_categorie": "Boucherie-épicerie",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "36 ancienne route Nationale 8",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": [
+    "https://www.cylex-locale.fr/entreprises/boucherie-au-petit-luynois-13527775.html"
+   ]
+  },
+  {
+   "id": "commerce-004",
+   "type": "commerce",
+   "nom": "L'Atelier Antik",
+   "categorie": "Alimentation",
+   "sous_categorie": "Boulangerie-pâtisserie",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "8 ancienne route Nationale 8",
+    "complement": ""
+   },
+   "coordonnees": {
+    "telephone": "04 12 20 32 64",
+    "site_web": "https://atelierantik.com"
+   },
+   "sources": [
+    "https://www.pagesjaunes.fr/pros/65394785"
+   ]
+  },
+  {
+   "id": "commerce-005",
+   "type": "commerce",
+   "nom": "Le Comptoir des Amis",
+   "categorie": "Restauration",
+   "sous_categorie": "Restaurant",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "33 ancienne route de Marseille",
+    "complement": ""
+   },
+   "coordonnees": {
+    "telephone": "04 42 99 82 76",
+    "site_web": "https://www.comptoirdesamis.fr"
+   },
+   "sources": [
+    "https://www.comptoirdesamis.fr/"
+   ]
+  },
+  {
+   "id": "commerce-006",
+   "type": "commerce",
+   "nom": "Les Halles du Goût",
+   "categorie": "Alimentation",
+   "sous_categorie": "",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "10 avenue Robert Daugey",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": [
+    "https://www.pagesjaunes.fr/annuaire/avenue-robert-daugey-luynes-aix-en-provence-13/-"
+   ]
+  },
+  {
+   "id": "commerce-007",
+   "type": "commerce",
+   "nom": "Luynes Télévision Ménager",
+   "categorie": "Commerce",
+   "sous_categorie": "Électroménager",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "10 avenue Robert Daugey",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": [
+    "https://www.horaires-commerces.fr/13,bouches-du-rhone/luynes"
+   ]
+  },
+  {
+   "id": "commerce-008",
+   "type": "commerce",
+   "nom": "Myproject-immo",
+   "categorie": "Immobilier",
+   "sous_categorie": "Agence immobilière",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "42-44 ancienne route nationale 8",
+    "complement": ""
+   },
+   "coordonnees": {},
+   "sources": [
+    "https://www.horaires-commerces.fr/13,bouches-du-rhone/luynes"
+   ]
+  },
+  {
+   "id": "commerce-009",
+   "type": "commerce",
+   "nom": "Pharmacie Saint Jean",
+   "categorie": "Santé",
+   "sous_categorie": "Pharmacie",
+   "adherent": false,
+   "description_courte": "",
+   "presentation": "",
+   "fonctionnement": "",
+   "horaires": {},
+   "logo": "",
+   "photo": "",
+   "localisation": {
+    "adresse": "10 avenue Robert Daugey",
+    "complement": ""
+   },
+   "coordonnees": {
+    "telephone": "04 42 24 11 75"
+   },
+   "sources": [
+    "https://www.pagesjaunes.fr/annuaire/avenue-robert-daugey-luynes-aix-en-provence-13/-"
+   ]
+  }
+ ]
 }
