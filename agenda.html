@@ -541,9 +541,13 @@ function load(force){
 /* Rendez-vous réguliers : marchés de la zone dont la fiche Apidae n'a plus de date à venir
    (fiche non mise à jour). Affichés à part, avec la date de dernière mise à jour. */
 state.regulars=[];
-function isRegular(e){return!e.local&&e.themes.indexOf('marches')>=0&&!futureOf(e).length}
+/* Un vrai rendez-vous régulier doit montrer une récurrence : au moins 3 dates distinctes,
+   ou une période d'au moins 3 semaines. Un événement ponctuel classé « marché » (vente de Noël,
+   brocante d'un jour…) qui vient de se terminer n'est pas régulier : il disparaît simplement. */
+function isRecurring(e){var d={},n=0;e.periods.forEach(function(p){if((p.e-p.s)>=21*864e5)n=99;var k=ymd(p.s);if(!d[k]){d[k]=1;n++}});return n>=3}
+function isRegular(e){return!e.local&&e.themes.indexOf('marches')>=0&&!futureOf(e).length&&isRecurring(e)}
 function loadRegulars(){
- if(!DT_API_KEY)return;var ck='agenda13080:reguliers:v1',today=ymd(new Date());
+ if(!DT_API_KEY)return;var ck='agenda13080:reguliers:v2',today=ymd(new Date());
  function use(raw){var l=[],seen={};raw.forEach(function(o){var e=null;try{e=toEvent(o)}catch(x){}
    if(e&&e.dist!=null&&e.dist<=MAX_KM+.5&&isRegular(e)&&!seen[e.id]){seen[e.id]=1;l.push(e)}});
   l.sort(function(a,b){return a.dist-b.dist});state.regulars=l;L(l.length+' rendez-vous régulier(s) à fiche non mise à jour');render()}
